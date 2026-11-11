@@ -4,7 +4,8 @@
 name: CI
 
 on:
-  push:
+  push:           # every branch, including issue branches without a PR
+  pull_request:   # every PR, tested as merged into its base branch
   workflow_dispatch:
 
 concurrency:

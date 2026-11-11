@@ -150,7 +150,7 @@ When choosing the 3 fsync frequencies, use odd values or account for the halving
 
 - **Branches:** `main` must always build and run. Work on `<name>/<topic>` branches and
   merge through a PR reviewed by one teammate. Never force-push `main`.
-- **CI** (GitHub Actions, `.github/workflows/ci.yml`) runs on every push: `git am` of `patches/` on
+- **CI** (GitHub Actions, `.github/workflows/ci.yml`) runs on every push and every PR: `git am` of `patches/` on
   8cd9520d plus checkpatch, a `-Werror` build of `fs/jbd2/` and `fs/ext4/` with
   `CONFIG_JBD2_DELTA_STATS` on and off, and shellcheck on the scripts. Keep it green. Reproduce
   it locally with `scripts/ci.sh scripts` and `scripts/ci.sh kernel on|off`, which use their own

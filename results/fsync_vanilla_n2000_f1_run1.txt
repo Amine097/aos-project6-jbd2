@@ -1,0 +1,29 @@
+== 7.1.0+  fsync_bm N=2000 size=4096 freq=1  dev=/dev/vda
+-- jbd2 before
+1 transactions (1 requested), each up to 5461 blocks
+average: 
+  0ms waiting for transaction
+  0ms request delay
+  73ms running transaction
+  0ms transaction was being locked
+  0ms flushing data (in ordered mode)
+  14ms logging transaction
+  13546us average transaction commit time
+  1 handles per transaction
+  7 blocks per transaction
+  9 logged blocks per transaction
+Creating 2000 files of size 4096 each, fsync after 1 files
+2000 fsyncs issued, total time 0.178550 seconds
+-- jbd2 after
+2001 transactions (2001 requested), each up to 5461 blocks
+average: 
+  0ms waiting for transaction
+  0ms request delay
+  0ms running transaction
+  0ms transaction was being locked
+  0ms flushing data (in ordered mode)
+  5ms logging transaction
+  2903us average transaction commit time
+  2 handles per transaction
+  4 blocks per transaction
+  6 logged blocks per transaction

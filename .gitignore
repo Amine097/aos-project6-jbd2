@@ -1,0 +1,22 @@
+# Never in the team repo: kernel tree, third-party checkouts, disk images, build products.
+# Each member recreates them with scripts/get-linux.sh, scripts/setup-bench.sh, scripts/mkdisk.sh.
+/linux/
+/fast-commit-atc-2024/
+/disks/
+*.img
+*.qcow2
+*.vmdk
+build.log
+/bench/bin/
+*.o
+*.ko
+*.a
+vmlinux
+bzImage
+
+# Editors / OS
+*.swp
+*~
+.vscode/
+.idea/
+.DS_Store

@@ -1,0 +1,176 @@
+# CS-477 Project 6 — ext4 journal write overhead instrumentation
+
+EPFL CS-477 Advanced Operating Systems, autumn 2026. Team of 4.
+
+## Goal
+
+With ext4 in `data=ordered` mode, jbd2 writes a full 4 KiB image of every modified
+metadata block into the journal, even when an operation changed only a few bytes.
+We write a **standalone instrumentation patch** on top of Linux v7.1.0
+(`8cd9520d35a6c38db6567e97dd93b1f11f185dc6`) that:
+
+- captures a **pre-image** of each journaled metadata buffer before it is modified;
+- captures a consistent, **transaction-scoped post-image** at commit time;
+- reports the exact byte difference, which gives a lower bound on the bytes the
+  journal actually needs, while leaving jbd2 semantics (ordering, recovery) unchanged.
+
+Scope: ext4 **without fast_commit**. Comparing against ext4 with fast_commit is optional.
+Perturbing performance is allowed.
+
+Edge cases required by the project sheet:
+- **Unknown pre-image** (for example a new directory block where `.`/`..` are written
+  blindly): count the full 4 KiB, or diff against a zeroed buffer.
+- **Unknown post-image** (for example freed extent blocks, which are not journaled):
+  no after-image payload, but **count the revoke-record bytes**.
+
+Evaluation: workloads from the
+[ATC'24 Fast Commit artifact](https://github.com/harshadjs/fast-commit-atc-2024/tree/main/benchmarks):
+fsync_bm (1 thread, 3 fsync frequencies), Filebench varmail (`varmail_1.f`, `varmail_10.f`),
+and kernel compilation. Staff will check correctness with xfstests and CrashMonkey.
+
+Deadlines: project sync on **18 Nov** (bring setup, jbd2 understanding, first numbers);
+slides **14 Dec**; presentations **15–16 Dec**; report (6–8 pages) and code **18 Dec**.
+
+## Repository layout
+
+```
+patches/    our kernel patch series (git format-patch against 8cd9520d), the main deliverable
+scripts/    setup, build, VM, and patch round-trip scripts (see below)
+bench/      benchmark runners that execute on the machine under test (guest or VM)
+results/    raw benchmark output, committed
+report/     report and slides sources
+```
+
+These are **not** in the repo (see `.gitignore`); each member recreates them locally:
+`linux/` (kernel tree), `fast-commit-atc-2024/` (artifact checkout), `disks/` (test images),
+`bench/bin/` (built benchmarks), `build.log`.
+
+| Script | What it does |
+|---|---|
+| `scripts/get-linux.sh [-f] [dir]` | Fetches Linux at 8cd9520d (shallow) into `linux/` and applies `patches/*.patch` with `git am` on branch `aos`. `-f` recreates an existing `aos` branch. |
+| `scripts/export-patches.sh [dir]` | Regenerates `patches/` from the commits `8cd9520d..HEAD` in `linux/`. |
+| `scripts/build-kernel.sh [dir]` | Creates a `.config` if there is none (`vng --kconfig`, or `defconfig`), merges `scripts/aos.config`, builds. |
+| `scripts/setup-bench.sh` | Clones the ATC'24 artifact at a pinned commit and builds `bench/bin/fsync_bm`. |
+| `scripts/mkdisk.sh <img\|dev> [size]` | Creates the test filesystem: ext4, no fast_commit, no lazy init. **Erases the target.** |
+| `scripts/vm.sh ['cmd']` | Option A only: boots `linux/` in a throwaway virtme-ng guest. |
+| `bench/run_fsync.sh -d <dev> N SIZE FREQ OUT` | Mounts the test device with `data=ordered`, runs fsync_bm, and records machine info and `/proc/fs/jbd2/<dev>-*/info` before and after. |
+
+All scripts locate the repo from their own path, so the clone can live anywhere.
+
+## Setup
+
+Common first steps (on the build machine):
+
+```sh
+git clone <team-repo-url> aos-project && cd aos-project
+scripts/get-linux.sh        # ~250 MB shallow fetch, then applies patches/
+scripts/setup-bench.sh      # needs gcc; static libc (libc6-dev) preferred
+```
+
+Do not put the kernel tree on a slow or synced filesystem (OneDrive, `/mnt/c` in WSL,
+VirtualBox shared folders). A full build needs about 15 GB of free disk.
+
+### Option A — virtme-ng (WSL2 or native Linux with KVM). Recommended.
+
+The kernel boots in a QEMU/KVM guest in about 8 s and sees the host filesystem, so there
+is no install step and a kernel panic only kills the guest.
+
+```sh
+sudo apt install build-essential flex bison bc libelf-dev libssl-dev dwarves \
+                 qemu-system-x86 virtme-ng busybox-static e2fsprogs
+sudo usermod -aG kvm $USER       # then log in again (WSL: wsl --shutdown)
+
+scripts/build-kernel.sh 2>&1 | tee build.log     # first build is a few minutes with -j20
+scripts/mkdisk.sh disks/test.img 4G              # becomes /dev/vda in the guest
+scripts/vm.sh                                    # root shell in the new kernel; exit to leave
+scripts/vm.sh 'bench/run_fsync.sh -d /dev/vda 2000 4096 1 results/fsync_vanilla_n2000_f1.txt'
+```
+
+Inside the guest the host filesystem is read-only, except `results/`. Commands start in
+the current host directory, so repo-relative paths work. Environment overrides:
+`LINUX_DIR`, `DISK`, `VM_MEM` (default 2G), `VM_CPUS`.
+
+### Option B — a normal VM (the Lab 1 workflow: VMware, VirtualBox, UTM/QEMU)
+
+Use this if you cannot run KVM (macOS, Windows without WSL2). On Apple Silicon this is an
+**arm64** VM. That is fine for byte counts, but timing numbers must come from the
+measurement machine (see Conventions). Everything below happens **inside the VM**.
+
+1. Set up the Ubuntu 26.04 VM and install the packages as in Lab 1.
+2. Add a **second virtual disk** (4 GiB or more) to the VM for the benchmarks. Find its
+   name with `lsblk` (typically `/dev/sdb` or `/dev/vdb`). Never use the root disk.
+3. Clone this repo, then run `scripts/get-linux.sh` and `scripts/setup-bench.sh`.
+4. Configure the kernel as in Lab 1 (`make x86_64_defconfig` or `make defconfig` on arm64,
+   then merge the course `ci/kernel.config`). Optionally set a `LOCALVERSION` such as
+   `-aos`. Then run `scripts/build-kernel.sh`, which keeps your `.config` and adds
+   `scripts/aos.config`.
+5. Install and boot it: `cd linux && sudo make modules_install install && sudo update-grub && sudo reboot`.
+   Take a VM snapshot first.
+6. Create the test filesystem and run:
+   ```sh
+   sudo scripts/mkdisk.sh /dev/sdb       # asks for confirmation
+   sudo bench/run_fsync.sh -d /dev/sdb 2000 4096 1 results/fsync_vanilla_n2000_f1.txt
+   ```
+
+## Kernel development workflow
+
+The kernel tree and the team repo are two separate git repositories.
+
+1. Work in `linux/` on top of branch `aos` (or on your own branch based on it), in small
+   commits with kernel-style messages (`jbd2: ...`, `ext4: ...`).
+2. Rebuild with `scripts/build-kernel.sh` (or `make -j$(nproc)` in `linux/`), then boot and measure.
+3. When a change is ready, run `scripts/export-patches.sh`. It rewrites `patches/` from
+   your commits. Commit `patches/` in the team repo on a feature branch and open a PR.
+4. After pulling patch changes from others: `scripts/get-linux.sh -f` resets branch `aos`
+   to the base plus the new `patches/`. Rebase your own kernel branch onto it
+   (`git -C linux rebase aos <your-branch>`) before exporting again. Otherwise your export
+   would drop their commits.
+
+`patches/` is generated: never edit `.patch` files by hand. If two people change the
+kernel at the same time, the second one to merge rebases their kernel branch and re-exports.
+
+## fsync_bm pitfalls
+
+The artifact's `fsync_bm.c` has two quirks. We keep the binary unchanged so results stay
+comparable with the paper, but take them into account:
+
+1. **The loop counter is incremented twice per iteration** (`i++` in the body and in the
+   `for`), so `i` takes the values 0, 2, 4, … `num_files=N` creates **N/2 files**. Each
+   fsync'ed file gets 2 fsyncs (after `open` and after `write`), and a file is fsync'ed
+   when `i % freq == 0`. So **freq 1 and freq 2 behave the same** (every file). In general
+   one file in `freq / gcd(freq, 2)` is fsync'ed. Example: N=2000, freq=1 gives 1000 files
+   and "2000 fsyncs issued".
+2. **"total time" comes from `clock()`**: it is the process CPU time, not wall-clock
+   time, and it excludes the time spent blocked in fsync. For latency or throughput, use
+   wall-clock time or the jbd2 commit statistics instead.
+
+When choosing the 3 fsync frequencies, use odd values or account for the halving.
+
+## Conventions
+
+- **Branches:** `main` must always build and run. Work on `<name>/<topic>` branches and
+  merge through a PR reviewed by one teammate. Never force-push `main`.
+- **Never commit** the kernel tree, disk images, or binaries. The repo holds patches,
+  scripts, results, and the report.
+- **Timing and perturbation numbers come from one machine only.** We pick one measurement
+  machine (TBD) and every timing number in the report is measured there, on the same
+  kernel config and VM sizing. Byte counts barely depend on the machine, so anyone can
+  produce them. Results record the kernel version and CPU in their header. Repeat timing
+  runs (≥ 5) and report the spread.
+- **Results naming:** `results/<workload>_<kernel>_<params>.txt`, for example
+  `fsync_vanilla_n2000_f1.txt` or `varmail1_patched_v2.txt`. `<kernel>` is `vanilla` or
+  `patched` plus a short tag; mention the patch commit in the PR.
+- **Correctness:** run xfstests (on separate test and scratch devices, never the root fs)
+  and CrashMonkey on the patched kernel before claiming the patch is safe.
+- The artifact's prebuilt `bin/` and `kernel-images/` are untrusted. Build from source only.
+
+## Status
+
+- [x] Dev setup: vng and VM options, portable scripts.
+- [x] Baseline: fsync_bm on vanilla 7.1 (`results/fsync_vanilla_*`).
+- [ ] Motivational experiments: fsync_bm and varmail, jbd2 kprobes with perf/bpftrace.
+- [ ] Filebench build (`fast-commit-atc-2024/benchmarks/filebench`) and varmail runner.
+- [ ] Kernel compilation workload runner.
+- [ ] Instrumentation patch: pre-image, post-image, diff, revoke records, stats interface.
+- [ ] xfstests and CrashMonkey runs.
+- [ ] Report and slides.

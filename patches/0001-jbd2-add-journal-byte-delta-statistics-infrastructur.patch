@@ -1,0 +1,429 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Amine Nouira <aminenouira123@gmail.com>
+Date: Wed, 11 Nov 2026 12:23:58 +0100
+Subject: [PATCH] jbd2: add journal byte-delta statistics infrastructure
+
+Under data=ordered, jbd2 logs a full image of every modified metadata
+block even when a transaction changed only a few bytes of it.  This
+series measures that overhead.  This first patch adds the option
+(CONFIG_JBD2_DELTA_STATS) and counts what the journal writes for each
+transaction:
+
+- metadata blocks, in jbd2_journal_write_metadata_buffer(), at the
+  point where the data sent to the log is chosen (b_frozen_data or the
+  buffer itself), under b_state_lock;
+- descriptor, revoke and commit blocks, where they are allocated;
+- descriptor tag bytes and revoke records.
+
+Counts are kept per transaction in t_delta (written only by the commit
+thread) and summed into j_delta at the end of the commit.  Totals are
+exposed in /proc/fs/jbd2/<dev>/delta (write to reset).
+
+The following patches add the pre-image capture and the byte diff of
+the logged images, then tracepoints.
+
+The instrumentation only reads journal state: it does not change which
+buffers are logged, their content, or the commit ordering.
+
+Signed-off-by: Amine Nouira <aminenouira123@gmail.com>
+---
+ fs/jbd2/Kconfig      |  15 ++++++
+ fs/jbd2/Makefile     |   1 +
+ fs/jbd2/commit.c     |   4 ++
+ fs/jbd2/delta.c      | 120 +++++++++++++++++++++++++++++++++++++++++++
+ fs/jbd2/delta.h      |  61 ++++++++++++++++++++++
+ fs/jbd2/journal.c    |  11 ++++
+ fs/jbd2/revoke.c     |   2 +
+ include/linux/jbd2.h |  34 ++++++++++++
+ 8 files changed, 248 insertions(+)
+ create mode 100644 fs/jbd2/delta.c
+ create mode 100644 fs/jbd2/delta.h
+
+diff --git a/fs/jbd2/Kconfig b/fs/jbd2/Kconfig
+index 9c19e1512..83c306f11 100644
+--- a/fs/jbd2/Kconfig
++++ b/fs/jbd2/Kconfig
+@@ -32,3 +32,18 @@ config JBD2_DEBUG
+ 	  number between 1 and 5. The higher the number, the more debugging
+ 	  output is generated.  To turn debugging off again, do
+ 	  "echo 0 > /sys/module/jbd2/parameters/jbd2_debug".
++
++config JBD2_DELTA_STATS
++	bool "JBD2 journal byte-delta statistics"
++	depends on JBD2 && PROC_FS
++	help
++	  Instrumentation that measures how much the journal writes compared
++	  to what the transactions really changed.  Counts, per transaction,
++	  the metadata blocks written to the log and the journal's control
++	  blocks (descriptor, revoke and commit blocks, revoke records).
++	  The journal format, the logged data and the commit ordering are
++	  not changed.
++
++	  Totals are in /proc/fs/jbd2/<dev>/delta (write to reset).
++
++	  If unsure, say N.
+diff --git a/fs/jbd2/Makefile b/fs/jbd2/Makefile
+index 126b4da6c..2d6da7318 100644
+--- a/fs/jbd2/Makefile
++++ b/fs/jbd2/Makefile
+@@ -6,3 +6,4 @@
+ obj-$(CONFIG_JBD2) += jbd2.o
+ 
+ jbd2-objs := transaction.o commit.o recovery.o checkpoint.o revoke.o journal.o
++jbd2-$(CONFIG_JBD2_DELTA_STATS) += delta.o
+diff --git a/fs/jbd2/commit.c b/fs/jbd2/commit.c
+index 8cf61e718..b3861d2bd 100644
+--- a/fs/jbd2/commit.c
++++ b/fs/jbd2/commit.c
+@@ -25,6 +25,7 @@
+ #include <linux/blkdev.h>
+ #include <linux/bitops.h>
+ #include <trace/events/jbd2.h>
++#include "delta.h"
+ 
+ /*
+  * IO end handler for temporary buffer_heads handling writes to the journal.
+@@ -707,6 +708,8 @@ void jbd2_journal_commit_transaction(journal_t *journal)
+ 		tag->t_flags = cpu_to_be16(tag_flag);
+ 		jbd2_block_tag_csum_set(journal, tag, wbuf[bufs],
+ 					commit_transaction->t_tid);
++		jbd2_delta_add_tag(commit_transaction,
++				   first_tag ? tag_bytes + 16 : tag_bytes);
+ 		tagp += tag_bytes;
+ 		space_left -= tag_bytes;
+ 		bufs++;
+@@ -1126,6 +1129,7 @@ void jbd2_journal_commit_transaction(journal_t *journal)
+ 		atomic_read(&commit_transaction->t_handle_count);
+ 	trace_jbd2_run_stats(journal->j_fs_dev->bd_dev,
+ 			     commit_transaction->t_tid, &stats.run);
++	jbd2_delta_end_commit(journal, commit_transaction);
+ 	stats.ts_requested = (commit_transaction->t_requested) ? 1 : 0;
+ 
+ 	commit_transaction->t_state = T_COMMIT_CALLBACK;
+diff --git a/fs/jbd2/delta.c b/fs/jbd2/delta.c
+new file mode 100644
+index 000000000..a46916f31
+--- /dev/null
++++ b/fs/jbd2/delta.c
+@@ -0,0 +1,120 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Journal byte-delta instrumentation (CONFIG_JBD2_DELTA_STATS).
++ *
++ * Counts, per transaction, what the journal writes: metadata blocks (in
++ * jbd2_journal_write_metadata_buffer(), on the exact data sent to the log)
++ * and control blocks (descriptor, revoke and commit blocks, revoke records,
++ * where they are created).  Per-transaction counts live in t_delta, written
++ * only by the commit thread, and are summed into j_delta at the end of the
++ * commit.  Totals are exposed in /proc/fs/jbd2/<dev>/delta.
++ */
++
++#include <linux/fs.h>
++#include <linux/jbd2.h>
++#include <linux/proc_fs.h>
++#include <linux/seq_file.h>
++
++#include "delta.h"
++
++/*
++ * The committing transaction writes jh to the log with content @post,
++ * taken from b_frozen_data if @frozen.  Called under b_state_lock by the
++ * commit thread.
++ */
++void jbd2_delta_logged(transaction_t *transaction, struct journal_head *jh,
++		       const char *post, bool frozen)
++{
++	struct jbd2_delta_stats *ds = &transaction->t_delta;
++
++	lockdep_assert_held(&jh->b_state_lock);
++	ds->ds_meta_blocks++;
++	if (frozen)
++		ds->ds_frozen_blocks++;
++}
++
++void jbd2_delta_end_commit(journal_t *journal, transaction_t *transaction)
++{
++	struct jbd2_delta_stats *t = &transaction->t_delta;
++	struct jbd2_delta_stats *j = &journal->j_delta;
++
++	t->ds_transactions = 1;
++
++	spin_lock(&journal->j_history_lock);
++	j->ds_transactions	+= t->ds_transactions;
++	j->ds_meta_blocks	+= t->ds_meta_blocks;
++	j->ds_frozen_blocks	+= t->ds_frozen_blocks;
++	j->ds_desc_blocks	+= t->ds_desc_blocks;
++	j->ds_tag_bytes		+= t->ds_tag_bytes;
++	j->ds_revoke_blocks	+= t->ds_revoke_blocks;
++	j->ds_revoke_records	+= t->ds_revoke_records;
++	j->ds_revoke_bytes	+= t->ds_revoke_bytes;
++	j->ds_commit_blocks	+= t->ds_commit_blocks;
++	spin_unlock(&journal->j_history_lock);
++}
++
++/* /proc/fs/jbd2/<dev>/delta: read for totals, write anything to reset. */
++
++static int jbd2_delta_show(struct seq_file *seq, void *v)
++{
++	journal_t *journal = seq->private;
++	struct jbd2_delta_stats s;
++	u64 bs = journal->j_blocksize;
++
++	spin_lock(&journal->j_history_lock);
++	s = journal->j_delta;
++	spin_unlock(&journal->j_history_lock);
++
++	seq_printf(seq, "blocksize %llu\n", bs);
++	seq_printf(seq, "transactions %llu\n", s.ds_transactions);
++	seq_printf(seq, "meta_blocks %llu\n", s.ds_meta_blocks);
++	seq_printf(seq, "frozen_blocks %llu\n", s.ds_frozen_blocks);
++	seq_printf(seq, "desc_blocks %llu\n", s.ds_desc_blocks);
++	seq_printf(seq, "tag_bytes %llu\n", s.ds_tag_bytes);
++	seq_printf(seq, "revoke_blocks %llu\n", s.ds_revoke_blocks);
++	seq_printf(seq, "revoke_records %llu\n", s.ds_revoke_records);
++	seq_printf(seq, "revoke_record_bytes %llu\n", s.ds_revoke_bytes);
++	seq_printf(seq, "commit_blocks %llu\n", s.ds_commit_blocks);
++	/* Every block the journal wrote for these transactions. */
++	seq_printf(seq, "logged_bytes %llu\n",
++		   (s.ds_meta_blocks + s.ds_desc_blocks + s.ds_revoke_blocks +
++		    s.ds_commit_blocks) * bs);
++	return 0;
++}
++
++static int jbd2_delta_open(struct inode *inode, struct file *file)
++{
++	return single_open(file, jbd2_delta_show, pde_data(inode));
++}
++
++static ssize_t jbd2_delta_write(struct file *file, const char __user *buf,
++				size_t count, loff_t *ppos)
++{
++	journal_t *journal = pde_data(file_inode(file));
++
++	spin_lock(&journal->j_history_lock);
++	memset(&journal->j_delta, 0, sizeof(journal->j_delta));
++	spin_unlock(&journal->j_history_lock);
++	return count;
++}
++
++static const struct proc_ops jbd2_delta_proc_ops = {
++	.proc_open	= jbd2_delta_open,
++	.proc_read	= seq_read,
++	.proc_lseek	= seq_lseek,
++	.proc_write	= jbd2_delta_write,
++	.proc_release	= single_release,
++};
++
++void jbd2_delta_proc_init(journal_t *journal)
++{
++	if (journal->j_proc_entry)
++		proc_create_data("delta", 0644, journal->j_proc_entry,
++				 &jbd2_delta_proc_ops, journal);
++}
++
++void jbd2_delta_proc_exit(journal_t *journal)
++{
++	if (journal->j_proc_entry)
++		remove_proc_entry("delta", journal->j_proc_entry);
++}
+diff --git a/fs/jbd2/delta.h b/fs/jbd2/delta.h
+new file mode 100644
+index 000000000..adaef20d7
+--- /dev/null
++++ b/fs/jbd2/delta.h
+@@ -0,0 +1,61 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Journal byte-delta instrumentation (CONFIG_JBD2_DELTA_STATS).
++ *
++ * Counts what the journal writes for each transaction: metadata blocks and
++ * control blocks (descriptor, revoke, commit).  It only observes: it never
++ * changes which buffers are journaled, their content, or the IO ordering.
++ */
++#ifndef _JBD2_DELTA_H
++#define _JBD2_DELTA_H
++
++#include <linux/jbd2.h>
++
++#ifdef CONFIG_JBD2_DELTA_STATS
++
++void jbd2_delta_logged(transaction_t *transaction, struct journal_head *jh,
++		       const char *post, bool frozen);
++void jbd2_delta_end_commit(journal_t *journal, transaction_t *transaction);
++void jbd2_delta_proc_init(journal_t *journal);
++void jbd2_delta_proc_exit(journal_t *journal);
++
++/* Control blocks: descriptor, revoke and commit blocks. */
++static inline void jbd2_delta_add_desc(transaction_t *transaction, int type)
++{
++	switch (type) {
++	case JBD2_REVOKE_BLOCK:
++		transaction->t_delta.ds_revoke_blocks++;
++		break;
++	case JBD2_COMMIT_BLOCK:
++		transaction->t_delta.ds_commit_blocks++;
++		break;
++	default:
++		transaction->t_delta.ds_desc_blocks++;
++	}
++}
++
++static inline void jbd2_delta_add_tag(transaction_t *transaction, int bytes)
++{
++	transaction->t_delta.ds_tag_bytes += bytes;
++}
++
++static inline void jbd2_delta_add_revoke(transaction_t *transaction, int sz)
++{
++	transaction->t_delta.ds_revoke_records++;
++	transaction->t_delta.ds_revoke_bytes += sz;
++}
++
++#else /* !CONFIG_JBD2_DELTA_STATS */
++
++static inline void jbd2_delta_logged(transaction_t *transaction,
++		struct journal_head *jh, const char *post, bool frozen) {}
++static inline void jbd2_delta_end_commit(journal_t *journal,
++		transaction_t *transaction) {}
++static inline void jbd2_delta_proc_init(journal_t *journal) {}
++static inline void jbd2_delta_proc_exit(journal_t *journal) {}
++static inline void jbd2_delta_add_desc(transaction_t *transaction, int type) {}
++static inline void jbd2_delta_add_tag(transaction_t *transaction, int bytes) {}
++static inline void jbd2_delta_add_revoke(transaction_t *transaction, int sz) {}
++
++#endif /* CONFIG_JBD2_DELTA_STATS */
++#endif /* _JBD2_DELTA_H */
+diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
+index 4f397fcdb..cf529b731 100644
+--- a/fs/jbd2/journal.c
++++ b/fs/jbd2/journal.c
+@@ -44,6 +44,7 @@
+ 
+ #define CREATE_TRACE_POINTS
+ #include <trace/events/jbd2.h>
++#include "delta.h"
+ 
+ #include <linux/uaccess.h>
+ #include <asm/page.h>
+@@ -356,6 +357,8 @@ int jbd2_journal_write_metadata_buffer(transaction_t *transaction,
+ 	 * we use that version of the data for the commit.
+ 	 */
+ 	if (jh_in->b_frozen_data) {
++		/* The copy-out is what goes to the log. */
++		jbd2_delta_logged(transaction, jh_in, jh_in->b_frozen_data, true);
+ 		new_folio = virt_to_folio(jh_in->b_frozen_data);
+ 		new_offset = offset_in_folio(new_folio, jh_in->b_frozen_data);
+ 		do_escape = jbd2_data_needs_escaping(jh_in->b_frozen_data);
+@@ -376,6 +379,11 @@ int jbd2_journal_write_metadata_buffer(transaction_t *transaction,
+ 		 */
+ 		jbd2_buffer_frozen_trigger(jh_in, mapped_data,
+ 					   jh_in->b_triggers);
++		/*
++		 * bh itself is logged.  Nobody can modify it while we hold
++		 * b_state_lock (a writer must freeze it first).
++		 */
++		jbd2_delta_logged(transaction, jh_in, mapped_data, false);
+ 		do_escape = jbd2_data_needs_escaping(mapped_data);
+ 		kunmap_local(mapped_data);
+ 		/*
+@@ -985,6 +993,7 @@ jbd2_journal_get_descriptor_buffer(transaction_t *transaction, int type)
+ 	header->h_sequence = cpu_to_be32(transaction->t_tid);
+ 	set_buffer_uptodate(bh);
+ 	unlock_buffer(bh);
++	jbd2_delta_add_desc(transaction, type);
+ 	BUFFER_TRACE(bh, "return this buffer");
+ 	return bh;
+ }
+@@ -1225,11 +1234,13 @@ static void jbd2_stats_proc_init(journal_t *journal)
+ 	if (journal->j_proc_entry) {
+ 		proc_create_data("info", S_IRUGO, journal->j_proc_entry,
+ 				 &jbd2_info_proc_ops, journal);
++		jbd2_delta_proc_init(journal);
+ 	}
+ }
+ 
+ static void jbd2_stats_proc_exit(journal_t *journal)
+ {
++	jbd2_delta_proc_exit(journal);
+ 	remove_proc_entry("info", journal->j_proc_entry);
+ 	remove_proc_entry(journal->j_devname, proc_jbd2_stats);
+ }
+diff --git a/fs/jbd2/revoke.c b/fs/jbd2/revoke.c
+index e4c2fbd38..1950f157c 100644
+--- a/fs/jbd2/revoke.c
++++ b/fs/jbd2/revoke.c
+@@ -90,6 +90,7 @@
+ #include <linux/bio.h>
+ #include <linux/log2.h>
+ #include <linux/hash.h>
++#include "delta.h"
+ #endif
+ 
+ static struct kmem_cache *jbd2_revoke_record_cache;
+@@ -629,6 +630,7 @@ static void write_one_revoke_record(transaction_t *transaction,
+ 		* ((__be32 *)(&descriptor->b_data[offset])) =
+ 			cpu_to_be32(record->blocknr);
+ 	offset += sz;
++	jbd2_delta_add_revoke(transaction, sz);
+ 
+ 	*offsetp = offset;
+ }
+diff --git a/include/linux/jbd2.h b/include/linux/jbd2.h
+index 7e785aa6d..d30b8af74 100644
+--- a/include/linux/jbd2.h
++++ b/include/linux/jbd2.h
+@@ -570,6 +570,24 @@ struct transaction_chp_stats_s {
+  *
+  */
+ 
++#ifdef CONFIG_JBD2_DELTA_STATS
++/*
++ * Journal byte-delta statistics (CONFIG_JBD2_DELTA_STATS): what the journal
++ * writes for each transaction.
++ */
++struct jbd2_delta_stats {
++	u64	ds_transactions;	/* committed transactions */
++	u64	ds_meta_blocks;		/* metadata blocks written to the log */
++	u64	ds_frozen_blocks;	/* ... logged from b_frozen_data */
++	u64	ds_desc_blocks;		/* descriptor blocks */
++	u64	ds_tag_bytes;		/* block tag (+ UUID) bytes in descriptors */
++	u64	ds_revoke_blocks;	/* revoke blocks */
++	u64	ds_revoke_records;	/* revoke records */
++	u64	ds_revoke_bytes;	/* revoke record payload (4 or 8 B each) */
++	u64	ds_commit_blocks;	/* commit blocks */
++};
++#endif
++
+ struct transaction_s
+ {
+ 	/* Pointer to the journal for this transaction. [no locking] */
+@@ -672,6 +690,14 @@ struct transaction_s
+ 	 */
+ 	struct transaction_chp_stats_s t_chp_stats;
+ 
++#ifdef CONFIG_JBD2_DELTA_STATS
++	/*
++	 * Byte-delta statistics of this transaction, filled while it commits.
++	 * [only touched by the commit thread]
++	 */
++	struct jbd2_delta_stats	t_delta;
++#endif
++
+ 	/*
+ 	 * Number of outstanding updates running on this transaction
+ 	 * [none]
+@@ -1244,6 +1270,14 @@ struct journal_s
+ 	 */
+ 	struct transaction_stats_s j_stats;
+ 
++#ifdef CONFIG_JBD2_DELTA_STATS
++	/**
++	 * @j_delta: Byte-delta statistics summed over committed transactions.
++	 * [j_history_lock]
++	 */
++	struct jbd2_delta_stats	j_delta;
++#endif
++
+ 	/**
+ 	 * @j_failed_commit: Failed journal commit ID.
+ 	 */

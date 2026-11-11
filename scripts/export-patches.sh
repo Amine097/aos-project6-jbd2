@@ -24,4 +24,4 @@ fi
 # files, so re-exporting does not create noise in the team repo.
 git -C "$DIR" format-patch -q --zero-commit --no-signature -o "$REPO/patches" "$LINUX_BASE..HEAD"
 echo "Exported $N patch(es) to patches/:"
-ls -1 "$REPO/patches" | grep '\.patch$' | sed 's/^/  /'
+for p in "$REPO"/patches/*.patch; do echo "  ${p##*/}"; done

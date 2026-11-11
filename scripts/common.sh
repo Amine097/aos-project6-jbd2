@@ -1,3 +1,5 @@
+# shellcheck shell=bash
+# shellcheck disable=SC2034  # variables are used by the scripts that source this file
 # Sourced by the other scripts. Every path is derived from the repo root, so the
 # repo can live anywhere. Override LINUX_DIR / ATC_DIR in the environment if needed.
 REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)

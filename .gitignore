@@ -20,3 +20,4 @@ bzImage
 .vscode/
 .idea/
 .DS_Store
+/ci-linux/

@@ -11,7 +11,7 @@ source "$(dirname "$0")/common.sh"
 [ $# -ge 1 ] || die "usage: $0 <image-file|block-device> [size]"
 T=$1; SIZE=${2:-4G}
 PATH=$PATH:/usr/sbin:/sbin   # mkfs/dumpe2fs for non-root users
-MKFS_OPTS=(-F -q -O ^fast_commit -E lazy_itable_init=0,lazy_journal_init=0)
+MKFS_OPTS=(-F -q -O ^fast_commit -E "lazy_itable_init=0,lazy_journal_init=0")
 
 if [ -b "$T" ]; then
     if lsblk -nro MOUNTPOINTS "$T" 2>/dev/null | grep -q . || grep -q "^$(readlink -f "$T")[0-9p]* " /proc/mounts; then

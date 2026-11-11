@@ -16,7 +16,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 die() { echo "error: $*" >&2; exit 1; }
 usage() { sed -n '6,10p' "$0" >&2; exit 2; }
 
-DEV= MNT=/tmp/aos-test BM=$HERE/bin/fsync_bm
+DEV='' MNT=/tmp/aos-test BM=$HERE/bin/fsync_bm
 while getopts "d:m:b:h" o; do
     case $o in d) DEV=$OPTARG ;; m) MNT=$OPTARG ;; b) BM=$OPTARG ;; *) usage ;; esac
 done

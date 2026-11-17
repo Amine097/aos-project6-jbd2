@@ -39,6 +39,7 @@ scripts/    setup, build, VM, and patch round-trip scripts (see below)
 bench/      benchmark runners that execute on the machine under test (guest or VM)
 results/    raw benchmark output, committed
 report/     report and slides sources
+docs/       official project sheet and grading (PDFs + transcription in docs/project6.md)
 ```
 
 These are **not** in the repo (see `.gitignore`); each member recreates them locally:

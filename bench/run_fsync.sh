@@ -42,6 +42,9 @@ sync && echo 3 > /proc/sys/vm/drop_caches
 
 J=$(ls -d /proc/fs/jbd2/"$(basename "$RDEV")"-* 2>/dev/null | head -1)
 [ -n "$J" ] || die "no jbd2 stats for $DEV under /proc/fs/jbd2"
+# Patched kernels (CONFIG_JBD2_DELTA_STATS) also expose byte-delta totals: reset them.
+DELTA=
+if [ -f "$J/delta" ]; then DELTA=$J/delta; echo reset > "$DELTA"; fi
 
 {
     echo "== fsync_bm N=$N size=$SZ freq=$FREQ  dev=$DEV  $(date -Is)"
@@ -53,4 +56,5 @@ J=$(ls -d /proc/fs/jbd2/"$(basename "$RDEV")"-* 2>/dev/null | head -1)
     "$BM" "$MNT/d" "$N" "$SZ" "$FREQ"
     sync
     echo "-- jbd2 after"; cat "$J/info"
+    if [ -n "$DELTA" ]; then echo "-- jbd2 delta (since start of run)"; cat "$DELTA"; fi
 } 2>&1 | tee "$OUT"

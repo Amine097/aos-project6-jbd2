@@ -1,0 +1,672 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Amine Nouira <aminenouira123@gmail.com>
+Date: Tue, 17 Nov 2026 16:44:17 +0100
+Subject: [PATCH 2/3] jbd2: measure the changed bytes of journaled metadata
+ blocks
+
+For every metadata block a transaction writes to the log, compare the
+logged image with the block's content when the transaction first got
+write access to it, and count the bytes that really changed.  This is
+a lower bound on what the journal needs to write.
+
+- Pre-image: do_get_write_access() copies the buffer when it is
+  attached to the running transaction T, either as b_transaction (under
+  lock_buffer and b_state_lock) or as b_next_transaction while the
+  previous transaction still commits it (under b_state_lock).  No
+  handle of T can have modified the buffer yet: every handle needs
+  write access first, and the handles of the previous transaction have
+  all stopped.  The copy is allocated with the locks dropped, like the
+  frozen buffer; an allocation failure only loses precision.
+- Unknown pre-image: get_create_access() means the caller fills a new
+  block without reading it; such blocks are diffed against zeroes.
+- Post-image: jbd2_journal_write_metadata_buffer() diffs the exact data
+  sent to the log (b_frozen_data or the buffer), under b_state_lock,
+  after the frozen trigger and before escaping.
+- The pre-image slots live in the journal_head, follow the buffer
+  across __jbd2_journal_refile_buffer(), and are freed when the buffer
+  is logged or leaves its transactions.
+
+/proc/fs/jbd2/<dev>/delta gains the per-kind block counts, the changed
+bytes and runs, and the derived logged_bytes/needed_bytes totals.
+/sys/module/jbd2/parameters/delta_stats disables capture at run time.
+
+The instrumentation only reads journaled data: it does not change
+which buffers are logged, their content, or the commit ordering.
+
+Signed-off-by: Amine Nouira <aminenouira123@gmail.com>
+---
+ fs/jbd2/Kconfig              |  21 +--
+ fs/jbd2/delta.c              | 243 +++++++++++++++++++++++++++++++++--
+ fs/jbd2/delta.h              |  51 +++++++-
+ fs/jbd2/journal.c            |   8 +-
+ fs/jbd2/transaction.c        |  30 +++++
+ include/linux/jbd2.h         |  26 +++-
+ include/linux/journal-head.h |  15 +++
+ 7 files changed, 364 insertions(+), 30 deletions(-)
+
+diff --git a/fs/jbd2/Kconfig b/fs/jbd2/Kconfig
+index 83c306f11..69f6eda06 100644
+--- a/fs/jbd2/Kconfig
++++ b/fs/jbd2/Kconfig
+@@ -37,13 +37,18 @@ config JBD2_DELTA_STATS
+ 	bool "JBD2 journal byte-delta statistics"
+ 	depends on JBD2 && PROC_FS
+ 	help
+-	  Instrumentation that measures how much the journal writes compared
+-	  to what the transactions really changed.  Counts, per transaction,
+-	  the metadata blocks written to the log and the journal's control
+-	  blocks (descriptor, revoke and commit blocks, revoke records).
+-	  The journal format, the logged data and the commit ordering are
+-	  not changed.
++	  Measure how many bytes of each journaled metadata block really
++	  change within a transaction.  When a transaction first gets write
++	  access to a buffer, a copy of it (pre-image) is kept; when the
++	  transaction writes the buffer to the log, the logged image is
++	  compared with it.  Revoke records, descriptor and commit blocks are
++	  counted too.  This gives a lower bound on the bytes the journal
++	  needs, next to what it actually writes.  The journal format, the
++	  logged data and the commit ordering are not changed.
+ 
+-	  Totals are in /proc/fs/jbd2/<dev>/delta (write to reset).
++	  Totals are in /proc/fs/jbd2/<dev>/delta (write to reset).  Capture
++	  can be turned off at run time with
++	  /sys/module/jbd2/parameters/delta_stats.
+ 
+-	  If unsure, say N.
++	  It costs one block copy per buffer and transaction plus one compare
++	  per logged block.  If unsure, say N.
+diff --git a/fs/jbd2/delta.c b/fs/jbd2/delta.c
+index a46916f31..4259e0a73 100644
+--- a/fs/jbd2/delta.c
++++ b/fs/jbd2/delta.c
+@@ -2,35 +2,217 @@
+ /*
+  * Journal byte-delta instrumentation (CONFIG_JBD2_DELTA_STATS).
+  *
+- * Counts, per transaction, what the journal writes: metadata blocks (in
+- * jbd2_journal_write_metadata_buffer(), on the exact data sent to the log)
+- * and control blocks (descriptor, revoke and commit blocks, revoke records,
+- * where they are created).  Per-transaction counts live in t_delta, written
+- * only by the commit thread, and are summed into j_delta at the end of the
+- * commit.  Totals are exposed in /proc/fs/jbd2/<dev>/delta.
++ * Where the images come from (see delta.h for the slot rules):
++ *
++ * - Pre-image: do_get_write_access() copies the buffer at the moment it is
++ *   attached to the running transaction T (b_transaction = T, or
++ *   b_next_transaction = T while the previous transaction still commits it).
++ *   This happens under b_state_lock (plus lock_buffer in the first case)
++ *   before do_get_write_access() returns, so no handle of T can have
++ *   modified the buffer yet: every handle needs write access first, and
++ *   the second one sees the buffer already attached; handles of the
++ *   previous transaction have all stopped.  The content at that point is
++ *   the state after all earlier transactions, i.e. what T starts from.
++ *   get_create_access() means the caller rewrites a new block blindly: the
++ *   pre-image is unknown and we diff against zeroes (JBD2_DELTA_*_NEW).
++ *
++ * - Post-image: jbd2_journal_write_metadata_buffer() picks, under
++ *   b_state_lock, the exact data that goes to the log: b_frozen_data if the
++ *   next transaction already made a copy-out, else the buffer itself, which
++ *   nobody can change while we hold b_state_lock (a writer must take it to
++ *   freeze the data first).  We diff after the frozen trigger (which may
++ *   update checksums) and before escaping, which is a log encoding detail.
++ *
++ * - Revoke records are counted where they are written to revoke blocks.
++ *
++ * Statistics: per transaction in t_delta (only the commit thread writes
++ * it), summed into j_delta at the end of commit, exposed in
++ * /proc/fs/jbd2/<dev>/delta.  /sys/module/jbd2/parameters/delta_stats
++ * turns pre-image capture off at run time (blocks then count as "nopre").
+  */
+ 
+ #include <linux/fs.h>
+ #include <linux/jbd2.h>
++#include <linux/highmem.h>
++#include <linux/module.h>
+ #include <linux/proc_fs.h>
+ #include <linux/seq_file.h>
++#include <linux/slab.h>
+ 
+ #include "delta.h"
+ 
++bool jbd2_delta_enabled = true;
++module_param_named(delta_stats, jbd2_delta_enabled, bool, 0644);
++MODULE_PARM_DESC(delta_stats, "Capture metadata pre-images to measure journal byte deltas");
++
++struct delta_result {
++	unsigned int changed;	/* bytes that differ */
++	unsigned int runs;	/* maximal runs of differing bytes */
++	unsigned int first;	/* first differing byte, size if none */
++	unsigned int last;	/* last differing byte */
++};
++
++/* Compare @post with @pre, or with zeroes if @pre is NULL. */
++static void delta_diff(const u8 *pre, const u8 *post, unsigned int size,
++		       struct delta_result *r)
++{
++	unsigned int i, j;
++	bool in_run = false;
++
++	r->changed = 0;
++	r->runs = 0;
++	r->first = size;
++	r->last = 0;
++
++	for (i = 0; i < size; i += sizeof(unsigned long)) {
++		unsigned long a = pre ? *(const unsigned long *)(pre + i) : 0;
++		unsigned long b = *(const unsigned long *)(post + i);
++
++		if (a == b) {
++			in_run = false;
++			continue;
++		}
++		for (j = i; j < i + sizeof(unsigned long); j++) {
++			u8 x = pre ? pre[j] : 0;
++
++			if (x == post[j]) {
++				in_run = false;
++				continue;
++			}
++			r->changed++;
++			if (!in_run)
++				r->runs++;
++			in_run = true;
++			if (j < r->first)
++				r->first = j;
++			r->last = j;
++		}
++	}
++}
++
++char *jbd2_delta_alloc(size_t size)
++{
++	/* No __GFP_NOFAIL: losing a pre-image only loses precision. */
++	return jbd2_alloc(size, GFP_NOFS | __GFP_NOWARN);
++}
++
++static void delta_free_slot(char **slot, size_t size)
++{
++	if (*slot) {
++		jbd2_free(*slot, size);
++		*slot = NULL;
++	}
++}
++
++/* Called under b_state_lock when jh is attached to a new transaction. */
++void jbd2_delta_set_pre(journal_t *journal, struct journal_head *jh,
++			bool next, char **prealloc)
++{
++	struct buffer_head *bh = jh2bh(jh);
++	char **slot = next ? &jh->b_delta_next_pre : &jh->b_delta_pre;
++
++	lockdep_assert_held(&jh->b_state_lock);
++	jh->b_delta_flags &= ~(next ? JBD2_DELTA_NEXT_NEW : JBD2_DELTA_CUR_NEW);
++	delta_free_slot(slot, bh->b_size);
++
++	if (!READ_ONCE(jbd2_delta_enabled))
++		return;
++	if (!buffer_uptodate(bh)) {
++		/* Nothing valid to copy: same as a blind write. */
++		jh->b_delta_flags |= next ? JBD2_DELTA_NEXT_NEW :
++					    JBD2_DELTA_CUR_NEW;
++		return;
++	}
++	if (!*prealloc) {
++		atomic64_inc(&journal->j_delta_pre_nomem);
++		return;
++	}
++	memcpy_from_folio(*prealloc, bh->b_folio, bh_offset(bh), bh->b_size);
++	*slot = *prealloc;
++	*prealloc = NULL;
++	atomic64_inc(&journal->j_delta_pre_copies);
++}
++
++/* get_create_access(): the new content is written without reading the old. */
++void jbd2_delta_set_new(struct journal_head *jh, bool next)
++{
++	lockdep_assert_held(&jh->b_state_lock);
++	delta_free_slot(next ? &jh->b_delta_next_pre : &jh->b_delta_pre,
++			jh2bh(jh)->b_size);
++	jh->b_delta_flags &= ~(next ? JBD2_DELTA_NEXT_NEW : JBD2_DELTA_CUR_NEW);
++	if (READ_ONCE(jbd2_delta_enabled))
++		jh->b_delta_flags |= next ? JBD2_DELTA_NEXT_NEW :
++					    JBD2_DELTA_CUR_NEW;
++}
++
+ /*
+- * The committing transaction writes jh to the log with content @post,
+- * taken from b_frozen_data if @frozen.  Called under b_state_lock by the
+- * commit thread.
++ * The committing transaction is writing jh to the log with content @post.
++ * Called under b_state_lock by the commit thread.
+  */
+ void jbd2_delta_logged(transaction_t *transaction, struct journal_head *jh,
+ 		       const char *post, bool frozen)
+ {
+ 	struct jbd2_delta_stats *ds = &transaction->t_delta;
++	struct buffer_head *bh = jh2bh(jh);
++	unsigned int size = bh->b_size;
++	struct delta_result r;
+ 
+ 	lockdep_assert_held(&jh->b_state_lock);
+ 	ds->ds_meta_blocks++;
+ 	if (frozen)
+ 		ds->ds_frozen_blocks++;
++
++	if (jh->b_delta_pre) {
++		delta_diff(jh->b_delta_pre, post, size, &r);
++		ds->ds_known_blocks++;
++		ds->ds_known_changed += r.changed;
++		ds->ds_known_runs += r.runs;
++		if (r.changed)
++			ds->ds_known_span += r.last - r.first + 1;
++		else
++			ds->ds_unchanged_blocks++;
++	} else if (jh->b_delta_flags & JBD2_DELTA_CUR_NEW) {
++		delta_diff(NULL, post, size, &r);
++		ds->ds_new_blocks++;
++		ds->ds_new_changed += r.changed;
++		ds->ds_new_runs += r.runs;
++	} else {
++		ds->ds_nopre_blocks++;
++	}
++
++	/* This transaction is done with its pre-image. */
++	delta_free_slot(&jh->b_delta_pre, size);
++	jh->b_delta_flags &= ~JBD2_DELTA_CUR_NEW;
++}
++
++/* b_next_transaction is about to become b_transaction. [b_state_lock] */
++void jbd2_delta_refile(struct journal_head *jh)
++{
++	lockdep_assert_held(&jh->b_state_lock);
++	/* Still set if the old transaction never logged the buffer. */
++	delta_free_slot(&jh->b_delta_pre, jh2bh(jh)->b_size);
++	jh->b_delta_pre = jh->b_delta_next_pre;
++	jh->b_delta_next_pre = NULL;
++	jh->b_delta_flags = (jh->b_delta_flags & JBD2_DELTA_NEXT_NEW) ?
++			    JBD2_DELTA_CUR_NEW : 0;
++}
++
++/* jh leaves all transactions. [b_state_lock] */
++void jbd2_delta_unfile(struct journal_head *jh)
++{
++	lockdep_assert_held(&jh->b_state_lock);
++	delta_free_slot(&jh->b_delta_pre, jh2bh(jh)->b_size);
++	delta_free_slot(&jh->b_delta_next_pre, jh2bh(jh)->b_size);
++	jh->b_delta_flags = 0;
++}
++
++/* Last reference to jh dropped: nothing should be left, but be safe. */
++void jbd2_delta_release(struct journal_head *jh, size_t size)
++{
++	if (WARN_ON_ONCE(jh->b_delta_pre || jh->b_delta_next_pre)) {
++		delta_free_slot(&jh->b_delta_pre, size);
++		delta_free_slot(&jh->b_delta_next_pre, size);
++	}
+ }
+ 
+ void jbd2_delta_end_commit(journal_t *journal, transaction_t *transaction)
+@@ -43,6 +225,15 @@ void jbd2_delta_end_commit(journal_t *journal, transaction_t *transaction)
+ 	spin_lock(&journal->j_history_lock);
+ 	j->ds_transactions	+= t->ds_transactions;
+ 	j->ds_meta_blocks	+= t->ds_meta_blocks;
++	j->ds_known_blocks	+= t->ds_known_blocks;
++	j->ds_known_changed	+= t->ds_known_changed;
++	j->ds_known_span	+= t->ds_known_span;
++	j->ds_known_runs	+= t->ds_known_runs;
++	j->ds_unchanged_blocks	+= t->ds_unchanged_blocks;
++	j->ds_new_blocks	+= t->ds_new_blocks;
++	j->ds_new_changed	+= t->ds_new_changed;
++	j->ds_new_runs		+= t->ds_new_runs;
++	j->ds_nopre_blocks	+= t->ds_nopre_blocks;
+ 	j->ds_frozen_blocks	+= t->ds_frozen_blocks;
+ 	j->ds_desc_blocks	+= t->ds_desc_blocks;
+ 	j->ds_tag_bytes		+= t->ds_tag_bytes;
+@@ -60,14 +251,29 @@ static int jbd2_delta_show(struct seq_file *seq, void *v)
+ 	journal_t *journal = seq->private;
+ 	struct jbd2_delta_stats s;
+ 	u64 bs = journal->j_blocksize;
++	u64 logged, needed;
+ 
+ 	spin_lock(&journal->j_history_lock);
+ 	s = journal->j_delta;
+ 	spin_unlock(&journal->j_history_lock);
+ 
+ 	seq_printf(seq, "blocksize %llu\n", bs);
++	seq_printf(seq, "capture %d\n", READ_ONCE(jbd2_delta_enabled));
++	seq_printf(seq, "pre_copies %lld\n",
++		   (long long)atomic64_read(&journal->j_delta_pre_copies));
++	seq_printf(seq, "pre_nomem %lld\n",
++		   (long long)atomic64_read(&journal->j_delta_pre_nomem));
+ 	seq_printf(seq, "transactions %llu\n", s.ds_transactions);
+ 	seq_printf(seq, "meta_blocks %llu\n", s.ds_meta_blocks);
++	seq_printf(seq, "known_blocks %llu\n", s.ds_known_blocks);
++	seq_printf(seq, "known_changed_bytes %llu\n", s.ds_known_changed);
++	seq_printf(seq, "known_span_bytes %llu\n", s.ds_known_span);
++	seq_printf(seq, "known_runs %llu\n", s.ds_known_runs);
++	seq_printf(seq, "unchanged_blocks %llu\n", s.ds_unchanged_blocks);
++	seq_printf(seq, "new_blocks %llu\n", s.ds_new_blocks);
++	seq_printf(seq, "new_nonzero_bytes %llu\n", s.ds_new_changed);
++	seq_printf(seq, "new_runs %llu\n", s.ds_new_runs);
++	seq_printf(seq, "nopre_blocks %llu\n", s.ds_nopre_blocks);
+ 	seq_printf(seq, "frozen_blocks %llu\n", s.ds_frozen_blocks);
+ 	seq_printf(seq, "desc_blocks %llu\n", s.ds_desc_blocks);
+ 	seq_printf(seq, "tag_bytes %llu\n", s.ds_tag_bytes);
+@@ -75,10 +281,19 @@ static int jbd2_delta_show(struct seq_file *seq, void *v)
+ 	seq_printf(seq, "revoke_records %llu\n", s.ds_revoke_records);
+ 	seq_printf(seq, "revoke_record_bytes %llu\n", s.ds_revoke_bytes);
+ 	seq_printf(seq, "commit_blocks %llu\n", s.ds_commit_blocks);
+-	/* Every block the journal wrote for these transactions. */
+-	seq_printf(seq, "logged_bytes %llu\n",
+-		   (s.ds_meta_blocks + s.ds_desc_blocks + s.ds_revoke_blocks +
+-		    s.ds_commit_blocks) * bs);
++
++	/*
++	 * Derived totals.  logged: every block the journal wrote for these
++	 * transactions.  needed: lower bound = changed bytes (new blocks
++	 * diffed against zeroes, missing pre-images counted as full blocks)
++	 * plus revoke record payload.
++	 */
++	logged = (s.ds_meta_blocks + s.ds_desc_blocks + s.ds_revoke_blocks +
++		  s.ds_commit_blocks) * bs;
++	needed = s.ds_known_changed + s.ds_new_changed +
++		 s.ds_nopre_blocks * bs + s.ds_revoke_bytes;
++	seq_printf(seq, "logged_bytes %llu\n", logged);
++	seq_printf(seq, "needed_bytes %llu\n", needed);
+ 	return 0;
+ }
+ 
+@@ -95,6 +310,8 @@ static ssize_t jbd2_delta_write(struct file *file, const char __user *buf,
+ 	spin_lock(&journal->j_history_lock);
+ 	memset(&journal->j_delta, 0, sizeof(journal->j_delta));
+ 	spin_unlock(&journal->j_history_lock);
++	atomic64_set(&journal->j_delta_pre_copies, 0);
++	atomic64_set(&journal->j_delta_pre_nomem, 0);
+ 	return count;
+ }
+ 
+diff --git a/fs/jbd2/delta.h b/fs/jbd2/delta.h
+index adaef20d7..69cb3f994 100644
+--- a/fs/jbd2/delta.h
++++ b/fs/jbd2/delta.h
+@@ -2,19 +2,53 @@
+ /*
+  * Journal byte-delta instrumentation (CONFIG_JBD2_DELTA_STATS).
+  *
+- * Counts what the journal writes for each transaction: metadata blocks and
+- * control blocks (descriptor, revoke, commit).  It only observes: it never
+- * changes which buffers are journaled, their content, or the IO ordering.
++ * Measures, for every metadata block a transaction logs, how many bytes
++ * actually changed between the block's pre-image (its content when the
++ * transaction first got write access to it) and its post-image (the exact
++ * image written to the log at commit).  It only observes: it never changes
++ * which buffers are journaled, their content, or the ordering of any IO.
++ *
++ * Pre-image slots live in the journal_head, protected by b_state_lock:
++ *   b_delta_pre       belongs to jh->b_transaction
++ *   b_delta_next_pre  belongs to jh->b_next_transaction
++ * and follow the buffer when jbd2 refiles it from the committing transaction
++ * to the next one.
+  */
+ #ifndef _JBD2_DELTA_H
+ #define _JBD2_DELTA_H
+ 
+ #include <linux/jbd2.h>
+ 
++#define JBD2_DELTA_CUR_NEW	0x1	/* b_transaction: pre-image unknown */
++#define JBD2_DELTA_NEXT_NEW	0x2	/* b_next_transaction: pre-image unknown */
++
+ #ifdef CONFIG_JBD2_DELTA_STATS
+ 
++extern bool jbd2_delta_enabled;
++
++/*
++ * Pre-image capture in do_get_write_access(), which runs under spinlocks:
++ * jbd2_delta_need_alloc() says whether the caller must drop its locks,
++ * allocate with jbd2_delta_alloc() and retry (at most once per call);
++ * jbd2_delta_set_pre() then copies the buffer into the preallocated memory.
++ */
++static inline bool jbd2_delta_need_alloc(char *prealloc, bool *tried)
++{
++	if (!READ_ONCE(jbd2_delta_enabled) || prealloc || *tried)
++		return false;
++	*tried = true;
++	return true;
++}
++
++char *jbd2_delta_alloc(size_t size);
++void jbd2_delta_set_pre(journal_t *journal, struct journal_head *jh,
++			bool next, char **prealloc);
++void jbd2_delta_set_new(struct journal_head *jh, bool next);
+ void jbd2_delta_logged(transaction_t *transaction, struct journal_head *jh,
+ 		       const char *post, bool frozen);
++void jbd2_delta_refile(struct journal_head *jh);
++void jbd2_delta_unfile(struct journal_head *jh);
++void jbd2_delta_release(struct journal_head *jh, size_t size);
+ void jbd2_delta_end_commit(journal_t *journal, transaction_t *transaction);
+ void jbd2_delta_proc_init(journal_t *journal);
+ void jbd2_delta_proc_exit(journal_t *journal);
+@@ -47,8 +81,19 @@ static inline void jbd2_delta_add_revoke(transaction_t *transaction, int sz)
+ 
+ #else /* !CONFIG_JBD2_DELTA_STATS */
+ 
++static inline bool jbd2_delta_need_alloc(char *prealloc, bool *tried)
++{
++	return false;
++}
++static inline char *jbd2_delta_alloc(size_t size) { return NULL; }
++static inline void jbd2_delta_set_pre(journal_t *journal,
++		struct journal_head *jh, bool next, char **prealloc) {}
++static inline void jbd2_delta_set_new(struct journal_head *jh, bool next) {}
+ static inline void jbd2_delta_logged(transaction_t *transaction,
+ 		struct journal_head *jh, const char *post, bool frozen) {}
++static inline void jbd2_delta_refile(struct journal_head *jh) {}
++static inline void jbd2_delta_unfile(struct journal_head *jh) {}
++static inline void jbd2_delta_release(struct journal_head *jh, size_t size) {}
+ static inline void jbd2_delta_end_commit(journal_t *journal,
+ 		transaction_t *transaction) {}
+ static inline void jbd2_delta_proc_init(journal_t *journal) {}
+diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
+index cf529b731..6b31dc311 100644
+--- a/fs/jbd2/journal.c
++++ b/fs/jbd2/journal.c
+@@ -357,7 +357,7 @@ int jbd2_journal_write_metadata_buffer(transaction_t *transaction,
+ 	 * we use that version of the data for the commit.
+ 	 */
+ 	if (jh_in->b_frozen_data) {
+-		/* The copy-out is what goes to the log. */
++		/* Post-image: the copy-out is what goes to the log. */
+ 		jbd2_delta_logged(transaction, jh_in, jh_in->b_frozen_data, true);
+ 		new_folio = virt_to_folio(jh_in->b_frozen_data);
+ 		new_offset = offset_in_folio(new_folio, jh_in->b_frozen_data);
+@@ -380,8 +380,9 @@ int jbd2_journal_write_metadata_buffer(transaction_t *transaction,
+ 		jbd2_buffer_frozen_trigger(jh_in, mapped_data,
+ 					   jh_in->b_triggers);
+ 		/*
+-		 * bh itself is logged.  Nobody can modify it while we hold
+-		 * b_state_lock (a writer must freeze it first).
++		 * Post-image: bh itself is logged.  Nobody can modify it while
++		 * we hold b_state_lock (a writer must freeze it first), and any
++		 * escape copy made below is taken from this same content.
+ 		 */
+ 		jbd2_delta_logged(transaction, jh_in, mapped_data, false);
+ 		do_escape = jbd2_data_needs_escaping(mapped_data);
+@@ -2995,6 +2996,7 @@ static void journal_release_journal_head(struct journal_head *jh, size_t b_size)
+ 		printk(KERN_WARNING "%s: freeing b_committed_data\n", __func__);
+ 		jbd2_free(jh->b_committed_data, b_size);
+ 	}
++	jbd2_delta_release(jh, b_size);
+ 	journal_free_journal_head(jh);
+ }
+ 
+diff --git a/fs/jbd2/transaction.c b/fs/jbd2/transaction.c
+index 4885903bb..97e0c1f6f 100644
+--- a/fs/jbd2/transaction.c
++++ b/fs/jbd2/transaction.c
+@@ -29,6 +29,7 @@
+ #include <linux/sched/mm.h>
+ 
+ #include <trace/events/jbd2.h>
++#include "delta.h"
+ 
+ static void __jbd2_journal_temp_unlink_buffer(struct journal_head *jh);
+ static void __jbd2_journal_unfile_buffer(struct journal_head *jh);
+@@ -953,6 +954,8 @@ do_get_write_access(handle_t *handle, struct journal_head *jh,
+ 	journal_t *journal;
+ 	int error;
+ 	char *frozen_buffer = NULL;
++	char *delta_pre = NULL;
++	bool delta_tried = false;
+ 	unsigned long start_lock, time_lock;
+ 
+ 	journal = transaction->t_journal;
+@@ -1044,6 +1047,14 @@ do_get_write_access(handle_t *handle, struct journal_head *jh,
+ 			jbd2_journal_abort(journal, error);
+ 			goto out;
+ 		}
++		if (jbd2_delta_need_alloc(delta_pre, &delta_tried)) {
++			spin_unlock(&jh->b_state_lock);
++			unlock_buffer(bh);
++			delta_pre = jbd2_delta_alloc(bh->b_size);
++			goto repeat;
++		}
++		/* No handle of this transaction modified bh yet. */
++		jbd2_delta_set_pre(journal, jh, false, &delta_pre);
+ 		JBUFFER_TRACE(jh, "file as BJ_Reserved");
+ 		/*
+ 		 * Make sure all stores to jh (b_modified, b_frozen_data) are
+@@ -1140,6 +1151,16 @@ do_get_write_access(handle_t *handle, struct journal_head *jh,
+ 		jbd2_freeze_jh_data(jh);
+ 	}
+ attach_next:
++	if (jbd2_delta_need_alloc(delta_pre, &delta_tried)) {
++		spin_unlock(&jh->b_state_lock);
++		delta_pre = jbd2_delta_alloc(jh2bh(jh)->b_size);
++		goto repeat;
++	}
++	/*
++	 * The committing transaction no longer changes bh and this one has
++	 * not touched it yet: bh holds this transaction's pre-image.
++	 */
++	jbd2_delta_set_pre(journal, jh, true, &delta_pre);
+ 	/*
+ 	 * Make sure all stores to jh (b_modified, b_frozen_data) are visible
+ 	 * before attaching it to the running transaction. Paired with barrier
+@@ -1160,6 +1181,8 @@ do_get_write_access(handle_t *handle, struct journal_head *jh,
+ out:
+ 	if (unlikely(frozen_buffer))	/* It's usually NULL */
+ 		jbd2_free(frozen_buffer, bh->b_size);
++	if (delta_pre)			/* Raced or not needed */
++		jbd2_free(delta_pre, bh->b_size);
+ 
+ 	JBUFFER_TRACE(jh, "exit");
+ 	return error;
+@@ -1342,6 +1365,8 @@ int jbd2_journal_get_create_access(handle_t *handle, struct buffer_head *bh)
+ 		clear_buffer_dirty(jh2bh(jh));
+ 		/* first access by this transaction */
+ 		jh->b_modified = 0;
++		/* The caller fills the block without reading it. */
++		jbd2_delta_set_new(jh, false);
+ 
+ 		JBUFFER_TRACE(jh, "file as BJ_Reserved");
+ 		spin_lock(&journal->j_list_lock);
+@@ -1350,6 +1375,7 @@ int jbd2_journal_get_create_access(handle_t *handle, struct buffer_head *bh)
+ 	} else if (jh->b_transaction == journal->j_committing_transaction) {
+ 		/* first access by this transaction */
+ 		jh->b_modified = 0;
++		jbd2_delta_set_new(jh, true);
+ 
+ 		JBUFFER_TRACE(jh, "set next transaction");
+ 		spin_lock(&journal->j_list_lock);
+@@ -2135,6 +2161,7 @@ static void __jbd2_journal_unfile_buffer(struct journal_head *jh)
+ 	J_ASSERT_JH(jh, jh->b_next_transaction == NULL);
+ 
+ 	__jbd2_journal_temp_unlink_buffer(jh);
++	jbd2_delta_unfile(jh);
+ 	jh->b_transaction = NULL;
+ }
+ 
+@@ -2646,6 +2673,9 @@ bool __jbd2_journal_refile_buffer(struct journal_head *jh)
+ 	 */
+ 	J_ASSERT_JH(jh, jh->b_transaction != NULL);
+ 
++	/* The next transaction's pre-image becomes the current one. */
++	jbd2_delta_refile(jh);
++
+ 	/*
+ 	 * We set b_transaction here because b_next_transaction will inherit
+ 	 * our jh reference and thus __jbd2_journal_file_buffer() must not
+diff --git a/include/linux/jbd2.h b/include/linux/jbd2.h
+index d30b8af74..0ea8856d9 100644
+--- a/include/linux/jbd2.h
++++ b/include/linux/jbd2.h
+@@ -572,13 +572,26 @@ struct transaction_chp_stats_s {
+ 
+ #ifdef CONFIG_JBD2_DELTA_STATS
+ /*
+- * Journal byte-delta statistics (CONFIG_JBD2_DELTA_STATS): what the journal
+- * writes for each transaction.
++ * Journal byte-delta statistics (CONFIG_JBD2_DELTA_STATS).
++ *
++ * For every metadata block a transaction writes to the log, the logged image
++ * (post-image) is compared with the block's content when the transaction
++ * first got write access to it (pre-image).  The changed bytes are a lower
++ * bound on what the journal needs to log; everything else is overhead.
+  */
+ struct jbd2_delta_stats {
+ 	u64	ds_transactions;	/* committed transactions */
+ 	u64	ds_meta_blocks;		/* metadata blocks written to the log */
+-	u64	ds_frozen_blocks;	/* ... logged from b_frozen_data */
++	u64	ds_known_blocks;	/* ... whose pre-image is known */
++	u64	ds_known_changed;	/* bytes differing from the pre-image */
++	u64	ds_known_span;		/* sum of first..last changed byte spans */
++	u64	ds_known_runs;		/* runs of contiguous changed bytes */
++	u64	ds_unchanged_blocks;	/* known pre-image, no byte changed */
++	u64	ds_new_blocks;		/* pre-image unknown (get_create_access) */
++	u64	ds_new_changed;		/* bytes != 0 in those (diff vs zeroes) */
++	u64	ds_new_runs;		/* runs of non-zero bytes in those */
++	u64	ds_nopre_blocks;	/* pre-image missing: disabled or ENOMEM */
++	u64	ds_frozen_blocks;	/* post-image taken from b_frozen_data */
+ 	u64	ds_desc_blocks;		/* descriptor blocks */
+ 	u64	ds_tag_bytes;		/* block tag (+ UUID) bytes in descriptors */
+ 	u64	ds_revoke_blocks;	/* revoke blocks */
+@@ -1276,6 +1289,13 @@ struct journal_s
+ 	 * [j_history_lock]
+ 	 */
+ 	struct jbd2_delta_stats	j_delta;
++
++	/**
++	 * @j_delta_pre_copies: Pre-images taken. @j_delta_pre_nomem: pre-images
++	 * lost to allocation failure.
++	 */
++	atomic64_t		j_delta_pre_copies;
++	atomic64_t		j_delta_pre_nomem;
+ #endif
+ 
+ 	/**
+diff --git a/include/linux/journal-head.h b/include/linux/journal-head.h
+index 75bc56109..133fc7df3 100644
+--- a/include/linux/journal-head.h
++++ b/include/linux/journal-head.h
+@@ -109,6 +109,21 @@ struct journal_head {
+ 
+ 	/* Trigger type for the committing transaction's frozen data */
+ 	struct jbd2_buffer_trigger_type *b_frozen_triggers;
++
++#ifdef CONFIG_JBD2_DELTA_STATS
++	/*
++	 * Pre-image of the buffer, taken when b_transaction first got write
++	 * access to it, used to measure how many bytes that transaction really
++	 * changed when it logs the buffer.  NULL if unknown. [b_state_lock]
++	 */
++	char *b_delta_pre;
++
++	/* Same, for b_next_transaction. [b_state_lock] */
++	char *b_delta_next_pre;
++
++	/* JBD2_DELTA_* flags. [b_state_lock] */
++	unsigned int b_delta_flags;
++#endif
+ };
+ 
+ #endif		/* JOURNAL_HEAD_H_INCLUDED */

@@ -21,3 +21,4 @@ bzImage
 .idea/
 .DS_Store
 /ci-linux/
+/linux-debug/

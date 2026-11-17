@@ -1,0 +1,236 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Amine Nouira <aminenouira123@gmail.com>
+Date: Tue, 17 Nov 2026 16:44:38 +0100
+Subject: [PATCH 3/3] jbd2: add byte-delta tracepoints
+
+Add two tracepoints next to the totals of /proc/fs/jbd2/<dev>/delta:
+
+- jbd2_delta_block: one event per logged metadata block, with the
+  transaction, the block number, the kind of pre-image (known, new
+  block diffed against zeroes, or missing), the changed bytes and runs,
+  and the first and last changed byte.  Block numbers can be mapped to
+  ext4 structures offline to find where the journal overhead comes
+  from.
+- jbd2_delta_commit: one event per committed transaction, with its
+  per-transaction counts, so that they can be checked against
+  jbd2_run_stats.
+
+Signed-off-by: Amine Nouira <aminenouira123@gmail.com>
+---
+ fs/jbd2/Kconfig             |   5 +-
+ fs/jbd2/delta.c             |  21 +++++++-
+ include/trace/events/jbd2.h | 103 ++++++++++++++++++++++++++++++++++++
+ 3 files changed, 126 insertions(+), 3 deletions(-)
+
+diff --git a/fs/jbd2/Kconfig b/fs/jbd2/Kconfig
+index 69f6eda06..302c9d664 100644
+--- a/fs/jbd2/Kconfig
++++ b/fs/jbd2/Kconfig
+@@ -46,8 +46,9 @@ config JBD2_DELTA_STATS
+ 	  needs, next to what it actually writes.  The journal format, the
+ 	  logged data and the commit ordering are not changed.
+ 
+-	  Totals are in /proc/fs/jbd2/<dev>/delta (write to reset).  Capture
+-	  can be turned off at run time with
++	  Totals are in /proc/fs/jbd2/<dev>/delta (write to reset), and the
++	  jbd2_delta_block and jbd2_delta_commit tracepoints give per-block and
++	  per-transaction detail.  Capture can be turned off at run time with
+ 	  /sys/module/jbd2/parameters/delta_stats.
+ 
+ 	  It costs one block copy per buffer and transaction plus one compare
+diff --git a/fs/jbd2/delta.c b/fs/jbd2/delta.c
+index 4259e0a73..9fd67038d 100644
+--- a/fs/jbd2/delta.c
++++ b/fs/jbd2/delta.c
+@@ -27,7 +27,8 @@
+  *
+  * Statistics: per transaction in t_delta (only the commit thread writes
+  * it), summed into j_delta at the end of commit, exposed in
+- * /proc/fs/jbd2/<dev>/delta.  /sys/module/jbd2/parameters/delta_stats
++ * /proc/fs/jbd2/<dev>/delta and through the jbd2_delta_block and
++ * jbd2_delta_commit tracepoints.  /sys/module/jbd2/parameters/delta_stats
+  * turns pre-image capture off at run time (blocks then count as "nopre").
+  */
+ 
+@@ -38,6 +39,7 @@
+ #include <linux/proc_fs.h>
+ #include <linux/seq_file.h>
+ #include <linux/slab.h>
++#include <trace/events/jbd2.h>
+ 
+ #include "delta.h"
+ 
+@@ -45,6 +47,8 @@ bool jbd2_delta_enabled = true;
+ module_param_named(delta_stats, jbd2_delta_enabled, bool, 0644);
+ MODULE_PARM_DESC(delta_stats, "Capture metadata pre-images to measure journal byte deltas");
+ 
++enum { DELTA_KNOWN, DELTA_NEW, DELTA_NOPRE };
++
+ struct delta_result {
+ 	unsigned int changed;	/* bytes that differ */
+ 	unsigned int runs;	/* maximal runs of differing bytes */
+@@ -156,6 +160,7 @@ void jbd2_delta_logged(transaction_t *transaction, struct journal_head *jh,
+ 	struct buffer_head *bh = jh2bh(jh);
+ 	unsigned int size = bh->b_size;
+ 	struct delta_result r;
++	int kind;
+ 
+ 	lockdep_assert_held(&jh->b_state_lock);
+ 	ds->ds_meta_blocks++;
+@@ -163,6 +168,7 @@ void jbd2_delta_logged(transaction_t *transaction, struct journal_head *jh,
+ 		ds->ds_frozen_blocks++;
+ 
+ 	if (jh->b_delta_pre) {
++		kind = DELTA_KNOWN;
+ 		delta_diff(jh->b_delta_pre, post, size, &r);
+ 		ds->ds_known_blocks++;
+ 		ds->ds_known_changed += r.changed;
+@@ -172,14 +178,24 @@ void jbd2_delta_logged(transaction_t *transaction, struct journal_head *jh,
+ 		else
+ 			ds->ds_unchanged_blocks++;
+ 	} else if (jh->b_delta_flags & JBD2_DELTA_CUR_NEW) {
++		kind = DELTA_NEW;
+ 		delta_diff(NULL, post, size, &r);
+ 		ds->ds_new_blocks++;
+ 		ds->ds_new_changed += r.changed;
+ 		ds->ds_new_runs += r.runs;
+ 	} else {
++		kind = DELTA_NOPRE;
++		r.changed = size;
++		r.runs = 1;
++		r.first = 0;
++		r.last = size - 1;
+ 		ds->ds_nopre_blocks++;
+ 	}
+ 
++	trace_jbd2_delta_block(transaction->t_journal->j_fs_dev->bd_dev,
++			       transaction->t_tid, bh->b_blocknr, kind,
++			       r.changed, r.runs, r.first, r.last);
++
+ 	/* This transaction is done with its pre-image. */
+ 	delta_free_slot(&jh->b_delta_pre, size);
+ 	jh->b_delta_flags &= ~JBD2_DELTA_CUR_NEW;
+@@ -242,6 +258,9 @@ void jbd2_delta_end_commit(journal_t *journal, transaction_t *transaction)
+ 	j->ds_revoke_bytes	+= t->ds_revoke_bytes;
+ 	j->ds_commit_blocks	+= t->ds_commit_blocks;
+ 	spin_unlock(&journal->j_history_lock);
++
++	trace_jbd2_delta_commit(journal->j_fs_dev->bd_dev, transaction->t_tid,
++				journal->j_blocksize, t);
+ }
+ 
+ /* /proc/fs/jbd2/<dev>/delta: read for totals, write anything to reset. */
+diff --git a/include/trace/events/jbd2.h b/include/trace/events/jbd2.h
+index 5646ae15a..8acfc112a 100644
+--- a/include/trace/events/jbd2.h
++++ b/include/trace/events/jbd2.h
+@@ -491,6 +491,109 @@ TRACE_EVENT(jbd2_shrink_checkpoint_list,
+ 		  __entry->nr_freed, __entry->next_tid)
+ );
+ 
++#ifdef CONFIG_JBD2_DELTA_STATS
++/* kind: 0 = known pre-image, 1 = new block (diff vs zeroes), 2 = no pre-image */
++TRACE_EVENT(jbd2_delta_block,
++	TP_PROTO(dev_t dev, tid_t tid, sector_t blocknr, int kind,
++		 unsigned int changed, unsigned int runs,
++		 unsigned int first, unsigned int last),
++
++	TP_ARGS(dev, tid, blocknr, kind, changed, runs, first, last),
++
++	TP_STRUCT__entry(
++		__field(	dev_t,		dev		)
++		__field(	tid_t,		tid		)
++		__field(	sector_t,	blocknr		)
++		__field(	int,		kind		)
++		__field(	unsigned int,	changed		)
++		__field(	unsigned int,	runs		)
++		__field(	unsigned int,	first		)
++		__field(	unsigned int,	last		)
++	),
++
++	TP_fast_assign(
++		__entry->dev		= dev;
++		__entry->tid		= tid;
++		__entry->blocknr	= blocknr;
++		__entry->kind		= kind;
++		__entry->changed	= changed;
++		__entry->runs		= runs;
++		__entry->first		= first;
++		__entry->last		= last;
++	),
++
++	TP_printk("dev %d,%d tid %u block %llu kind %s changed %u runs %u "
++		  "first %u last %u",
++		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->tid,
++		  (unsigned long long)__entry->blocknr,
++		  __print_symbolic(__entry->kind, { 0, "known" }, { 1, "new" },
++				   { 2, "nopre" }),
++		  __entry->changed, __entry->runs, __entry->first,
++		  __entry->last)
++);
++
++TRACE_EVENT(jbd2_delta_commit,
++	TP_PROTO(dev_t dev, tid_t tid, unsigned int blocksize,
++		 struct jbd2_delta_stats *s),
++
++	TP_ARGS(dev, tid, blocksize, s),
++
++	TP_STRUCT__entry(
++		__field(	dev_t,	dev		)
++		__field(	tid_t,	tid		)
++		__field(	unsigned int, blocksize	)
++		__field(	u64,	meta_blocks	)
++		__field(	u64,	known_blocks	)
++		__field(	u64,	known_changed	)
++		__field(	u64,	known_runs	)
++		__field(	u64,	unchanged_blocks )
++		__field(	u64,	new_blocks	)
++		__field(	u64,	new_changed	)
++		__field(	u64,	nopre_blocks	)
++		__field(	u64,	desc_blocks	)
++		__field(	u64,	revoke_blocks	)
++		__field(	u64,	revoke_records	)
++		__field(	u64,	revoke_bytes	)
++		__field(	u64,	commit_blocks	)
++		__field(	u64,	frozen_blocks	)
++	),
++
++	TP_fast_assign(
++		__entry->dev		= dev;
++		__entry->tid		= tid;
++		__entry->blocksize	= blocksize;
++		__entry->meta_blocks	= s->ds_meta_blocks;
++		__entry->known_blocks	= s->ds_known_blocks;
++		__entry->known_changed	= s->ds_known_changed;
++		__entry->known_runs	= s->ds_known_runs;
++		__entry->unchanged_blocks = s->ds_unchanged_blocks;
++		__entry->new_blocks	= s->ds_new_blocks;
++		__entry->new_changed	= s->ds_new_changed;
++		__entry->nopre_blocks	= s->ds_nopre_blocks;
++		__entry->desc_blocks	= s->ds_desc_blocks;
++		__entry->revoke_blocks	= s->ds_revoke_blocks;
++		__entry->revoke_records	= s->ds_revoke_records;
++		__entry->revoke_bytes	= s->ds_revoke_bytes;
++		__entry->commit_blocks	= s->ds_commit_blocks;
++		__entry->frozen_blocks	= s->ds_frozen_blocks;
++	),
++
++	TP_printk("dev %d,%d tid %u bs %u meta %llu known %llu changed %llu "
++		  "runs %llu unchanged %llu new %llu new_nonzero %llu "
++		  "nopre %llu desc %llu revoke_blocks %llu revoke_records %llu "
++		  "revoke_bytes %llu commit %llu frozen %llu",
++		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->tid,
++		  __entry->blocksize, __entry->meta_blocks,
++		  __entry->known_blocks, __entry->known_changed,
++		  __entry->known_runs, __entry->unchanged_blocks,
++		  __entry->new_blocks, __entry->new_changed,
++		  __entry->nopre_blocks, __entry->desc_blocks,
++		  __entry->revoke_blocks, __entry->revoke_records,
++		  __entry->revoke_bytes, __entry->commit_blocks,
++		  __entry->frozen_blocks)
++);
++#endif /* CONFIG_JBD2_DELTA_STATS */
++
+ #endif /* _TRACE_JBD2_H */
+ 
+ /* This part must be outside protection */

@@ -53,9 +53,21 @@ These are **not** in the repo (see `.gitignore`); each member recreates them loc
 | `scripts/setup-bench.sh` | Clones the ATC'24 artifact at a pinned commit and builds `bench/bin/fsync_bm`. |
 | `scripts/mkdisk.sh <img\|dev> [size]` | Creates the test filesystem: ext4, no fast_commit, no lazy init. **Erases the target.** |
 | `scripts/vm.sh ['cmd']` | Option A only: boots `linux/` in a throwaway virtme-ng guest. |
-| `bench/run_fsync.sh -d <dev> N SIZE FREQ OUT` | Mounts the test device with `data=ordered`, runs fsync_bm, and records machine info and `/proc/fs/jbd2/<dev>-*/info` before and after. |
+| `bench/run_fsync.sh -d <dev> N SIZE FREQ OUT` | Mounts the test device with `data=ordered`, runs fsync_bm, and records machine info and `/proc/fs/jbd2/<dev>-*/info` before and after (plus `/proc/fs/jbd2/<dev>-*/delta` on a patched kernel). |
+| `scripts/test-delta.sh -d <dev> [OUT]` | Sanity test of the patch, run as root in the patched kernel: a mixed metadata workload (including frozen buffers and revokes), then accounting invariants, a per-transaction comparison with `jbd2_run_stats`, and a dmesg/kmemleak check. |
 
 All scripts locate the repo from their own path, so the clone can live anywhere.
+
+**Debug kernel.** To catch locking and memory bugs in the patch, build a second tree with
+`scripts/debug.config` (lockdep, KASAN, kmemleak) and run `scripts/test-delta.sh` in it. Keep it
+separate from the measurement tree, for example as a git worktree:
+
+```sh
+git -C linux worktree add -b aos-debug ../linux-debug aos
+cp linux/.config linux-debug/ && cat scripts/debug.config >> linux-debug/.config
+make -C linux-debug olddefconfig && make -C linux-debug -j$(nproc)
+LINUX_DIR=$PWD/linux-debug VM_MEM=4G scripts/vm.sh 'scripts/test-delta.sh -d /dev/vda'
+```
 
 ## Setup
 

@@ -9,7 +9,7 @@
 # Usage: scripts/test-delta.sh -d <dev> [-m <mnt>] [outfile]   (the fs on <dev> is reused, d/ wiped)
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")/.." && pwd)
-DEV= MNT=/tmp/aos-test
+DEV='' MNT=/tmp/aos-test
 while getopts "d:m:" o; do case $o in d) DEV=$OPTARG ;; m) MNT=$OPTARG ;; *) exit 2 ;; esac; done
 shift $((OPTIND - 1)); OUT=${1:-/dev/stdout}
 [ -b "$DEV" ] || { echo "usage: $0 -d <dev> [-m mnt] [out]" >&2; exit 2; }

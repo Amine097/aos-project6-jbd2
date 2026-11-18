@@ -1,0 +1,46 @@
+#!/usr/bin/env bpftrace
+/*
+ * Journal commit latency using the standard jbd2 tracepoints.
+ * Works on vanilla and instrumented kernels with these tracepoints enabled.
+ *
+ * Usage: sudo bpftrace scripts/jbd2-latency.bt <encoded-dev>
+ * Example: /dev/sdb (major=8, minor=16): encoded-dev = (8 << 20) | 16 = 8388624.
+ * Read /sys/kernel/tracing/events/jbd2/{jbd2_start_commit,jbd2_end_commit}/format
+ * if the tracepoint fields differ on your kernel.
+ *
+ * Measures elapsed wall time of the kernel commit path, not fsync() latency.
+ * Only commits with BOTH start and end observed contribute to the histogram.
+ */
+BEGIN
+{
+    printf("Tracing jbd2 commit latency for dev=%u; Ctrl+C to stop.\n", $1);
+}
+
+tracepoint:jbd2:jbd2_start_commit
+/args->dev == $1/
+{
+    @start_ns[args->transaction] = nsecs;
+    @started = count();
+}
+
+tracepoint:jbd2:jbd2_end_commit
+/args->dev == $1/
+{
+    @finished = count();
+    if (has_key(@start_ns, args->transaction)) {
+        $elapsed_ns = nsecs - @start_ns[args->transaction];
+        @latency_us = hist($elapsed_ns / 1000);
+        @latency_ns_sum = sum($elapsed_ns);
+        @latency_ns_max = max($elapsed_ns);
+        @matched = count();
+        _ = delete(@start_ns, args->transaction);    } else {
+        @end_without_start = count();
+    }
+}
+
+END
+{
+    printf("Latency histogram is in microseconds; sum/max are nanoseconds.\n");
+    printf("Unmatched starts may remain if tracing stops during a commit.\n");
+    clear(@start_ns);
+}

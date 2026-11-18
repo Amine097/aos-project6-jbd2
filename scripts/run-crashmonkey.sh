@@ -7,6 +7,8 @@
 #           -w build/tests/seq1/<workload>.so -k patched
 set -euo pipefail
 ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+# shellcheck source=scripts/part2-device-safe.sh
+source "$ROOT/scripts/part2-device-safe.sh"
 CM_DIR=
 FLAG_DEV=
 WORKLOAD=
@@ -48,12 +50,7 @@ else
     SO=$(realpath -e -- "$CM_DIR/$WORKLOAD")
 fi
 [[ -f "$SO" && $SO == *.so ]] || { echo "Expected a compiled CrashMonkey .so" >&2; exit 1; }
-root_source=$(findmnt -n -o SOURCE /)
-root_parent=$(lsblk -spno NAME "$root_source" 2>/dev/null | tail -1 || :)
-flag_parent=$(lsblk -spno NAME "$FLAG_DEV" 2>/dev/null | tail -1 || :)
-[[ -n $root_parent && -n $flag_parent && "$root_parent" != "$flag_parent" ]] || {
-    echo "Refusing to use a device that may be the root disk" >&2; exit 1;
-}
+part2_check_device "$FLAG_DEV"
 if findmnt -rn -S "$FLAG_DEV" >/dev/null; then
     echo "Refusing mounted device. Unmount before testing." >&2; exit 1
 fi
@@ -63,14 +60,31 @@ if (( DRY )); then
     exit 0
 fi
 (( EUID == 0 )) || { echo "Run with sudo" >&2; exit 1; }
+for module in cow_brd disk_wrapper; do
+    [[ -f "$CM_DIR/build/$module.ko" ]] || {
+        echo "Module was not built for the running kernel: $module.ko" >&2
+        exit 1
+    }
+    vermagic=$(modinfo -F vermagic "$CM_DIR/build/$module.ko")
+    [[ ${vermagic%% *} == "$(uname -r)" ]] || {
+        echo "Module vermagic does not match the running kernel: $module" >&2
+        exit 1
+    }
+done
 mkdir -p /mnt/snapshot
+if [[ -e /dev/cow_ram0 || -d /sys/module/disk_wrapper ]] ||
+   mountpoint -q /mnt/snapshot || [[ -n $(find /mnt/snapshot -mindepth 1 -maxdepth 1 -print -quit) ]]; then
+    echo "CrashMonkey devices or snapshot directory already in use" >&2
+    exit 1
+fi
 OUT="$ROOT/results/correctness/crashmonkey/$KERNEL_LABEL"
 mkdir -p -- "$OUT"
-STAMP=$(date -u +%Y%m%dT%H%M%SZ)
+STAMP=$(date -u +%Y%m%dT%H%M%S%NZ)
 BASE="$OUT/${STAMP}_$(basename "$SO" .so)"
 {
     echo "date=$(date -Is)"
     echo "kernel=$(uname -r)"
+    echo "kernel_build=$(uname -v)"
     echo "label=$KERNEL_LABEL"
     echo "crashmonkey_commit=$(git -C "$CM_DIR" rev-parse HEAD 2>/dev/null || echo unknown)"
     echo "workload=$SO"
@@ -88,7 +102,13 @@ set +e
 status=${PIPESTATUS[0]}
 set -e
 # Preserve newly written CrashMonkey per-workload logs in our project results.
-find "$CM_DIR/build" -maxdepth 1 -type f -name '*.log' -newer "$marker" -exec cp -- '{}' "$OUT/" \;
+mkdir -p "${BASE}.details"
+while IFS= read -r -d '' f; do
+    rel=${f#"$CM_DIR/build/"}
+    mkdir -p "${BASE}.details/$(dirname -- "$rel")"
+    cp -- "$f" "${BASE}.details/$rel"
+done < <(find "$CM_DIR/build" -type f -newer "$marker" \
+    \( -name '*.log' -o -path '*/diff_results/*' \) -print0)
 {
     echo "exit_code=$status"
     echo "Check stdout and CrashMonkey's per-workload logs for crash-consistency failures."

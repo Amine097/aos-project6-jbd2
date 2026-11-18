@@ -1,0 +1,33 @@
+--- a/code/tests/seq1/j-lang1.cpp
++++ b/code/tests/seq1/j-lang1.cpp
+@@ -7,7 +7,7 @@
+ #include <dirent.h>
+ #include <cstring>
+ #include <errno.h>
+-#include <attr/xattr.h>
++#include <sys/xattr.h>
+ 
+ #include "../BaseTestCase.h"
+ #include "../../user_tools/api/workload.h"
+--- a/code/tests/seq1/j-lang2.cpp
++++ b/code/tests/seq1/j-lang2.cpp
+@@ -7,7 +7,7 @@
+ #include <dirent.h>
+ #include <cstring>
+ #include <errno.h>
+-#include <attr/xattr.h>
++#include <sys/xattr.h>
+ 
+ #include "../BaseTestCase.h"
+ #include "../../user_tools/api/workload.h"
+--- a/code/tests/seq1/j-lang3.cpp
++++ b/code/tests/seq1/j-lang3.cpp
+@@ -7,7 +7,7 @@
+ #include <dirent.h>
+ #include <cstring>
+ #include <errno.h>
+-#include <attr/xattr.h>
++#include <sys/xattr.h>
+ 
+ #include "../BaseTestCase.h"
+ #include "../../user_tools/api/workload.h"

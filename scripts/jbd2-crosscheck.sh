@@ -6,8 +6,9 @@
 set -euo pipefail
 
 ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+# shellcheck source=scripts/part2-device-safe.sh
+source "$ROOT/scripts/part2-device-safe.sh"
 DEV='' N=200 SIZE=4096 FREQ=1 OUT="$ROOT/results/correctness/jbd2-crosscheck_$(date -u +%Y%m%dT%H%M%SZ)"
-MNT=/tmp/aos-crosscheck
 usage() {
     echo "Usage: sudo $0 -d <dedicated-ext4-device> [-n N] [-s size] [-f freq] [-o output-prefix]" >&2
     exit 2
@@ -29,37 +30,40 @@ command -v bpftrace >/dev/null || { echo "Install bpftrace first" >&2; exit 1; }
 command -v lsblk >/dev/null || { echo "Missing lsblk" >&2; exit 1; }
 [[ -x "$ROOT/bench/bin/fsync_bm" ]] || { echo "Missing benchmark: run scripts/setup-bench.sh" >&2; exit 1; }
 [[ -f "$ROOT/scripts/jbd2-stats.bt" ]] || { echo "Missing scripts/jbd2-stats.bt" >&2; exit 1; }
-[[ $(blkid -o value -s TYPE "$DEV" 2>/dev/null || :) == ext4 ]] || {
-    echo "Device must already contain ext4; do not format it implicitly." >&2; exit 1;
-}
-# Refuse the root filesystem and disks containing the root filesystem.
-root_source=$(findmnt -n -o SOURCE /)
-root_parent=$(lsblk -spno NAME "$root_source" 2>/dev/null | tail -1 || :)
-test_parent=$(lsblk -spno NAME "$DEV" 2>/dev/null | tail -1 || :)
-[[ -n "$root_parent" && -n "$test_parent" && "$root_parent" != "$test_parent" ]] || {
-    echo "Refusing disk that may contain the root filesystem." >&2; exit 1;
-}
-if findmnt -rn -S "$DEV" >/dev/null; then
-    echo "Device already mounted; unmount it before running." >&2; exit 1
-fi
+DEV=$(readlink -e -- "$DEV")
+part2_check_device "$DEV"
+part2_check_ext4 "$DEV"
 
 # Encode Linux dev_t as displayed by jbd2 tracepoints (major:minor).
 majmin=$(lsblk -dn -o MAJ:MIN "$DEV" | tr -d '[:space:]')
 IFS=: read -r major minor <<< "$majmin"
 [[ $major =~ ^[0-9]+$ && $minor =~ ^[0-9]+$ ]] || { echo "Cannot derive major:minor" >&2; exit 1; }
 encoded=$(( (major << 20) | minor ))
-mkdir -p -- "$(dirname -- "$OUT")" "$MNT"
+mkdir -p -- "$(dirname -- "$OUT")"
+OUT=$(realpath -m -- "$OUT")
+if compgen -G "${OUT}.*" >/dev/null; then
+    echo "Results already exist for output prefix: $OUT" >&2
+    exit 1
+fi
+tmp=$(mktemp -d)
+MNT="$tmp/mount"
+mkdir "$MNT"
 mounted=0
 workdir=
 cleanup() {
-    if [[ -n "$workdir" && -d "$workdir" ]]; then rm -rf -- "$workdir"; fi
-    if (( mounted )); then umount "$MNT" || echo "WARNING: could not unmount $MNT" >&2; fi
+    local status=$?
+    if (( mounted )); then
+        [[ -z $workdir ]] || rm -rf -- "$workdir" || status=1
+        umount "$MNT" || exit 1
+    fi
+    rm -rf -- "$tmp" || status=1
+    exit "$status"
 }
 trap cleanup EXIT
 mount -t ext4 -o data=ordered "$DEV" "$MNT"
 mounted=1
 workdir=$(mktemp -d "$MNT/jbd2-crosscheck.XXXXXXXX")
-sync
+sync -f "$MNT"
 
 J="/proc/fs/jbd2/$(basename -- "$(readlink -f -- "$DEV")")-"
 info_file=
@@ -67,29 +71,88 @@ for candidate in "${J}"*/info; do
     [[ -f "$candidate" ]] && { info_file=$candidate; break; }
 done
 [[ -n "$info_file" ]] || { echo "Cannot locate journal info for $DEV" >&2; exit 1; }
-cp -- "$info_file" "${OUT}.before.info"
+custom=0
+cat "$ROOT/scripts/jbd2-stats.bt" "$ROOT/scripts/jbd2-latency.bt" > "$tmp/program.bt"
+if [[ -r /sys/kernel/tracing/events/jbd2/jbd2_delta_commit/format ]]; then
+    cat "$ROOT/scripts/jbd2-delta.bt" >> "$tmp/program.bt"
+    custom=1
+fi
+cat >> "$tmp/program.bt" <<'BPF'
+
+tracepoint:jbd2:jbd2_run_stats
+/args->dev == $1/
 {
-    echo "kernel: $(uname -r)"
-    echo "device: $DEV ($majmin / encoded=$encoded)"
-    echo "benchmark: fsync_bm N=$N size=$SIZE freq=$FREQ"
-    echo "time: $(date -Is)"
+    printf("run_stats tid=%u blocks=%u logged=%u\n",
+           args->tid, args->blocks, args->blocks_logged);
+}
+BPF
+{
+    echo "kernel=$(uname -r)"
+    echo "kernel_build=$(uname -v)"
+    echo "device=$DEV"
+    echo "dev_t=$encoded"
+    echo "major_minor=$majmin"
+    echo "custom_trace=$custom"
+    echo "benchmark=fsync_bm N=$N size=$SIZE freq=$FREQ"
+    echo "time=$(date -Is)"
 } > "${OUT}.metadata.txt"
 
-# -c attaches the probes BEFORE executing the workload, so the capture window
-# is substantially better aligned than starting/stopping bpftrace manually.
-printf -v workload '%q ' "$ROOT/bench/bin/fsync_bm" "$workdir" "$N" "$SIZE" "$FREQ"
-set +e
-bpftrace -c "$workload" "$ROOT/scripts/jbd2-stats.bt" "$encoded" > "${OUT}.trace.txt" 2>&1
-trace_status=$?
-set -e
-sync
-cp -- "$info_file" "${OUT}.after.info"
+# Both snapshots are taken by the child, inside the attachment window.
+cat > "$tmp/workload.sh" <<'WORK'
+#!/usr/bin/env bash
+set -euo pipefail
+info=$1 prefix=$2 dir=$3
+shift 3
+cat "$info" > "${prefix}.before.info"
+"$@" > "${prefix}.workload.txt" 2>&1
+sync -f "$dir"
+cat "$info" > "${prefix}.after.info"
+echo complete
+WORK
+printf -v workload '%q ' bash "$tmp/workload.sh" "$info_file" "$OUT" "$workdir" \
+    "$ROOT/bench/bin/fsync_bm" "$workdir" "$N" "$SIZE" "$FREQ"
+trace_status=0
+bpftrace -q -c "$workload" "$tmp/program.bt" "$encoded" > "${OUT}.trace.txt" 2>&1 || trace_status=$?
+if (( trace_status != 0 )) || ! grep -Fxq complete "${OUT}.trace.txt" ||
+   [[ ! -s "${OUT}.before.info" || ! -s "${OUT}.after.info" ]]; then
+    printf 'comparison=INCOMPLETE\nbpftrace_exit=%d\n' "$trace_status" | tee "${OUT}.summary.txt"
+    exit 1
+fi
 
 before=$(awk '/^[[:space:]]*[0-9]+ transactions / {print $1; exit}' "${OUT}.before.info")
 after=$(awk '/^[[:space:]]*[0-9]+ transactions / {print $1; exit}' "${OUT}.after.info")
 traced=$(awk '/^@transactions: [0-9]+$/ {print $2; exit}' "${OUT}.trace.txt")
+# Ring buffers can deliver records out of order if kjournald2 migrates.
+# Check the TID set for one consecutive sequence (including 32-bit wrap).
+tid_count=$(awk '
+    /^run_stats tid=[0-9]+ / {
+        split($2, pair, "=")
+        tid = pair[2] + 0
+        if (seen[tid]++) duplicate=1
+        n++
+    }
+    END {
+        for (tid in seen) {
+            prev = (tid + 4294967295) % 4294967296
+            if (!(prev in seen)) starts++
+        }
+        if (!duplicate && n && starts == 1) print n
+    }
+' "${OUT}.trace.txt")
+fsyncs=$(awk '/fsyncs issued/ {print $1; exit}' "${OUT}.workload.txt")
+# i advances by two. An even frequency has half the period in file iterations.
+period=$FREQ
+if (( FREQ % 2 == 0 )); then period=$((FREQ / 2)); fi
+expected_fsyncs=$((2 * ((N - 1) / (2 * period) + 1)))
+comparison=FAIL
+if [[ -n $before && -n $after && -n $traced && -n $tid_count ]] &&
+   (( traced > 0 && after - before == traced && tid_count == traced )) &&
+   [[ $fsyncs == "$expected_fsyncs" ]]; then
+    comparison=PASS
+fi
 # /proc reports rounded cumulative averages, not the exact total per metric.
 # For those fields we provide a rough comparison, not a pass/fail assertion.
+: > "${OUT}.averages.txt"
 for metric in handles blocks logged; do
     case "$metric" in
         handles) pattern='handles per transaction'; map='@handles:' ;;
@@ -111,23 +174,13 @@ done
     echo "proc_before=${before:-unavailable}"
     echo "proc_after=${after:-unavailable}"
     echo "trace_transactions=${traced:-unavailable}"
-    if [[ -n "$before" && -n "$after" && -n "$traced" ]]; then
-        delta=$((after-before))
-        echo "proc_transaction_delta=$delta"
-        if (( delta == traced )); then
-            echo "comparison=PASS (matching transaction counts)"
-        else
-            echo "comparison=CHECK (other journal activity or capture boundary; inspect TIDs)"
-            echo "difference=$((traced-delta))"
-        fi
-    else
-        echo "comparison=INCOMPLETE (inspect trace and info)"
-    fi
-    echo "Note: /proc averages are rounded and cumulative; the comparison of sums is approximate."
-    [[ ! -f "${OUT}.averages.txt" ]] || cat "${OUT}.averages.txt"
+    [[ -z $before || -z $after ]] || echo "proc_transaction_delta=$((after - before))"
+    echo "contiguous_tids=${tid_count:-unavailable}"
+    echo "fsyncs=${fsyncs:-unavailable}"
+    echo "expected_fsyncs=$expected_fsyncs"
+    echo "comparison=$comparison"
+    echo "Scope: transaction counts with continuous TIDs on an isolated mount."
+    echo "Handle and block sums inferred from rounded /proc averages are approximate."
+    cat "${OUT}.averages.txt"
 } | tee "${OUT}.summary.txt"
-if (( trace_status != 0 )); then
-    echo "bpftrace failed. Details: ${OUT}.trace.txt" >&2
-    exit "$trace_status"
-fi
-[[ -n "$before" && -n "$after" && -n "$traced" ]] || exit 1
+[[ $comparison == PASS ]]

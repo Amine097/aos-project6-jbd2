@@ -1,0 +1,58 @@
+== fsync_bm N=2000 size=4096 freq=1  dev=/dev/sdb1  2026-11-18T13:31:51+01:00
+kernel: Linux version 7.1.0-aos+ (haythem@haythem-VMware-Virtual-Platform) (gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #3 SMP PREEMPT_DYNAMIC Tue Nov 17 18:13:03 CET 2026
+cpu:  AMD Ryzen 9 8940HX with Radeon Graphics x12, MemTotal: 11799924 kB
+mount: /dev/sdb1 /tmp/aos-test ext4 rw,relatime,data=ordered 0 0
+Filesystem features:      has_journal ext_attr resize_inode dir_index orphan_file filetype extent 64bit flex_bg metadata_csum_seed sparse_super large_file huge_file dir_nlink extra_isize metadata_csum
+-- jbd2 before
+1 transactions (1 requested), each up to 5461 blocks
+average: 
+  0ms waiting for transaction
+  0ms request delay
+  44ms running transaction
+  0ms transaction was being locked
+  0ms flushing data (in ordered mode)
+  1ms logging transaction
+  858us average transaction commit time
+  2004 handles per transaction
+  71 blocks per transaction
+  74 logged blocks per transaction
+Creating 2000 files of size 4096 each, fsync after 1 files
+2000 fsyncs issued, total time 0.174255 seconds
+-- jbd2 after
+2001 transactions (2001 requested), each up to 5461 blocks
+average: 
+  0ms waiting for transaction
+  0ms request delay
+  0ms running transaction
+  0ms transaction was being locked
+  0ms flushing data (in ordered mode)
+  0ms logging transaction
+  424us average transaction commit time
+  2 handles per transaction
+  4 blocks per transaction
+  6 logged blocks per transaction
+-- jbd2 delta (since start of run)
+blocksize 4096
+capture 1
+pre_copies 7993
+pre_nomem 0
+transactions 2000
+meta_blocks 7998
+known_blocks 7993
+known_changed_bytes 102859
+known_span_bytes 1927278
+known_runs 37263
+unchanged_blocks 0
+new_blocks 5
+new_nonzero_bytes 14847
+new_runs 3824
+nopre_blocks 0
+frozen_blocks 0
+desc_blocks 2000
+tag_bytes 159968
+revoke_blocks 0
+revoke_records 0
+revoke_record_bytes 0
+commit_blocks 2000
+logged_bytes 49143808
+needed_bytes 117706

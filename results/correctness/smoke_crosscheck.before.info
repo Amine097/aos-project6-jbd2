@@ -1,0 +1,12 @@
+1 transactions (1 requested), each up to 10922 blocks
+average: 
+  0ms waiting for transaction
+  1ms request delay
+  11ms running transaction
+  0ms transaction was being locked
+  0ms flushing data (in ordered mode)
+  1ms logging transaction
+  898us average transaction commit time
+  1 handles per transaction
+  7 blocks per transaction
+  9 logged blocks per transaction

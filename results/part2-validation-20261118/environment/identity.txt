@@ -1,0 +1,52 @@
+Linux haythem-VMware-Virtual-Platform 7.1.0-aos+ #3 SMP PREEMPT_DYNAMIC Tue Nov 17 18:13:03 CET 2026 x86_64 GNU/Linux
+#3 SMP PREEMPT_DYNAMIC Tue Nov 17 18:13:03 CET 2026
+#define UTS_VERSION "#3 SMP PREEMPT_DYNAMIC Tue Nov 17 18:13:03 CET 2026"
+12
+model name	: AMD Ryzen 9 8940HX with Radeon Graphics
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2       118G  100G   13G  89% /
+Filesystem      Inodes  IUsed   IFree IUse% Mounted on
+/dev/sda2      7864320 844480 7019840   11% /
+               total        used        free      shared  buff/cache   available
+Mem:            11Gi       4.5Gi       1.4Gi       395Mi       5.8Gi       6.8Gi
+Swap:          4.0Gi          0B       4.0Gi
+PATH        MAJ:MIN   SIZE TYPE FSTYPE   MOUNTPOINTS                                 PARTLABEL
+/dev/sda      8:0     120G disk                                                      
+/dev/sda1     8:1       1M part                                                      
+/dev/sda2     8:2     120G part ext4     /home/haythem/aos-project/.git              
+/dev/sdb      8:16     20G disk                                                      
+/dev/sdb1     8:17      4G part ext4                                                 AOS_TEST
+/dev/sdb2     8:18      4G part                                                      AOS_SCRATCH
+/dev/sdb3     8:19     12G part                                                      AOS_LOGWRITES
+/dev/sda2   8:2   ext4
+Filename				Type		Size		Used		Priority
+/swap.img                               file		4194300		0		-1
+8a5139779c044a87f3352b832a4d0a1339e6e232
+977c73642069eaafb21a2b12bc5a5b7b43461a59
+fefd118e76bb629f0c4bf017d2cf9759233e3d20
+b94efbe93f84b3143ec29061380fef08dfda3897
+8cd9520d35a6c38db6567e97dd93b1f11f185dc6
+60e07e3e1 Add advos_shift system call
+8cd9520d3 Linux 7.1
+b8475b91b0aeb40848dac7307e719e38873ddcea 0000000000000000000000000000000000000000
+ca828c5454c7d615634ad230a932f6f6c3fcf10e 0000000000000000000000000000000000000000
+c882b13df9e5189b51bf63585ba074384f15b9a3 0000000000000000000000000000000000000000
+c882b13df9e5189b51bf63585ba074384f15b9a3 977c73642069eaafb21a2b12bc5a5b7b43461a59
+ca828c5454c7d615634ad230a932f6f6c3fcf10e fefd118e76bb629f0c4bf017d2cf9759233e3d20
+b8475b91b0aeb40848dac7307e719e38873ddcea b94efbe93f84b3143ec29061380fef08dfda3897
+cmp /boot/config-7.1.0-aos+ linux/.config exit=0
+cmp /boot/System.map-7.1.0-aos+ linux/System.map exit=0
+cmp /boot/vmlinuz-7.1.0-aos+ linux/arch/x86/boot/bzImage exit=0
+86ebac3fac639f20d39500cdd0acc2df8d9b79381615a59a7bfc68cecbd661fc  /boot/config-7.1.0-aos+
+518412f17bc4ae91508428149b8d702b6288017c5a2c5f2499868ad18ff8e2d8  /boot/vmlinuz-7.1.0-aos+
+43022a6cbe56472dfcec650c5678f70ea42e17f10155523c31dbcf0756506b0d  /boot/vmlinuz-7.1.0-aos+.old
+CONFIG_DM_THIN_PROVISIONING=m
+CONFIG_DM_LOG_WRITES=m
+CONFIG_JBD2_DELTA_STATS=y
+# CONFIG_DEBUG_KMEMLEAK is not set
+# CONFIG_KASAN is not set
+# CONFIG_PROVE_LOCKING is not set
+running_build_id=af150a1b8b763ba6528a0c4a6482211384d09499
+    Build ID: af150a1b8b763ba6528a0c4a6482211384d09499
+Linux version 7.1.0-aos+ (haythem@haythem-VMware-Virtual-Platform) (gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #2 SMP PREEMPT_DYNAMIC Tue Nov 17 13:13:48 CET 2026
+    Build ID: 1c66ea59dc4919f890a2fae50dc594691e61628a

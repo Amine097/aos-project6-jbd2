@@ -1,0 +1,14 @@
+scripts: OK (16 files)
+Python syntax, TID validator fixture and report file links: OK
+usage: part2-audit.py [-h] [--repo REPO] [--vanilla-csv VANILLA_CSV]
+                      [--patched-csv PATCHED_CSV] [--timing-csv TIMING_CSV]
+                      [--output OUTPUT]
+part2-audit.py: error: Missing or mismatched measurement metadata for: machine, vm, vcpus, device_uuid, binary_sha256, mount_options, filesystem_features, timing_scope
+Legacy comparison rejected: OK
+checking file code/tests/seq1/j-lang1.cpp
+checking file code/tests/seq1/j-lang2.cpp
+checking file code/tests/seq1/j-lang3.cpp
+Patch applicability: OK
+Git index SHA-256: unchanged
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2       118G   98G   15G  88% /

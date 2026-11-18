@@ -1,0 +1,197 @@
+make: Entering directory '/tmp/aos-part2-cm.W2oARz5v/code'
+make: jobserver mkfifo: /tmp/GMfifo3: File exists
+mkdir -p /tmp/aos-part2-cm.W2oARz5v/code/../build/harness
+mkdir -p /tmp/aos-part2-cm.W2oARz5v/code/../build/utils
+g++ -std=c++11 harness/FsSpecific.cpp -DTWO_SEC -c -o /tmp/aos-part2-cm.W2oARz5v/code/../build/harness/FsSpecific.o
+g++ -std=c++11 -fPIC -c -o /tmp/aos-part2-cm.W2oARz5v/code/../build/utils/utils.o utils/utils.cpp
+mkdir -p /tmp/aos-part2-cm.W2oARz5v/code/../build/utils
+g++ -std=c++11 -fPIC -c -o /tmp/aos-part2-cm.W2oARz5v/code/../build/utils/DiskMod.o utils/DiskMod.cpp
+In file included from utils/DiskMod.cpp:1:
+utils/DiskMod.h:78:3: error: ‘uint64_t’ does not name a type
+   78 |   uint64_t file_mod_location;
+      |   ^~~~~~~~
+utils/DiskMod.h:12:1: note: ‘uint64_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+   11 | #include <vector>
+  +++ |+#include <cstdint>
+   12 | 
+utils/DiskMod.h:79:3: error: ‘uint64_t’ does not name a type
+   79 |   uint64_t file_mod_len;
+      |   ^~~~~~~~
+utils/DiskMod.h:79:3: note: ‘uint64_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+utils/DiskMod.h:93:3: error: ‘uint64_t’ does not name a type
+   93 |   uint64_t GetSerializeSize();
+      |   ^~~~~~~~
+utils/DiskMod.h:93:3: note: ‘uint64_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+utils/DiskMod.cpp:13:1: error: ‘uint64_t’ does not name a type
+   13 | uint64_t DiskMod::GetSerializeSize() {
+      | ^~~~~~~~
+utils/DiskMod.cpp:6:1: note: ‘uint64_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+    5 | #include <string.h>
+  +++ |+#include <cstdint>
+    6 | 
+utils/DiskMod.cpp: In static member function ‘static std::shared_ptr<char> fs_testing::utils::DiskMod::Serialize(fs_testing::utils::DiskMod&, long long unsigned int*)’:
+utils/DiskMod.cpp:85:9: error: ‘uint64_t’ does not name a type
+   85 |   const uint64_t mod_size = dm.GetSerializeSize();
+      |         ^~~~~~~~
+utils/DiskMod.cpp:85:9: note: ‘uint64_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+utils/DiskMod.cpp:87:13: error: ‘mod_size’ was not declared in this scope; did you mean ‘dysize’?
+   87 |     *size = mod_size;
+      |             ^~~~~~~~
+      |             dysize
+utils/DiskMod.cpp:90:52: error: ‘mod_size’ was not declared in this scope; did you mean ‘dysize’?
+   90 |   shared_ptr<char> res_ptr(new (std::nothrow) char[mod_size],
+      |                                                    ^~~~~~~~
+      |                                                    dysize
+utils/DiskMod.cpp:97:9: error: ‘uint64_t’ does not name a type
+   97 |   const uint64_t mod_size_be = htobe64(mod_size);
+      |         ^~~~~~~~
+utils/DiskMod.cpp:97:9: note: ‘uint64_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+utils/DiskMod.cpp:98:16: error: ‘mod_size_be’ was not declared in this scope
+   98 |   memcpy(buf, &mod_size_be, sizeof(uint64_t));
+      |                ^~~~~~~~~~~
+utils/DiskMod.cpp:98:36: error: ‘uint64_t’ was not declared in this scope
+   98 |   memcpy(buf, &mod_size_be, sizeof(uint64_t));
+      |                                    ^~~~~~~~
+utils/DiskMod.cpp:98:36: note: ‘uint64_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+utils/DiskMod.cpp: In static member function ‘static int fs_testing::utils::DiskMod::SerializeHeader(char*, unsigned int, fs_testing::utils::DiskMod&)’:
+utils/DiskMod.cpp:148:3: error: ‘uint16_t’ was not declared in this scope
+  148 |   uint16_t mod_type = htobe16((uint16_t) dm.mod_type);
+      |   ^~~~~~~~
+utils/DiskMod.cpp:148:3: note: ‘uint16_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+utils/DiskMod.cpp:149:11: error: expected ‘;’ before ‘mod_opts’
+  149 |   uint16_t mod_opts = htobe16((uint16_t) dm.mod_opts);
+      |           ^~~~~~~~~
+      |           ;
+utils/DiskMod.cpp:150:16: error: invalid use of member ‘fs_testing::utils::DiskMod::mod_type’ in static member function
+  150 |   memcpy(buf, &mod_type, sizeof(uint16_t));
+      |                ^~~~~~~~
+utils/DiskMod.h:70:11: note: declared here
+   70 |   ModType mod_type;
+      |           ^~~~~~~~
+utils/DiskMod.cpp:152:16: error: invalid use of member ‘fs_testing::utils::DiskMod::mod_opts’ in static member function
+  152 |   memcpy(buf, &mod_opts, sizeof(uint16_t));
+      |                ^~~~~~~~
+utils/DiskMod.h:71:11: note: declared here
+   71 |   ModOpts mod_opts;
+      |           ^~~~~~~~
+utils/DiskMod.cpp: In static member function ‘static int fs_testing::utils::DiskMod::SerializeChangeHeader(char*, unsigned int, fs_testing::utils::DiskMod&)’:
+utils/DiskMod.cpp:168:3: error: ‘uint8_t’ was not declared in this scope
+  168 |   uint8_t mod_directory_mod = dm.directory_mod;
+      |   ^~~~~~~
+utils/DiskMod.cpp:168:3: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+utils/DiskMod.cpp:169:16: error: ‘mod_directory_mod’ was not declared in this scope; did you mean ‘directory_mod’?
+  169 |   memcpy(buf, &mod_directory_mod, sizeof(uint8_t));
+      |                ^~~~~~~~~~~~~~~~~
+      |                directory_mod
+utils/DiskMod.cpp: In static member function ‘static int fs_testing::utils::DiskMod::SerializeDataRange(char*, unsigned int, fs_testing::utils::DiskMod&)’:
+utils/DiskMod.cpp:178:3: error: ‘uint64_t’ was not declared in this scope
+  178 |   uint64_t file_mod_location = htobe64(dm.file_mod_location);
+      |   ^~~~~~~~
+utils/DiskMod.cpp:178:3: note: ‘uint64_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+utils/DiskMod.cpp:179:16: error: ‘file_mod_location’ was not declared in this scope; did you mean ‘file_mod_data’?
+  179 |   memcpy(buf, &file_mod_location, sizeof(uint64_t));
+      |                ^~~~~~~~~~~~~~~~~
+      |                file_mod_data
+utils/DiskMod.cpp:183:11: error: expected ‘;’ before ‘file_mod_len’
+  183 |   uint64_t file_mod_len = htobe64(dm.file_mod_len);
+      |           ^~~~~~~~~~~~~
+      |           ;
+utils/DiskMod.cpp:184:16: error: ‘file_mod_len’ was not declared in this scope; did you mean ‘file_mod_data’?
+  184 |   memcpy(buf, &file_mod_len, sizeof(uint64_t));
+      |                ^~~~~~~~~~~~
+      |                file_mod_data
+utils/DiskMod.cpp:201:42: error: ‘class fs_testing::utils::DiskMod’ has no member named ‘file_mod_len’; did you mean ‘file_mod_data’?
+  201 |   memcpy(buf, dm.file_mod_data.get(), dm.file_mod_len);
+      |                                          ^~~~~~~~~~~~
+      |                                          file_mod_data
+utils/DiskMod.cpp:203:38: error: ‘class fs_testing::utils::DiskMod’ has no member named ‘file_mod_len’; did you mean ‘file_mod_data’?
+  203 |   return (2 * sizeof(uint64_t)) + dm.file_mod_len;
+      |                                      ^~~~~~~~~~~~
+      |                                      file_mod_data
+utils/DiskMod.cpp: In static member function ‘static int fs_testing::utils::DiskMod::Deserialize(std::shared_ptr<char>, fs_testing::utils::DiskMod&)’:
+utils/DiskMod.cpp:217:22: error: ‘uint64_t’ was not declared in this scope
+  217 |   data_ptr += sizeof(uint64_t);
+      |                      ^~~~~~~~
+utils/DiskMod.cpp:217:22: note: ‘uint64_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+utils/DiskMod.cpp:219:3: error: ‘uint16_t’ was not declared in this scope
+  219 |   uint16_t mod_type;
+      |   ^~~~~~~~
+utils/DiskMod.cpp:219:3: note: ‘uint16_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+utils/DiskMod.cpp:220:11: error: expected ‘;’ before ‘mod_opts’
+  220 |   uint16_t mod_opts;
+      |           ^~~~~~~~~
+      |           ;
+utils/DiskMod.cpp:221:11: error: invalid use of member ‘fs_testing::utils::DiskMod::mod_type’ in static member function
+  221 |   memcpy(&mod_type, data_ptr, sizeof(uint16_t));
+      |           ^~~~~~~~
+utils/DiskMod.h:70:11: note: declared here
+   70 |   ModType mod_type;
+      |           ^~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/sys/types.h:176,
+                 from utils/DiskMod.h:6:
+utils/DiskMod.cpp:223:45: error: invalid use of member ‘fs_testing::utils::DiskMod::mod_type’ in static member function
+  223 |   res.mod_type = (DiskMod::ModType) be16toh(mod_type);
+      |                                             ^~~~~~~~
+utils/DiskMod.h:70:11: note: declared here
+   70 |   ModType mod_type;
+      |           ^~~~~~~~
+utils/DiskMod.cpp:225:11: error: invalid use of member ‘fs_testing::utils::DiskMod::mod_opts’ in static member function
+  225 |   memcpy(&mod_opts, data_ptr, sizeof(uint16_t));
+      |           ^~~~~~~~
+utils/DiskMod.h:71:11: note: declared here
+   71 |   ModOpts mod_opts;
+      |           ^~~~~~~~
+utils/DiskMod.cpp:227:45: error: invalid use of member ‘fs_testing::utils::DiskMod::mod_opts’ in static member function
+  227 |   res.mod_opts = (DiskMod::ModOpts) be16toh(mod_opts);
+      |                                             ^~~~~~~~
+utils/DiskMod.h:71:11: note: declared here
+   71 |   ModOpts mod_opts;
+      |           ^~~~~~~~
+utils/DiskMod.cpp:270:11: error: expected ‘;’ before ‘file_mod_location’
+  270 |   uint64_t file_mod_location;
+      |           ^~~~~~~~~~~~~~~~~~
+      |           ;
+utils/DiskMod.cpp:271:11: error: expected ‘;’ before ‘file_mod_len’
+  271 |   uint64_t file_mod_len;
+      |           ^~~~~~~~~~~~~
+      |           ;
+utils/DiskMod.cpp:272:11: error: ‘file_mod_location’ was not declared in this scope; did you mean ‘file_mod_data’?
+  272 |   memcpy(&file_mod_location, data_ptr, sizeof(uint64_t));
+      |           ^~~~~~~~~~~~~~~~~
+      |           file_mod_data
+utils/DiskMod.cpp:275:7: error: ‘class fs_testing::utils::DiskMod’ has no member named ‘file_mod_location’; did you mean ‘file_mod_data’?
+  275 |   res.file_mod_location = file_mod_location;
+      |       ^~~~~~~~~~~~~~~~~
+      |       file_mod_data
+utils/DiskMod.cpp:277:11: error: ‘file_mod_len’ was not declared in this scope; did you mean ‘file_mod_data’?
+  277 |   memcpy(&file_mod_len, data_ptr, sizeof(uint64_t));
+      |           ^~~~~~~~~~~~
+      |           file_mod_data
+utils/DiskMod.cpp:280:7: error: ‘class fs_testing::utils::DiskMod’ has no member named ‘file_mod_len’; did you mean ‘file_mod_data’?
+  280 |   res.file_mod_len = file_mod_len;
+      |       ^~~~~~~~~~~~
+      |       file_mod_data
+utils/DiskMod.cpp:295:11: error: ‘class fs_testing::utils::DiskMod’ has no member named ‘file_mod_len’; did you mean ‘file_mod_data’?
+  295 |   if (res.file_mod_len > 0) {
+      |           ^~~~~~~~~~~~
+      |           file_mod_data
+utils/DiskMod.cpp:297:57: error: ‘class fs_testing::utils::DiskMod’ has no member named ‘file_mod_len’; did you mean ‘file_mod_data’?
+  297 |     res.file_mod_data.reset(new (std::nothrow) char[res.file_mod_len],
+      |                                                         ^~~~~~~~~~~~
+      |                                                         file_mod_data
+utils/DiskMod.cpp:302:51: error: ‘class fs_testing::utils::DiskMod’ has no member named ‘file_mod_len’; did you mean ‘file_mod_data’?
+  302 |     memcpy(res.file_mod_data.get(), data_ptr, res.file_mod_len);
+      |                                                   ^~~~~~~~~~~~
+      |                                                   file_mod_data
+utils/DiskMod.cpp: In member function ‘void fs_testing::utils::DiskMod::Reset()’:
+utils/DiskMod.cpp:319:3: error: ‘file_mod_location’ was not declared in this scope; did you mean ‘file_mod_data’?
+  319 |   file_mod_location = 0;
+      |   ^~~~~~~~~~~~~~~~~
+      |   file_mod_data
+utils/DiskMod.cpp:320:3: error: ‘file_mod_len’ was not declared in this scope; did you mean ‘file_mod_data’?
+  320 |   file_mod_len = 0;
+      |   ^~~~~~~~~~~~
+      |   file_mod_data
+make: *** [Makefile:295: /tmp/aos-part2-cm.W2oARz5v/code/../build/utils/DiskMod.o] Error 1
+make: *** Waiting for unfinished jobs....
+make: Leaving directory '/tmp/aos-part2-cm.W2oARz5v/code'

@@ -4,7 +4,7 @@
  * Collect per-journal byte-delta statistics.
  * Usage: sudo bpftrace scripts/jbd2-delta.bt <encoded-dev>
  *
- * For /dev/sdb (major 8, minor 16), encoded-dev = 8388624.
+ * Compute encoded-dev as (major << 20) | minor from lsblk -no MAJ:MIN.
  * Requires the Part 1 jbd2 delta tracepoints.
  */
 
@@ -16,7 +16,7 @@ BEGIN
 tracepoint:jbd2:jbd2_delta_commit
 /args->dev == $1/
 {
-    @transactions = count();
+    @delta_transactions = count();
 
     @metadata_blocks = sum(args->meta_blocks);
     @descriptor_blocks = sum(args->desc_blocks);

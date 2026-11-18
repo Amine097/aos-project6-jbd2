@@ -21,7 +21,7 @@ check_scripts() {
 }
 
 check_kernel() {
-    local mode=$1 patches has_opt
+    local mode=$1 patches has_opt patch
     [ "$mode" = on ] || [ "$mode" = off ] || die "usage: $0 kernel <on|off>"
     [ "$CI_LINUX_DIR" != "$LINUX_DIR" ] || die "CI_LINUX_DIR must not be your work tree ($LINUX_DIR)"
 
@@ -37,8 +37,12 @@ check_kernel() {
         # Ignored: MAINTAINERS reminder for new files, and the trace-event
         # style "__field( type, name )" / split format strings that
         # include/trace/events/*.h use everywhere.
-        "$CI_LINUX_DIR/scripts/checkpatch.pl" --no-tree -q \
-            --ignore FILE_PATH_CHANGES,SPLIT_STRING,SPACING "${patches[@]}"
+        for patch in "${patches[@]}"; do
+            # A tracked path can be auto-detected as a source file.
+            "$CI_LINUX_DIR/scripts/checkpatch.pl" --no-tree -q \
+                --ignore FILE_PATH_CHANGES,SPLIT_STRING,SPACING - < "$patch" ||
+                die "checkpatch failed for $patch"
+        done
         echo "checkpatch: OK"
     fi
 

@@ -1,0 +1,3 @@
+handles: approx_proc_delta=200 bpftrace_sum=375 (rounded cumulative averages)
+blocks: approx_proc_delta=596 bpftrace_sum=786 (rounded cumulative averages)
+logged: approx_proc_delta=996 bpftrace_sum=1186 (rounded cumulative averages)

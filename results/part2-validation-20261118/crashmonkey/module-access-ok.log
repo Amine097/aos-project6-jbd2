@@ -1,0 +1,278 @@
+make: Entering directory '/home/haythem/aos-project/linux'
+make[1]: Entering directory '/tmp/aos-part2-cm.W2oARz5v/build'
+  CC [M]  cow_brd.o
+  CC [M]  disk_wrapper.o
+In file included from cow_brd.c:26:
+bio_alias.h:78:2: error: #error "Unsupported kernel version: CrashMonkey has not been tested with " "your kernel version."
+   78 | #error "Unsupported kernel version: CrashMonkey has not been tested with " \
+      |  ^~~~~
+In file included from /home/haythem/aos-project/linux/include/linux/build_bug.h:5,
+                 from /home/haythem/aos-project/linux/include/linux/init.h:5,
+                 from cow_brd.c:11:
+cow_brd.c: In function ‘brd_lookup_page’:
+cow_brd.c:86:22: error: ‘struct page’ has no member named ‘index’
+   86 |   BUG_ON(page && page->index != idx);
+      |                      ^~
+/home/haythem/aos-project/linux/include/linux/compiler.h:77:45: note: in definition of macro ‘unlikely’
+   77 | # define unlikely(x)    __builtin_expect(!!(x), 0)
+      |                                             ^
+cow_brd.c:86:3: note: in expansion of macro ‘BUG_ON’
+   86 |   BUG_ON(page && page->index != idx);
+      |   ^~~~~~
+cow_brd.c: In function ‘brd_insert_page’:
+cow_brd.c:132:7: error: ‘struct page’ has no member named ‘index’
+  132 |   page->index = idx;
+      |       ^~
+cow_brd.c:137:16: error: ‘struct page’ has no member named ‘index’
+  137 |     BUG_ON(page->index != idx);
+      |                ^~
+/home/haythem/aos-project/linux/include/linux/compiler.h:77:45: note: in definition of macro ‘unlikely’
+   77 | # define unlikely(x)    __builtin_expect(!!(x), 0)
+      |                                             ^
+cow_brd.c:137:5: note: in expansion of macro ‘BUG_ON’
+  137 |     BUG_ON(page->index != idx);
+      |     ^~~~~~
+cow_brd.c: In function ‘brd_free_pages’:
+cow_brd.c:206:22: error: ‘struct page’ has no member named ‘index’
+  206 |       BUG_ON(pages[i]->index < pos);
+      |                      ^~
+/home/haythem/aos-project/linux/include/linux/compiler.h:77:45: note: in definition of macro ‘unlikely’
+   77 | # define unlikely(x)    __builtin_expect(!!(x), 0)
+      |                                             ^
+cow_brd.c:206:7: note: in expansion of macro ‘BUG_ON’
+  206 |       BUG_ON(pages[i]->index < pos);
+      |       ^~~~~~
+cow_brd.c:207:21: error: ‘struct page’ has no member named ‘index’
+  207 |       pos = pages[i]->index;
+      |                     ^~
+In file included from disk_wrapper.c:14:
+bio_alias.h:78:2: error: #error "Unsupported kernel version: CrashMonkey has not been tested with " "your kernel version."
+   78 | #error "Unsupported kernel version: CrashMonkey has not been tested with " \
+      |  ^~~~~
+cow_brd.c: In function ‘brd_make_request’:
+disk_wrapper.c:72:2: error: #error "Unsupported kernel version: CrashMonkey has not been tested with " "your kernel version."
+   72 | #error "Unsupported kernel version: CrashMonkey has not been tested with " \
+      |  ^~~~~
+cow_brd.c:381:31: error: ‘struct bio’ has no member named ‘BI_DISK’
+  381 |   struct brd_device *brd = bio->BI_DISK->private_data;
+      |                               ^~
+cow_brd.c:386:15: error: ‘struct bio’ has no member named ‘BI_SECTOR’
+  386 |   sector = bio->BI_SECTOR;
+      |               ^~
+cow_brd.c:387:45: error: ‘struct bio’ has no member named ‘BI_DISK’
+  387 |   if (bio_end_sector(bio) > get_capacity(bio->BI_DISK)) {
+      |                                             ^~
+disk_wrapper.c: In function ‘convert_flags’:
+disk_wrapper.c:539:2: error: #error "Unsupported kernel version: CrashMonkey has not been tested with " "your kernel version."
+  539 | #error "Unsupported kernel version: CrashMonkey has not been tested with " \
+      |  ^~~~~
+disk_wrapper.c: In function ‘should_log’:
+disk_wrapper.c:572:2: error: #error "Unsupported kernel version: CrashMonkey has not been tested with " "your kernel version."
+  572 | #error "Unsupported kernel version: CrashMonkey has not been tested with " \
+      |  ^~~~~
+disk_wrapper.c:575:1: error: no return statement in function returning non-void [-Werror=return-type]
+  575 | }
+      | ^
+disk_wrapper.c: At top level:
+disk_wrapper.c:621:2: error: #error "Unsupported kernel version: CrashMonkey has not been tested with " "your kernel version."
+  621 | #error "Unsupported kernel version: CrashMonkey has not been tested with " \
+      |  ^~~~~
+disk_wrapper.c:636:3: error: expected identifier or ‘(’ before ‘if’
+  636 |   if (Device.log_on && should_log(bio)) {
+      |   ^~
+disk_wrapper.c:717:13: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘:’ token
+  717 |  passthrough:
+      |             ^
+disk_wrapper.c:746:2: error: #error "Unsupported kernel version: CrashMonkey has not been tested with " "your kernel version."
+  746 | #error "Unsupported kernel version: CrashMonkey has not been tested with " \
+      |  ^~~~~
+disk_wrapper.c:749:1: error: expected identifier or ‘(’ before ‘}’ token
+  749 | }
+      | ^
+cow_brd.c:391:8: error: implicit declaration of function ‘BIO_IS_WRITE’; did you mean ‘IOCB_WRITE’? [-Wimplicit-function-declaration]
+  391 |   rw = BIO_IS_WRITE(bio);
+      |        ^~~~~~~~~~~~
+      |        IOCB_WRITE
+cow_brd.c:393:17: error: ‘struct bio’ has no member named ‘BI_RW’
+  393 |   if ((rw || bio->BI_RW & BIO_DISCARD_FLAG) && !brd->is_writable) {
+      |                 ^~
+disk_wrapper.c: In function ‘disk_wrapper_init’:
+disk_wrapper.c:795:19: error: implicit declaration of function ‘blkdev_get_by_path’ [-Wimplicit-function-declaration]
+  795 |   target_device = blkdev_get_by_path(target_device_path,
+      |                   ^~~~~~~~~~~~~~~~~~
+disk_wrapper.c:795:17: error: assignment to ‘struct block_device *’ from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  795 |   target_device = blkdev_get_by_path(target_device_path,
+      |                 ^
+disk_wrapper.c:805:31: error: ‘struct request_queue’ has no member named ‘make_request_fn’
+  805 |   if (!target_device->bd_queue->make_request_fn) {
+      |                               ^~
+disk_wrapper.c:832:2: error: #error "Unsupported kernel version: CrashMonkey has not been tested with " "your kernel version."
+  832 | #error "Unsupported kernel version: CrashMonkey has not been tested with " \
+      |  ^~~~~
+disk_wrapper.c:837:16: error: assignment to ‘struct block_device *’ from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  837 |   flags_device = blkdev_get_by_path(flags_device_path, FMODE_READ, &Device);
+      |                ^
+cow_brd.c:393:27: error: ‘BIO_DISCARD_FLAG’ undeclared (first use in this function); did you mean ‘HWM_DISCARD_FLAG’?
+  393 |   if ((rw || bio->BI_RW & BIO_DISCARD_FLAG) && !brd->is_writable) {
+      |                           ^~~~~~~~~~~~~~~~
+      |                           HWM_DISCARD_FLAG
+cow_brd.c:393:27: note: each undeclared identifier is reported only once for each function it appears in
+cow_brd.c:403:38: error: ‘struct bio’ has no member named ‘BI_SIZE’
+  403 |     discard_from_brd(brd, sector, bio->BI_SIZE);
+      |                                      ^~
+disk_wrapper.c:858:3: error: implicit declaration of function ‘blkdev_put’; did you mean ‘bdev_fput’? [-Wimplicit-function-declaration]
+  858 |   blkdev_put(flags_device, FMODE_READ);
+      |   ^~~~~~~~~~
+      |   bdev_fput
+cow_brd.c:434:3: error: implicit declaration of function ‘BIO_ENDIO’ [-Wimplicit-function-declaration]
+  434 |   BIO_ENDIO(bio, err);
+      |   ^~~~~~~~~
+disk_wrapper.c:864:15: error: implicit declaration of function ‘alloc_disk’; did you mean ‘alloc_pid’? [-Wimplicit-function-declaration]
+  864 |   Device.gd = alloc_disk(1);
+      |               ^~~~~~~~~~
+      |               alloc_pid
+disk_wrapper.c:864:13: error: assignment to ‘struct gendisk *’ from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  864 |   Device.gd = alloc_disk(1);
+      |             ^
+cow_brd.c:441:3: error: implicit declaration of function ‘BIO_IO_ERR’ [-Wimplicit-function-declaration]
+  441 |   BIO_IO_ERR(bio, err);
+      |   ^~~~~~~~~~
+disk_wrapper.c:878:22: error: implicit declaration of function ‘blk_alloc_queue’; did you mean ‘blk_sync_queue’? [-Wimplicit-function-declaration]
+  878 |   Device.gd->queue = blk_alloc_queue(GFP_KERNEL);
+      |                      ^~~~~~~~~~~~~~~
+      |                      blk_sync_queue
+disk_wrapper.c:878:20: error: assignment to ‘struct request_queue *’ from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  878 |   Device.gd->queue = blk_alloc_queue(GFP_KERNEL);
+      |                    ^
+cow_brd.c: In function ‘brd_alloc’:
+cow_brd.c:572:20: error: implicit declaration of function ‘blk_alloc_queue’; did you mean ‘blk_sync_queue’? [-Wimplicit-function-declaration]
+  572 |   brd->brd_queue = blk_alloc_queue(GFP_KERNEL);
+      |                    ^~~~~~~~~~~~~~~
+      |                    blk_sync_queue
+cow_brd.c:572:18: error: assignment to ‘struct request_queue *’ from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  572 |   brd->brd_queue = blk_alloc_queue(GFP_KERNEL);
+      |                  ^
+disk_wrapper.c:882:3: error: implicit declaration of function ‘blk_queue_make_request’; did you mean ‘blk_queue_nomerges’? [-Wimplicit-function-declaration]
+  882 |   blk_queue_make_request(Device.gd->queue, disk_wrapper_bio);
+      |   ^~~~~~~~~~~~~~~~~~~~~~
+      |   blk_queue_nomerges
+cow_brd.c:575:3: error: implicit declaration of function ‘blk_queue_make_request’; did you mean ‘brd_make_request’? [-Wimplicit-function-declaration]
+  575 |   blk_queue_make_request(brd->brd_queue, brd_make_request);
+      |   ^~~~~~~~~~~~~~~~~~~~~~
+      |   brd_make_request
+disk_wrapper.c:882:44: error: ‘disk_wrapper_bio’ undeclared (first use in this function); did you mean ‘disk_wrapper_init’?
+  882 |   blk_queue_make_request(Device.gd->queue, disk_wrapper_bio);
+      |                                            ^~~~~~~~~~~~~~~~
+      |                                            disk_wrapper_init
+disk_wrapper.c:882:44: note: each undeclared identifier is reported only once for each function it appears in
+disk_wrapper.c:753:16: warning: unused variable ‘flush_flags’ [-Wunused-variable]
+  753 |   unsigned int flush_flags;
+      |                ^~~~~~~~~~~
+disk_wrapper.c: In function ‘hello_cleanup’:
+disk_wrapper.c:941:2: error: #error "Unsupported kernel version: CrashMonkey has not been tested with " "your kernel version."
+  941 | #error "Unsupported kernel version: CrashMonkey has not been tested with " \
+      |  ^~~~~
+cow_brd.c:576:3: error: implicit declaration of function ‘blk_queue_max_hw_sectors’; did you mean ‘queue_max_hw_sectors’? [-Wimplicit-function-declaration]
+  576 |   blk_queue_max_hw_sectors(brd->brd_queue, 1024);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~
+      |   queue_max_hw_sectors
+disk_wrapper.c:944:3: error: implicit declaration of function ‘blk_cleanup_queue’; did you mean ‘blk_put_queue’? [-Wimplicit-function-declaration]
+  944 |   blk_cleanup_queue(Device.gd->queue);
+      |   ^~~~~~~~~~~~~~~~~
+      |   blk_put_queue
+disk_wrapper.c: In function ‘disk_wrapper_init’:
+disk_wrapper.c:910:3: warning: ignoring return value of ‘add_disk’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  910 |   add_disk(Device.gd);
+      |   ^~~~~~~~~~~~~~~~~~~
+disk_wrapper.c: At top level:
+disk_wrapper.c:583:13: warning: ‘print_rw_flags’ defined but not used [-Wunused-function]
+  583 | static void print_rw_flags(unsigned long rw, unsigned long flags) {
+      |             ^~~~~~~~~~~~~~
+disk_wrapper.c:545:13: warning: ‘should_log’ defined but not used [-Wunused-function]
+  545 | static bool should_log(struct bio *bio) {
+      |             ^~~~~~~~~~
+disk_wrapper.c:236:27: warning: ‘convert_flags’ defined but not used [-Wunused-function]
+  236 | static unsigned long long convert_flags(unsigned long long flags) {
+      |                           ^~~~~~~~~~~~~
+cc1: some warnings being treated as errors
+cow_brd.c:577:3: error: implicit declaration of function ‘blk_queue_bounce_limit’ [-Wimplicit-function-declaration]
+  577 |   blk_queue_bounce_limit(brd->brd_queue, BLK_BOUNCE_ANY);
+      |   ^~~~~~~~~~~~~~~~~~~~~~
+make[3]: *** [/home/haythem/aos-project/linux/scripts/Makefile.build:289: disk_wrapper.o] Error 1
+make[3]: *** Waiting for unfinished jobs....
+cow_brd.c:577:42: error: ‘BLK_BOUNCE_ANY’ undeclared (first use in this function)
+  577 |   blk_queue_bounce_limit(brd->brd_queue, BLK_BOUNCE_ANY);
+      |                                          ^~~~~~~~~~~~~~
+cow_brd.c:589:3: error: implicit declaration of function ‘queue_flag_set_unlocked’ [-Wimplicit-function-declaration]
+  589 |   queue_flag_set_unlocked(QUEUE_FLAG_DISCARD, brd->brd_queue);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~
+cow_brd.c:589:27: error: ‘QUEUE_FLAG_DISCARD’ undeclared (first use in this function); did you mean ‘QUEUE_FLAG_SQ_SCHED’?
+  589 |   queue_flag_set_unlocked(QUEUE_FLAG_DISCARD, brd->brd_queue);
+      |                           ^~~~~~~~~~~~~~~~~~
+      |                           QUEUE_FLAG_SQ_SCHED
+cow_brd.c:592:26: error: implicit declaration of function ‘alloc_disk’; did you mean ‘alloc_pid’? [-Wimplicit-function-declaration]
+  592 |   disk = brd->brd_disk = alloc_disk(1 << part_shift);
+      |                          ^~~~~~~~~~
+      |                          alloc_pid
+cow_brd.c:592:24: error: assignment to ‘struct gendisk *’ from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  592 |   disk = brd->brd_disk = alloc_disk(1 << part_shift);
+      |                        ^
+cow_brd.c:600:18: error: ‘GENHD_FL_SUPPRESS_PARTITION_INFO’ undeclared (first use in this function)
+  600 |   disk->flags |= GENHD_FL_SUPPRESS_PARTITION_INFO;
+      |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+cow_brd.c:612:3: error: implicit declaration of function ‘blk_cleanup_queue’; did you mean ‘blk_put_queue’? [-Wimplicit-function-declaration]
+  612 |   blk_cleanup_queue(brd->brd_queue);
+      |   ^~~~~~~~~~~~~~~~~
+      |   blk_put_queue
+cow_brd.c: In function ‘brd_probe’:
+cow_brd.c:680:16: error: implicit declaration of function ‘get_disk’; did you mean ‘put_disk’? [-Wimplicit-function-declaration]
+  680 |   kobj = brd ? get_disk(brd->brd_disk) : NULL;
+      |                ^~~~~~~~
+      |                put_disk
+cow_brd.c:680:40: error: pointer/integer type mismatch in conditional expression [-Wint-conversion]
+  680 |   kobj = brd ? get_disk(brd->brd_disk) : NULL;
+      |                                        ^
+cow_brd.c: In function ‘brd_init’:
+cow_brd.c:768:3: error: implicit declaration of function ‘blk_register_region’; did you mean ‘blk_register_queue’? [-Wimplicit-function-declaration]
+  768 |   blk_register_region(MKDEV(RAMDISK_MAJOR, 0), range,
+      |   ^~~~~~~~~~~~~~~~~~~
+      |   blk_register_queue
+cow_brd.c: In function ‘brd_exit’:
+cow_brd.c:795:3: error: implicit declaration of function ‘blk_unregister_region’; did you mean ‘blk_unregister_queue’? [-Wimplicit-function-declaration]
+  795 |   blk_unregister_region(MKDEV(major_num, 0), range);
+      |   ^~~~~~~~~~~~~~~~~~~~~
+      |   blk_unregister_queue
+cow_brd.c: In function ‘brd_init’:
+cow_brd.c:766:5: warning: ignoring return value of ‘add_disk’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  766 |     add_disk(brd->brd_disk);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~
+cow_brd.c: In function ‘brd_init_one’:
+cow_brd.c:639:5: warning: ignoring return value of ‘add_disk’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  639 |     add_disk(brd->brd_disk);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/haythem/aos-project/linux/include/linux/rhashtable-types.h:16,
+                 from /home/haythem/aos-project/linux/include/linux/sched/ext.h:15,
+                 from /home/haythem/aos-project/linux/include/linux/sched.h:93,
+                 from /home/haythem/aos-project/linux/include/linux/percpu.h:12,
+                 from /home/haythem/aos-project/linux/arch/x86/include/asm/msr.h:16,
+                 from /home/haythem/aos-project/linux/arch/x86/include/asm/tsc.h:11,
+                 from /home/haythem/aos-project/linux/arch/x86/include/asm/timex.h:6,
+                 from /home/haythem/aos-project/linux/include/linux/timex.h:67,
+                 from /home/haythem/aos-project/linux/include/linux/time32.h:13,
+                 from /home/haythem/aos-project/linux/include/linux/time.h:60,
+                 from /home/haythem/aos-project/linux/include/linux/stat.h:19,
+                 from /home/haythem/aos-project/linux/include/linux/module.h:13,
+                 from cow_brd.c:12:
+cow_brd.c: At top level:
+cow_brd.c:64:21: warning: ‘brd_mutex’ defined but not used [-Wunused-variable]
+   64 | static DEFINE_MUTEX(brd_mutex);
+      |                     ^~~~~~~~~
+/home/haythem/aos-project/linux/include/linux/mutex.h:87:22: note: in definition of macro ‘DEFINE_MUTEX’
+   87 |         struct mutex mutexname = __MUTEX_INITIALIZER(mutexname)
+      |                      ^~~~~~~~~
+make[3]: *** [/home/haythem/aos-project/linux/scripts/Makefile.build:289: cow_brd.o] Error 1
+make[2]: *** [/home/haythem/aos-project/linux/Makefile:2144: .] Error 2
+make[1]: *** [/home/haythem/aos-project/linux/Makefile:248: __sub-make] Error 2
+make[1]: Leaving directory '/tmp/aos-part2-cm.W2oARz5v/build'
+make: *** [Makefile:248: __sub-make] Error 2
+make: Leaving directory '/home/haythem/aos-project/linux'

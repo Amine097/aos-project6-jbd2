@@ -4,7 +4,7 @@
  * Works on vanilla and instrumented kernels with these tracepoints enabled.
  *
  * Usage: sudo bpftrace scripts/jbd2-latency.bt <encoded-dev>
- * Example: /dev/sdb (major=8, minor=16): encoded-dev = (8 << 20) | 16 = 8388624.
+ * Compute encoded-dev as (major << 20) | minor from lsblk -no MAJ:MIN.
  * Read /sys/kernel/tracing/events/jbd2/{jbd2_start_commit,jbd2_end_commit}/format
  * if the tracepoint fields differ on your kernel.
  *
@@ -33,7 +33,8 @@ tracepoint:jbd2:jbd2_end_commit
         @latency_ns_sum = sum($elapsed_ns);
         @latency_ns_max = max($elapsed_ns);
         @matched = count();
-        _ = delete(@start_ns, args->transaction);    } else {
+        _ = delete(@start_ns, args->transaction);
+    } else {
         @end_without_start = count();
     }
 }

@@ -1,0 +1,773 @@
+./configure \
+                --libexecdir=/usr/lib \
+                --exec_prefix=/var/lib
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... x86_64-pc-linux-gnu
+checking how to print strings... printf
+checking for gcc... gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... no
+checking for suffix of object files... o
+checking whether the compiler supports GNU C... yes
+checking whether gcc accepts -g... yes
+checking for gcc option to enable C11 features... none needed
+checking for a sed that does not truncate output... /usr/bin/sed
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for fgrep... /usr/bin/grep -F
+checking for ld used by gcc... /usr/bin/x86_64-linux-gnu-ld
+checking if the linker (/usr/bin/x86_64-linux-gnu-ld) is GNU ld... yes
+checking for BSD- or MS-compatible name lister (nm)... /usr/bin/nm -B
+checking the name lister (/usr/bin/nm -B) interface... BSD nm
+checking whether ln -s works... yes
+checking the maximum length of command line arguments... 1572864
+checking how to convert x86_64-pc-linux-gnu file names to x86_64-pc-linux-gnu format... func_convert_file_noop
+checking how to convert x86_64-pc-linux-gnu file names to toolchain format... func_convert_file_noop
+checking for /usr/bin/x86_64-linux-gnu-ld option to reload object files... -r
+checking for file... file
+checking for objdump... objdump
+checking how to recognize dependent libraries... pass_all
+checking for dlltool... no
+checking how to associate runtime and link libraries... printf %s\n
+checking for ranlib... ranlib
+checking for ar... ar
+checking for archiver @FILE support... @
+checking for strip... strip
+checking for gawk... gawk
+checking command to parse /usr/bin/nm -B output from gcc object... ok
+checking for sysroot... no
+checking for a working dd... /usr/bin/dd
+checking how to truncate binary pipes... /usr/bin/dd bs=4096 count=1
+checking for mt... mt
+checking if mt is a manifest tool... no
+checking for stdio.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for strings.h... yes
+checking for sys/stat.h... yes
+checking for sys/types.h... yes
+checking for unistd.h... yes
+checking for dlfcn.h... yes
+checking for objdir... .libs
+checking if gcc supports -fno-rtti -fno-exceptions... no
+checking for gcc option to produce PIC... -fPIC -DPIC
+checking if gcc PIC flag -fPIC -DPIC works... yes
+checking if gcc static flag -static works... yes
+checking if gcc supports -c -o file.o... yes
+checking if gcc supports -c -o file.o... (cached) yes
+checking whether the gcc linker (/usr/bin/x86_64-linux-gnu-ld -m elf_x86_64) supports shared libraries... yes
+checking whether -lc should be explicitly linked in... no
+checking dynamic linker characteristics... GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... yes
+checking whether to build static libraries... yes
+checking for gcc... (cached) gcc
+checking whether the compiler supports GNU C... (cached) yes
+checking whether gcc accepts -g... (cached) yes
+checking for gcc option to enable C11 features... (cached) none needed
+checking for gmake... /usr/bin/gmake
+./configure: line 13755: test: $(SHELL): binary operator expected
+checking for tar... /bin/tar
+checking for gzip... /bin/gzip
+checking whether gcc -MM is supported... yes
+checking for sort... /bin/sort
+checking whether ln -s works... yes
+checking for rpm... no
+checking for assert.h... yes
+checking for bstring.h... no
+checking for libgen.h... yes
+checking for dirent.h... yes
+checking for errno.h... yes
+checking for malloc.h... yes
+checking for uuid.h... no
+checking for uuid/uuid.h... yes
+checking for sys/uuid.h... no
+checking for sys/file.h... yes
+checking for sys/fcntl.h... yes
+checking for sys/syssgi.h... no
+checking for sys/param.h... yes
+checking for sys/stat.h... (cached) yes
+checking for sys/statvfs.h... yes
+checking for sys/time.h... yes
+checking for sys/ioctl.h... yes
+checking for sys/wait.h... yes
+checking for sys/types.h... (cached) yes
+checking for strings.h... (cached) yes
+checking for err.h... yes
+checking for linux/falloc.h... yes
+checking for sys/fs/xfs_fsops.h... no
+checking for sys/fs/xfs_itable.h... no
+checking for xfs/platform_defs.h... no
+checking for btrfs/ioctl.h... no
+checking for cifs/ioctl.h... no
+checking for sys/mman.h... yes
+checking for linux/ext4.h... yes
+checking for xfs/xfs_log_format.h... no
+checking for uuid_compare... no
+checking for uuid_compare in -luuid... yes
+checking for xfs/xfs.h... yes
+checking for xfs/libxfs.h... no
+checking for gcc options needed to detect all undeclared functions... none needed
+checking whether xlog_assign_lsn is declared... no
+checking for xfs/xqm.h... yes
+checking xfsctl from xfs/xfs.h... ok
+checking for xfs/handle.h... yes
+checking for attr_list_by_handle in -lhandle... yes
+checking for sys/acl.h... yes
+checking for acl/libacl.h... yes
+checking for acl_init in -lacl... yes
+checking for gdbm-ndbm.h... no
+checking for gdbm/ndbm.h... no
+checking for ndbm.h... no
+checking for libaio.h... yes
+checking for pkg-config... /tmp/aos-part2-xfs.EKtjkRcN/deps/root/usr/bin/pkg-config
+checking pkg-config is at least version 0.9.0... yes
+checking for liburing... yes
+checking for sys/capability.h... yes
+checking for linux/fiemap.h... yes
+checking for fallocate... yes
+checking for open_by_handle_at... yes
+checking for linux/fs.h... yes
+checking for btrfsutil.h... no
+checking for copy_file_range... yes
+checking for SEEK_DATA... yes
+checking for BMV_OF_SHARED... yes
+checking for nftw... yes
+checking for RLIMIT_NOFILE... yes
+checking for new enough XFS_IOC_EXCHANGE_RANGE... yes
+checking for FICLONE... yes
+checking if C compiler supports zeroing automatic vars... yes
+checking for file_getattr syscall... yes
+checking for fanotify FID support... yes
+checking for renameat2... yes
+checking for reallocarray... yes
+checking for struct mount_attr... yes
+checking for struct btrfs_qgroup_limit... yes
+checking for struct btrfs_qgroup_inherit... yes
+checking for struct btrfs_ioctl_vol_args... yes
+checking for struct btrfs_ioctl_vol_args_v2... yes
+checking for struct btrfs_ioctl_ino_lookup_args... yes
+checking for struct btrfs_ioctl_ino_lookup_user_args... yes
+checking for struct btrfs_ioctl_get_subvol_rootref_args... yes
+checking for struct btrfs_ioctl_received_subvol_args... yes
+checking for struct delegation... no
+checking for linux/btrfs.h... yes
+checking for linux/btrfs_tree.h... yes
+checking for struct btrfs_ioctl_vol_args_v2.subvolid... yes
+checking whether BTRFS_IOC_SNAP_DESTROY_V2 is declared... yes
+configure: creating ./config.status
+config.status: creating include/builddefs
+config.status: creating include/config.h
+config.status: executing libtool commands
+Building include
+Building lib
+Building tests
+    [LTDEP]
+Building btrfs
+ [GROUP] /tmp/aos-part2-xfs.EKtjkRcN/tests/btrfs/group.list
+Building ceph
+ [GROUP] /tmp/aos-part2-xfs.EKtjkRcN/tests/ceph/group.list
+    [CC] dataascii.lo
+Building cifs
+ [GROUP] /tmp/aos-part2-xfs.EKtjkRcN/tests/cifs/group.list
+Building exfat
+ [GROUP] /tmp/aos-part2-xfs.EKtjkRcN/tests/exfat/group.list
+Building ext4
+    [CC] databin.lo
+ [GROUP] /tmp/aos-part2-xfs.EKtjkRcN/tests/ext4/group.list
+Building f2fs
+ [GROUP] /tmp/aos-part2-xfs.EKtjkRcN/tests/f2fs/group.list
+Building generic
+ [GROUP] /tmp/aos-part2-xfs.EKtjkRcN/tests/generic/group.list
+    [CC] datapid.lo
+    [CC] file_lock.lo
+Building nfs
+ [GROUP] /tmp/aos-part2-xfs.EKtjkRcN/tests/nfs/group.list
+Building ocfs2
+ [GROUP] /tmp/aos-part2-xfs.EKtjkRcN/tests/ocfs2/group.list
+    [CC] forker.lo
+Building overlay
+ [GROUP] /tmp/aos-part2-xfs.EKtjkRcN/tests/overlay/group.list
+Building perf
+ [GROUP] /tmp/aos-part2-xfs.EKtjkRcN/tests/perf/group.list
+    [CC] pattern.lo
+Building selftest
+ [GROUP] /tmp/aos-part2-xfs.EKtjkRcN/tests/selftest/group.list
+Building tmpfs
+ [GROUP] /tmp/aos-part2-xfs.EKtjkRcN/tests/tmpfs/group.list
+Building udf
+ [GROUP] /tmp/aos-part2-xfs.EKtjkRcN/tests/udf/group.list
+    [CC] open_flags.lo
+Building xfs
+ [GROUP] /tmp/aos-part2-xfs.EKtjkRcN/tests/xfs/group.list
+    [CC] random_range.lo
+    [CC] string_to_tokens.lo
+    [CC] str_to_bytes.lo
+    [CC] tlibio.lo
+    [CC] write_log.lo
+write_log.c: In function ‘wlog_record_write’:
+write_log.c:198:13: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  198 |             write(wfile->w_afd, wbuf, reclen);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+write_log.c:202:13: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  202 |             write(wfile->w_rfd, wbuf, reclen);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    [CC] random.lo
+    [LD] 
+Building ltp
+Building src
+    [DEP]
+    [DEP]
+    [CC]    doio
+    [CC]    fsstress
+    [CC]    fsx
+    [DEP]
+    [DEP]
+    [DEP]
+    [DEP]
+    [CC]    dirstress
+    [CC]    iogen
+iogen.c: In function 'main':
+iogen.c:280:9: warning: ignoring return value of 'write' declared with attribute 'warn_unused_result' [-Wunused-result]
+  280 |         write(outfd, (char *)&req, sizeof(req));
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+iogen.c: In function 'parse_cmdline':
+iogen.c:1535:17: warning: ignoring return value of 'getcwd' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 1535 |                 getcwd(fptr->f_path,
+      |                 ^~~~~~~~~~~~~~~~~~~~
+ 1536 |                        sizeof(fptr->f_path)-1);
+      |                        ~~~~~~~~~~~~~~~~~~~~~~~
+    [CC]    fill
+    [CC]    fill2
+    [CC]    aio-stress
+aio-stress.c: In function 'setup_shared_mem':
+aio-stress.c:1013:9: warning: ignoring return value of 'ftruncate' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 1013 |         ftruncate(fd, total_ram);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~
+    [CC]    getpagesize
+    [CC]    holes
+Building m4
+Building common
+Building tools
+    [CC]    lstat64
+    [CC]    nametest
+    [CC]    permname
+nametest.c: In function 'main':
+nametest.c:236:33: warning: ignoring return value of 'write' declared with attribute 'warn_unused_result' [-Wunused-result]
+  236 |                                 write(1, "\n", 1);
+      |                                 ^~~~~~~~~~~~~~~~~
+nametest.c:238:25: warning: ignoring return value of 'write' declared with attribute 'warn_unused_result' [-Wunused-result]
+  238 |                         write(1, ".", 1);
+      |                         ^~~~~~~~~~~~~~~~
+nametest.c:288:33: warning: ignoring return value of 'write' declared with attribute 'warn_unused_result' [-Wunused-result]
+  288 |                                 write(1, ".", 1);
+      |                                 ^~~~~~~~~~~~~~~~
+    [CC]    randholes
+    [CC]    runas
+    [CC]    truncfile
+    [CC]    usemem
+    [CC]    mmapcat
+    [CC]    append_reader
+mmapcat.c: In function 'main':
+mmapcat.c:29:9: warning: ignoring return value of 'write' declared with attribute 'warn_unused_result' [-Wunused-result]
+   29 |         write(1,ptr2,ptr - ptr2);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~
+    [CC]    append_writer
+    [CC]    dirperf
+    [CC]    metaperf
+    [CC]    devzero
+metaperf.c: In function 'crfiles':
+metaperf.c:166:25: warning: ignoring return value of 'write' declared with attribute 'warn_unused_result' [-Wunused-result]
+  166 |                         write(fd, buf, fsize);
+      |                         ^~~~~~~~~~~~~~~~~~~~~
+metaperf.c: In function 't_linkun':
+metaperf.c:454:25: warning: ignoring return value of 'link' declared with attribute 'warn_unused_result' [-Wunused-result]
+  454 |                         link("a", *fnp);
+      |                         ^~~~~~~~~~~~~~~
+metaperf.c: In function 't_chown':
+metaperf.c:404:33: warning: ignoring return value of 'chown' declared with attribute 'warn_unused_result' [-Wunused-result]
+  404 |                                 chown(*fnp, 2, -1);
+      |                                 ^~~~~~~~~~~~~~~~~~
+metaperf.c:406:33: warning: ignoring return value of 'chown' declared with attribute 'warn_unused_result' [-Wunused-result]
+  406 |                                 chown(*fnp, 1, -1);
+      |                                 ^~~~~~~~~~~~~~~~~~
+metaperf.c: In function 'i_chown':
+metaperf.c:291:17: warning: ignoring return value of 'chown' declared with attribute 'warn_unused_result' [-Wunused-result]
+  291 |                 chown(*fnp, 1, -1);
+      |                 ^~~~~~~~~~~~~~~~~~
+metaperf.c: In function 'main':
+metaperf.c:152:9: warning: ignoring return value of 'chdir' declared with attribute 'warn_unused_result' [-Wunused-result]
+  152 |         chdir("..");
+      |         ^~~~~~~~~~~
+    [CC]    feature
+    [CC]    alloc
+alloc.c: In function 'main':
+alloc.c:247:17: warning: ignoring return value of 'mkstemp' declared with attribute 'warn_unused_result' [-Wunused-result]
+  247 |                 mkstemp(tmpfile);
+      |                 ^~~~~~~~~~~~~~~~
+    [CC]    fault
+    [CC]    fstest
+    [CC]    t_access_root
+    [CC]    godown
+t_access_root.c: In function 'main':
+t_access_root.c:55:5: warning: ignoring return value of 'system' declared with attribute 'warn_unused_result' [-Wunused-result]
+   55 |     system(cmd);
+      |     ^~~~~~~~~~~
+    [CC]    resvtest
+    [CC]    writemod
+    [CC]    writev_on_pagefault
+    [CC]    makeextents
+    [CC]    itrash
+    [CC]    rename
+    [CC]    multi_open_unlink
+    [CC]    unwritten_sync
+    [CC]    genhashnames
+    [CC]    t_holes
+    [CC]    t_mmap_writev
+    [CC]    t_truncate_cmtime
+    [CC]    dirhash_collide
+    [CC]    t_rename_overwrite
+    [CC]    holetest
+    [CC]    af_unix
+holetest.c: In function 'pt_write_marker':
+holetest.c:140:17: warning: ignoring return value of 'pwrite' declared with attribute 'warn_unused_result' [-Wunused-result]
+  140 |                 pwrite(fd, &tid, sizeof(tid), i * page_size + pgoff);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    [CC]    t_mmap_stale_pmd
+    [CC]    t_mmap_cow_race
+t_mmap_stale_pmd.c: In function 'main':
+t_mmap_stale_pmd.c:42:9: warning: ignoring return value of 'ftruncate' declared with attribute 'warn_unused_result' [-Wunused-result]
+   42 |         ftruncate(fd, 0);
+      |         ^~~~~~~~~~~~~~~~
+t_mmap_stale_pmd.c:43:9: warning: ignoring return value of 'ftruncate' declared with attribute 'warn_unused_result' [-Wunused-result]
+   43 |         ftruncate(fd, MiB(4));
+      |         ^~~~~~~~~~~~~~~~~~~~~
+t_mmap_stale_pmd.c:55:9: warning: ignoring return value of 'pwrite' declared with attribute 'warn_unused_result' [-Wunused-result]
+   55 |         pwrite(fd, buffer, strlen(buffer), MiB(2));
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    [CC]    t_mmap_fallocate
+t_mmap_cow_race.c: In function 'main':
+t_mmap_cow_race.c:61:9: warning: ignoring return value of 'ftruncate' declared with attribute 'warn_unused_result' [-Wunused-result]
+   61 |         ftruncate(fd, 0);
+      |         ^~~~~~~~~~~~~~~~
+t_mmap_cow_race.c:62:9: warning: ignoring return value of 'ftruncate' declared with attribute 'warn_unused_result' [-Wunused-result]
+   62 |         ftruncate(fd, MiB(2));
+      |         ^~~~~~~~~~~~~~~~~~~~~
+    [CC]    fsync-err
+    [CC]    t_mmap_write_ro
+    [CC]    t_ext4_dax_journal_corruption
+    [CC]    t_ext4_dax_inline_corruption
+t_ext4_dax_journal_corruption.c: In function 'main':
+t_ext4_dax_journal_corruption.c:61:9: warning: ignoring return value of 'ftruncate' declared with attribute 'warn_unused_result' [-Wunused-result]
+   61 |         ftruncate(fd, 0);
+      |         ^~~~~~~~~~~~~~~~
+    [CC]    t_ofd_locks
+    [CC]    t_mmap_collision
+    [CC]    mmap-write-concurrent
+    [CC]    t_get_file_time
+    [CC]    t_create_short_dirs
+    [CC]    t_create_long_dirs
+    [CC]    t_enospc
+    [CC]    t_mmap_writev_overlap
+    [CC]    checkpoint_journal
+    [CC]    mmap-rw-fault
+    [CC]    allocstale
+    [CC]    t_mmap_cow_memory_failure
+    [CC]    fake-dump-rootino
+    [CC]    dio-buf-fault
+    [CC]    rewinddir-test
+    [CC]    readdir-while-renames
+    [CC]    dio-append-buf-fault
+    [CC]    dio-write-fsync-same-fd
+    [CC]    dio-writeback-race
+    [CC]    unlink-fsync
+    [CC]    truncate
+    [CC]    dio-read-into-mmap
+    [CC]    xfsctl
+    [CC]    bstat
+    [CC]    t_mtab
+    [CC]    getdevicesize
+t_mtab.c: In function 'update_mtab':
+t_mtab.c:256:17: warning: ignoring return value of 'chown' declared with attribute 'warn_unused_result' [-Wunused-result]
+  256 |                 chown (mounted_temp, sbuf.st_uid, sbuf.st_gid);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    [CC]    preallo_rw_pattern_reader
+    [CC]    preallo_rw_pattern_writer
+In file included from preallo_rw_pattern_reader.c:2:
+iopat.c: In function 'main':
+iopat.c:38:4: warning: ignoring return value of 'read' declared with attribute 'warn_unused_result' [-Wunused-result]
+   38 |    read(fd, &x, 1048576);
+      |    ^~~~~~~~~~~~~~~~~~~~~
+    [CC]    ftrunc
+In file included from preallo_rw_pattern_writer.c:2:
+iopat.c: In function 'main':
+iopat.c:34:4: warning: ignoring return value of 'write' declared with attribute 'warn_unused_result' [-Wunused-result]
+   34 |    write(fd, &x, 1048576);
+      |    ^~~~~~~~~~~~~~~~~~~~~~
+    [CC]    trunc
+    [CC]    fs_perms
+    [CC]    testx
+fs_perms.c: In function 'main':
+fs_perms.c:54:4: warning: ignoring return value of 'system' declared with attribute 'warn_unused_result' [-Wunused-result]
+   54 |    system("rm -f test.file");
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+fs_perms.c: In function 'testsetup':
+fs_perms.c:67:4: warning: ignoring return value of 'system' declared with attribute 'warn_unused_result' [-Wunused-result]
+   67 |    system("cp testx.file test.file");
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fs_perms.c:69:4: warning: ignoring return value of 'chown' declared with attribute 'warn_unused_result' [-Wunused-result]
+   69 |    chown("test.file",cuserId,cgroupId);
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fs_perms.c: In function 'testfperm':
+fs_perms.c:123:5: warning: ignoring return value of 'seteuid' declared with attribute 'warn_unused_result' [-Wunused-result]
+  123 |     seteuid(0);
+      |     ^~~~~~~~~~
+fs_perms.c:124:5: warning: ignoring return value of 'setegid' declared with attribute 'warn_unused_result' [-Wunused-result]
+  124 |     setegid(0);
+      |     ^~~~~~~~~~
+    [CC]    looptest
+    [CC]    locktest
+    [CC]    unwritten_mmap
+    [CC]    bulkstat_unlink_test
+    [CC]    deduperace
+bulkstat_unlink_test.c: In function 'main':
+bulkstat_unlink_test.c:106:25: warning: ignoring return value of 'write' declared with attribute 'warn_unused_result' [-Wunused-result]
+  106 |                         write(fd[i], fname, sizeof(fname));
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+bulkstat_unlink_test.c:178:17: warning: ignoring return value of 'system' declared with attribute 'warn_unused_result' [-Wunused-result]
+  178 |                 system(fname);
+      |                 ^~~~~~~~~~~~~
+    [CC]    bulkstat_unlink_test_modified
+    [CC]    t_dir_offset
+bulkstat_unlink_test_modified.c: In function 'main':
+bulkstat_unlink_test_modified.c:83:13: warning: ignoring return value of 'write' declared with attribute 'warn_unused_result' [-Wunused-result]
+   83 |             write(fd, fname, sizeof(fname));
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+bulkstat_unlink_test_modified.c:139:13: warning: ignoring return value of 'write' declared with attribute 'warn_unused_result' [-Wunused-result]
+  139 |             write(fd, fname, sizeof(fname));
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+bulkstat_unlink_test_modified.c:185:9: warning: ignoring return value of 'system' declared with attribute 'warn_unused_result' [-Wunused-result]
+  185 |         system(fname);
+      |         ^~~~~~~~~~~~~
+    [CC]    t_futimens
+    [CC]    t_immutable
+    [CC]    stale_handle
+t_immutable.c: In function 'create_test_area':
+t_immutable.c:2061:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 2061 |      asprintf(&path, "%s/immutable.d", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:2096:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 2096 |      asprintf(&path, "%s/append-only.d", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c: In function 'remove_test_area':
+t_immutable.c:2152:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 2152 |      asprintf(&path, "%s/immutable.d", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:2163:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 2163 |      asprintf(&path, "%s/empty-immutable.d", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:2175:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 2175 |      asprintf(&path, "%s/append-only.d", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:2186:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 2186 |      asprintf(&path, "%s/empty-append-only.d", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:2197:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 2197 |      asprintf(&path, "%s/append-only.f", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:2209:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 2209 |      asprintf(&path, "%s/immutable.f", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c: In function 'check_test_area':
+t_immutable.c:1788:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 1788 |      asprintf(&path, "%s/", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:1800:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 1800 |      asprintf(&path, "%s/immutable.f", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:1812:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 1812 |      asprintf(&path, "%s/append-only.f", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:1824:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 1824 |      asprintf(&path, "%s/immutable.d", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:1837:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 1837 |      asprintf(&path, "%s/append-only.d", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:1850:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 1850 |      asprintf(&path, "%s/immutable.d/file", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:1862:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 1862 |      asprintf(&path, "%s/append-only.d/file", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:1874:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 1874 |      asprintf(&path, "%s/immutable.d/dir", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:1887:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 1887 |      asprintf(&path, "%s/append-only.d/dir", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c: In function 'test_immutable':
+t_immutable.c:151:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+  151 |      asprintf(&path, "%s/immutable.f", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:381:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+  381 |      asprintf(&linkpath, "%s/immutable.f.hardlink", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:408:16: warning: ignoring return value of 'chown' declared with attribute 'warn_unused_result' [-Wunused-result]
+  408 |                chown(path, 0, 0);
+      |                ^~~~~~~~~~~~~~~~~
+t_immutable.c:485:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+  485 |      asprintf(&linkpath, "%s/immutable.f.newname", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:532:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+  532 |      asprintf(&path, "%s/immutable.d/file", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:553:16: warning: ignoring return value of 'chown' declared with attribute 'warn_unused_result' [-Wunused-result]
+  553 |                chown(path, 0, 0);
+      |                ^~~~~~~~~~~~~~~~~
+t_immutable.c:556:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+  556 |      asprintf(&linkpath, "%s/immutable.d/file.link", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:575:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+  575 |      asprintf(&linkpath, "%s/immutable.d/file.newname", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:595:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+  595 |      asprintf(&path, "%s/immutable.d/newfile", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:619:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+  619 |      asprintf(&path, "%s/immutable.d/newdir", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:631:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+  631 |      asprintf(&path, "%s/immutable.d/dir/newfile-%d", dir, getuid());
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:653:16: warning: ignoring return value of 'chown' declared with attribute 'warn_unused_result' [-Wunused-result]
+  653 |                chown(path, 0, 0);
+      |                ^~~~~~~~~~~~~~~~~
+t_immutable.c:657:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+  657 |      asprintf(&path, "%s/immutable.d/dir", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:668:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+  668 |      asprintf(&path, "%s/immutable.d", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:705:16: warning: ignoring return value of 'chown' declared with attribute 'warn_unused_result' [-Wunused-result]
+  705 |                chown(path, 0, 0);
+      |                ^~~~~~~~~~~~~~~~~
+t_immutable.c:782:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+  782 |      asprintf(&path, "%s/empty-immutable.d", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c: In function 'test_append':
+t_immutable.c:822:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+  822 |      asprintf(&path, "%s/append-only.f", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:1024:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 1024 |      asprintf(&linkpath, "%s/append-only.f.hardlink", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:1051:16: warning: ignoring return value of 'chown' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 1051 |                chown(path, 0, 0);
+      |                ^~~~~~~~~~~~~~~~~
+t_immutable.c:1126:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 1126 |      asprintf(&linkpath, "%s/append-only.f.newname", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:1495:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 1495 |      asprintf(&path, "%s/append-only.d/file", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:1516:16: warning: ignoring return value of 'chown' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 1516 |                chown(path, 0, 0);
+      |                ^~~~~~~~~~~~~~~~~
+t_immutable.c:1519:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 1519 |      asprintf(&linkpath, "%s/append-only.d/file.link-%d", dir, getuid());
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:1529:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 1529 |      asprintf(&linkpath, "%s/append-only.d/file.symlink-%d", dir, getuid());
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:1539:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 1539 |      asprintf(&linkpath, "%s/append-only.d/file.newname", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:1559:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 1559 |      asprintf(&path, "%s/append-only.d/newfile-%d", dir, getuid());
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:1573:11: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 1573 |           asprintf(&path, "%s/append-only.d/newdev-%d", dir, getuid());
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:1586:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 1586 |      asprintf(&path, "%s/append-only.d/newdir-%d", dir, getuid());
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:1596:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 1596 |      asprintf(&path, "%s/append-only.d/newdir-%d/newfile-%d", dir, getuid(), getuid());
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:1618:16: warning: ignoring return value of 'chown' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 1618 |                chown(path, 0, 0);
+      |                ^~~~~~~~~~~~~~~~~
+t_immutable.c:1622:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 1622 |      asprintf(&path, "%s/append-only.d/dir/newfile-%d", dir, getuid());
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:1644:16: warning: ignoring return value of 'chown' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 1644 |                chown(path, 0, 0);
+      |                ^~~~~~~~~~~~~~~~~
+t_immutable.c:1648:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 1648 |      asprintf(&path, "%s/append-only.d/dir", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:1659:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 1659 |      asprintf(&path, "%s/append-only.d", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+t_immutable.c:1692:16: warning: ignoring return value of 'chown' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 1692 |                chown(path, 0, 0);
+      |                ^~~~~~~~~~~~~~~~~
+t_immutable.c:1769:6: warning: ignoring return value of 'asprintf' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 1769 |      asprintf(&path, "%s/empty-append-only.d", dir);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+stale_handle.c: In function 'main':
+stale_handle.c:102:9: warning: ignoring return value of 'system' declared with attribute 'warn_unused_result' [-Wunused-result]
+  102 |         system("echo 3 > /proc/sys/vm/drop_caches");
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    [CC]    pwrite_mmap_blocked
+    [CC]    t_dir_offset2
+    [CC]    seek_sanity_test
+    [CC]    seek_copy_test
+seek_sanity_test.c: In function 'test18':
+seek_sanity_test.c:460:9: warning: ignoring return value of 'ftruncate' declared with attribute 'warn_unused_result' [-Wunused-result]
+  460 |         ftruncate(fd, 0);
+      |         ^~~~~~~~~~~~~~~~
+seek_sanity_test.c: In function 'test_basic_support':
+seek_sanity_test.c:1207:9: warning: ignoring return value of 'ftruncate' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 1207 |         ftruncate(fd, 0);
+      |         ^~~~~~~~~~~~~~~~
+seek_sanity_test.c:1256:9: warning: ignoring return value of 'ftruncate' declared with attribute 'warn_unused_result' [-Wunused-result]
+ 1256 |         ftruncate(fd, 0);
+      |         ^~~~~~~~~~~~~~~~
+seek_sanity_test.c: In function 'get_io_sizes':
+seek_sanity_test.c:88:17: warning: ignoring return value of 'ftruncate' declared with attribute 'warn_unused_result' [-Wunused-result]
+   88 |                 ftruncate(fd, 0);
+      |                 ^~~~~~~~~~~~~~~~
+seek_sanity_test.c:89:17: warning: ignoring return value of 'pwrite' declared with attribute 'warn_unused_result' [-Wunused-result]
+   89 |                 pwrite(fd, "a", 1, offset);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~
+seek_sanity_test.c:98:17: warning: ignoring return value of 'ftruncate' declared with attribute 'warn_unused_result' [-Wunused-result]
+   98 |                 ftruncate(fd, 0);
+      |                 ^~~~~~~~~~~~~~~~
+seek_sanity_test.c:99:17: warning: ignoring return value of 'pwrite' declared with attribute 'warn_unused_result' [-Wunused-result]
+   99 |                 pwrite(fd, "a", 1, offset);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~
+    [CC]    t_readdir_1
+    [CC]    t_readdir_2
+t_readdir_1.c: In function 'main':
+t_readdir_1.c:30:25: warning: ignoring return value of 'read' declared with attribute 'warn_unused_result' [-Wunused-result]
+   30 |                         read(fd, buf, 100);
+      |                         ^~~~~~~~~~~~~~~~~~
+    [CC]    fsync-tester
+    [CC]    nsexec
+fsync-tester.c: In function 'main':
+fsync-tester.c:391:17: warning: ignoring return value of 'read' declared with attribute 'warn_unused_result' [-Wunused-result]
+  391 |                 read(fd, &seed, sizeof(seed));
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fsync-tester.c:541:17: warning: ignoring return value of 'system' declared with attribute 'warn_unused_result' [-Wunused-result]
+  541 |                 system("reboot -fn");
+      |                 ^~~~~~~~~~~~~~~~~~~~
+fsync-tester.c: In function 'drop_all_caches':
+fsync-tester.c:90:9: warning: ignoring return value of 'write' declared with attribute 'warn_unused_result' [-Wunused-result]
+   90 |         write(fd, value, sizeof(value)-1);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    [CC]    cloner
+    [CC]    renameat2
+    [CC]    t_getcwd
+    [CC]    e4compact
+t_getcwd.c: In function 'test_getcwd':
+t_getcwd.c:21:17: warning: ignoring return value of 'getcwd' declared with attribute 'warn_unused_result' [-Wunused-result]
+   21 |                 getcwd(cur_cwd, BUF_SIZE);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~
+    [CC]    test-nextquota
+    [CC]    punch-alternating
+    [CC]    attr-list-by-handle-cursor-test
+    [CC]    listxattr
+    [CC]    dio-interleaved
+    [CC]    t_dir_type
+    [CC]    dio-invalidate-cache
+    [CC]    stat_test
+dio-invalidate-cache.c: In function 'main':
+dio-invalidate-cache.c:286:17: warning: ignoring return value of 'write' declared with attribute 'warn_unused_result' [-Wunused-result]
+  286 |                 write(fd, buf, blksz * nr_child);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    [CC]    t_encrypted_d_revalidate
+    [CC]    attr_replace_test
+    [CC]    swapon
+    [CC]    mkswap
+    [CC]    t_attr_corruption
+    [CC]    t_open_tmpfiles
+    [CC]    fscrypt-crypt-util
+    [CC]    bulkstat_null_ocount
+    [CC]    splice-test
+    [CC]    chprojid_fail
+    [CC]    detached_mounts_propagation
+    [CC]    ext4_resize
+    [CC]    t_readdir_3
+    [CC]    splice2pipe
+splice2pipe.c: In function 'prepare_pipe':
+splice2pipe.c:57:17: warning: ignoring return value of 'write' declared with attribute 'warn_unused_result' [-Wunused-result]
+   57 |                 write(p[1], buffer, n);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~
+splice2pipe.c:65:17: warning: ignoring return value of 'read' declared with attribute 'warn_unused_result' [-Wunused-result]
+   65 |                 read(p[0], buffer, n);
+      |                 ^~~~~~~~~~~~~~~~~~~~~
+    [CC]    uuid_ioctl
+    [CC]    t_snapshot_deleted_subvolume
+    [CC]    fiemap-fault
+    [CC]    min_dio_alignment
+    [CC]    rw_hint
+    [CC]    btrfs_ioctl
+    [CC]    refluxfs
+    [CC]    xfs-exchange-to-eof
+    [CC]    xfs-exchange-to-dirty-eof
+    [CC]    xfs-swapext-reflink
+    [CC]    fiemap-tester
+    [CC]    t_stripealign
+    [CC]    open_by_handle
+    [CC]    file_attr
+    [CC]    btrfs_encoded_read
+    [CC]    btrfs_encoded_write
+    [CC]    t_mmap_dio
+    [CC]    uring_read_fault
+    [CC]    xfsfind
+    [CC]    t_reflink_read_race
+    [CC]    fs-monitor
+    [CC]    fssum
+Building log-writes
+    [CC]    replay-log
+Building perf
+Building aio-dio-regress
+    [CC]    aio-dio-append-write-fallocate-race
+Building vfs
+    [CC]    vfstest
+    [CC]    aio-dio-append-write-read-race
+    [CC]    aio-dio-cow-race
+    [CC]    aio-dio-cycle-write
+aio-dio-cycle-write.c: In function 'init_test':
+aio-dio-cycle-write.c:83:9: warning: ignoring return value of 'ftruncate' declared with attribute 'warn_unused_result' [-Wunused-result]
+   83 |         ftruncate(fd, buf_size);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~
+    [CC]    aio-dio-eof-race
+    [CC]    aio-dio-extend-stat
+    [CC]    aio-dio-fcntl-race
+    [CC]    aio-dio-hole-filling-race
+    [CC]    aio-dio-invalidate-failure
+    [CC]    aio-dio-invalidate-readahead
+    [CC]    aio-dio-subblock-eof-read
+    [CC]    aio-dio-write-verify
+    [CC]    aio-io-setup-with-nonwritable-context-pointer
+    [CC]    aio-last-ref-held-by-io
+    [CC]    aiocp
+    [CC]    aiodio_sparse2
+aiodio_sparse2.c: In function 'aiodio_sparse':
+aiodio_sparse2.c:111:17: warning: ignoring return value of 'ftruncate' declared with attribute 'warn_unused_result' [-Wunused-result]
+  111 |                 ftruncate(fd, filesize);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~
+aiodio_sparse2.c: In function 'dirty_freeblocks':
+aiodio_sparse2.c:274:9: warning: ignoring return value of 'ftruncate' declared with attribute 'warn_unused_result' [-Wunused-result]
+  274 |         ftruncate(fd, size);
+      |         ^~~~~~~~~~~~~~~~~~~
+    [CC]    mount-idmapped

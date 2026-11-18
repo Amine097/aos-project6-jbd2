@@ -1,0 +1,20 @@
+Attached 2 probes
+Tracing jbd2 transactions...
+Press Ctrl+C to stop.
+Creating 200 files of size 4096 each, fsync after 1 files
+200 fsyncs issued, total time 0.016015 seconds
+
+
+@blocks_per_transaction:
+[4, 8)               200 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@flushing_jiffies: 1
+@handles: 355
+@locked_jiffies: 0
+@logged_blocks: 1198
+@logging_jiffies: 80
+@request_delay_jiffies: 6
+@running_jiffies: 32
+@transaction_blocks: 798
+@transactions: 200
+@wait_jiffies: 0

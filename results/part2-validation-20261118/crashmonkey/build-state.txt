@@ -1,0 +1,8 @@
+source=https://github.com/utsaslab/crashmonkey/tree/27ca57f8cf2760d5d4855e03b8d01f8e5de1628c
+e7a1e17b5d580807cbb4e2165f5457b31d14bb55b4251c5790ad2d878c026194  /tmp/aos-part2-cm.W2oARz5v/source.tar.gz
+-rwxrwxr-x 1 haythem haythem 723320 Nov 18 13:50 /tmp/aos-part2-cm.W2oARz5v/build/c_harness
+-rwxrwxr-x 1 haythem haythem 389296 Nov 18 13:51 /tmp/aos-part2-cm.W2oARz5v/build/tests/seq1/j-lang1.so
+-rwxrwxr-x 1 haythem haythem 389296 Nov 18 13:51 /tmp/aos-part2-cm.W2oARz5v/build/tests/seq1/j-lang2.so
+-rwxrwxr-x 1 haythem haythem 389296 Nov 18 13:51 /tmp/aos-part2-cm.W2oARz5v/build/tests/seq1/j-lang3.so
+module_build=FAIL
+checker_runs=0

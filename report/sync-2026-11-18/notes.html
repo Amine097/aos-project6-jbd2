@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Notes sync 18 Nov</title>
+<style>
+  @page { size: A4; margin: 16mm 16mm 16mm 16mm; }
+  body { font: 10.5pt/1.45 "Segoe UI", Roboto, Arial, sans-serif; color: #1b1c20; margin: 0; }
+  h1 { font-size: 19pt; margin: 0 0 4px; }
+  .meta { color: #666; margin-bottom: 14px; }
+  .page { break-after: page; }
+  .page:last-child { break-after: auto; }
+  h2 { font-size: 14pt; margin: 0 0 8px; padding-bottom: 4px; border-bottom: 2px solid #1f5f8b; color: #1f5f8b; }
+  h2 small { color: #888; font-weight: 400; font-size: 10pt; margin-left: 6px; }
+  h3 { font-size: 10.5pt; margin: 12px 0 3px; text-transform: uppercase; letter-spacing: .05em; color: #555; }
+  p { margin: 3px 0; }
+  ul { margin: 3px 0; padding-left: 18px; }
+  li { margin: 2px 0; }
+  .say { background: #eef4f9; border-left: 3px solid #1f5f8b; padding: 7px 10px; margin: 6px 0; font-style: italic; }
+  .qa { margin: 5px 0; }
+  .qa b { color: #b4521a; }
+  code { font-family: Consolas, monospace; font-size: 9.5pt; background: #f1f0eb; padding: 0 3px; border-radius: 2px; }
+  .box { border: 1px solid #ddd; border-radius: 6px; padding: 8px 12px; margin: 8px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0; font-size: 10pt; }
+  td, th { border-bottom: 1px solid #e3e1da; padding: 4px 6px; text-align: left; vertical-align: top; }
+  th { color: #666; font-weight: 600; }
+  .warn { color: #b4521a; font-weight: 600; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <h1>Notes pour le sync du 18 novembre</h1>
+  <div class="meta">Projet 6 · Triple Fault · passage 14h55–15h05 · 5 min de présentation + 5 min de questions</div>
+
+  <h3>Le plan en un coup d'œil</h3>
+  <table>
+    <tr><th>Slide</th><th>Sujet</th><th>Temps</th><th>Message à faire passer</th></tr>
+    <tr><td>1</td><td>Titre</td><td>20 s</td><td>4 KiB logués pour ~14 octets changés</td></tr>
+    <tr><td>2</td><td>L'idée</td><td>30 s</td><td>diff pré-image / post-image par bloc et par transaction</td></tr>
+    <tr><td>3</td><td>Architecture</td><td>60 s</td><td>deux points de capture, cas des buffers gelés</td></tr>
+    <tr><td>4</td><td>Correction</td><td>40 s</td><td>on ne fait que lire, jbd2 reste identique</td></tr>
+    <tr><td>5</td><td>Cas limites</td><td>30 s</td><td>bloc neuf → zéros, bloc libéré → revoke</td></tr>
+    <tr><td>6</td><td>Chiffres</td><td>45 s</td><td>24 KiB vs 63 B par transaction, 388×</td></tr>
+    <tr><td>7</td><td>Validation</td><td>30 s</td><td>aucune régression, CrashMonkey bloqué</td></tr>
+    <tr><td>8</td><td>Équipe</td><td>25 s</td><td>P1 fini, P2 outils prêts, P3 pas commencée</td></tr>
+    <tr><td>9–10</td><td>Questions</td><td>5 min</td><td>6 questions, une phrase chacune, noter les réponses</td></tr>
+  </table>
+
+  <h3>Règles pour la séance</h3>
+  <ul>
+    <li>Présenter en anglais, phrases courtes. Les phrases en bleu dans ces notes sont prêtes à dire.</li>
+    <li>Si on est en retard : passer vite sur 4, 5 et 7. Le cœur, c'est 2, 3 et 6.</li>
+    <li>Pendant les questions : <b>une phrase par question</b>, laisser répondre, ne pas se justifier. Quelqu'un note les réponses.</li>
+    <li>Si un TA pose une question technique dont tu n'es pas sûr : « Good point, we will check it and come back to you after the session » plutôt qu'improviser.</li>
+  </ul>
+
+  <h3>Les 5 chiffres à connaître par cœur</h3>
+  <table>
+    <tr><td><b>24 KiB</b></td><td>écrits par transaction fsync_bm (4 blocs de métadonnées + 1 descripteur + 1 commit)</td></tr>
+    <tr><td><b>63 B</b></td><td>réellement nécessaires par transaction (~14 B par bloc de métadonnées)</td></tr>
+    <tr><td><b>388×</b></td><td>49,1 MB écrits vs 126,6 KB nécessaires sur 2000 transactions</td></tr>
+    <tr><td><b>705 lignes</b></td><td>3 patchs : infrastructure (248), pré/post-images (364), tracepoints (126)</td></tr>
+    <tr><td><b>691 tests</b></td><td>xfstests quick : 4 échecs, les mêmes que sur vanilla → aucune régression</td></tr>
+  </table>
+</div>
+
+<!-- ===================== SLIDES ===================== -->
+
+<div class="page">
+  <h2>Slide 1 · Titre <small>20 s</small></h2>
+  <div class="say">"Under data=ordered, jbd2 writes the full 4 KiB of every metadata block a transaction touches, even when only a few bytes changed. Our patch measures how many bytes really changed. That gives a lower bound on what the journal needs, without changing jbd2."</div>
+  <h3>Ce que montre le visuel</h3>
+  <p>Un bloc de 4 KiB dessiné en 256 cases de 16 octets. Une seule case orange = l'ordre de grandeur de ce qui change vraiment (~14 B).</p>
+  <h3>Si on te demande</h3>
+  <p class="qa"><b>« Pourquoi seulement les métadonnées ? »</b> En data=ordered, les données ne passent pas par le journal : elles sont écrites à leur place avant le commit. Seules les métadonnées sont journalisées, en blocs entiers.</p>
+
+  <h2 style="margin-top:22px">Slide 2 · L'idée <small>30 s</small></h2>
+  <div class="say">"For each block and each transaction, we keep a copy of the block when the transaction starts using it, the pre-image. At commit, we compare it with the exact bytes written to the log, the post-image. The difference, summed over all blocks, plus the revoke records, is our lower bound."</div>
+  <h3>Points clés</h3>
+  <ul>
+    <li>Une pré-image par couple (transaction, bloc), pas par opération : si 10 handles modifient le même bloc, on compare le début et la fin de la transaction.</li>
+    <li>Patch sur Linux v7.1.0 (commit 8cd9520d), ext4 sans fast_commit.</li>
+  </ul>
+  <h3>Si on te demande</h3>
+  <p class="qa"><b>« Un octet modifié puis remis à sa valeur ? »</b> Il compte 0 : c'est correct pour la borne de la transaction. Les blocs logués sans aucun changement sont comptés à part (<code>unchanged_blocks</code>).</p>
+</div>
+
+<div class="page">
+  <h2>Slide 3 · Architecture <small>60 s</small></h2>
+  <div class="say">"There are two capture points. First, when a block joins the running transaction, in do_get_write_access(): every handle must get write access before modifying a block, so at that moment nobody in the transaction has touched it yet. Second, when the commit writes the block to the log, in jbd2_journal_write_metadata_buffer(): we compare exactly the bytes that go to the log."</div>
+  <h3>Le cas des buffers gelés (encadré ❄)</h3>
+  <div class="say">"If the next transaction modifies a block that the committing one has not written yet, jbd2 makes a frozen copy. The committing transaction logs the copy, so that copy is its post-image, and the next transaction starts from the same content, so that is its pre-image."</div>
+  <h3>Détails à avoir en tête</h3>
+  <ul>
+    <li>Les deux captures se font sous <code>b_state_lock</code> (plus <code>lock_buffer</code> quand le bloc n'était pas journalisé).</li>
+    <li>Pré-image dans deux cas : le bloc devient <code>b_transaction</code> de T, ou <code>b_next_transaction</code> si T−1 est encore en train de le commiter.</li>
+    <li>Post-image : <code>b_frozen_data</code> s'il existe, sinon le buffer lui-même. Personne ne peut le modifier car un écrivain doit prendre <code>b_state_lock</code> et geler le bloc d'abord.</li>
+    <li>Diff après le trigger (qui recalcule les checksums réellement logués), avant l'échappement (détail d'encodage du journal).</li>
+  </ul>
+  <h3>Questions probables</h3>
+  <p class="qa"><b>« Pourquoi pas la pré-image dans dirty_metadata() ? »</b> Trop tard, le bloc est déjà modifié à ce moment-là.</p>
+  <p class="qa"><b>« Pourquoi pas la post-image au début du commit ? »</b> T+1 peut déjà modifier le bloc. La seule image correcte est celle réellement écrite, éventuellement la copie gelée.</p>
+  <p class="qa"><b>« Et si le bloc est en cours d'écriture (BH_Shadow) ? »</b> jbd2 fait attendre T+1 jusqu'à la fin de l'IO ; on prend la pré-image après, donc elle est correcte.</p>
+  <p class="qa"><b>« Où vivent les pré-images ? »</b> Dans le <code>journal_head</code> : un slot pour <code>b_transaction</code>, un pour <code>b_next_transaction</code>. Quand jbd2 passe le bloc à la transaction suivante, le slot suit.</p>
+</div>
+
+<div class="page">
+  <h2>Slide 4 · Correction <small>40 s</small></h2>
+  <div class="say">"The instrumentation only reads. It never writes journaled data, it adds no IO and no wait on IO, and it does not move buffers between lists. The log on disk is byte-identical, so recovery is unchanged."</div>
+  <h3>Les trois piliers</h3>
+  <ul>
+    <li><b>Lecture seule :</b> on copie et on compare, on n'écrit jamais dans un buffer journalisé.</li>
+    <li><b>Mêmes IO, même ordre :</b> le thread de commit fait les mêmes étapes dans le même ordre, il passe juste plus de temps CPU sous <code>b_state_lock</code>.</li>
+    <li><b>Même recovery :</b> le format et le contenu du journal sont identiques octet pour octet.</li>
+  </ul>
+  <h3>Questions probables</h3>
+  <p class="qa"><b>« Un nouveau point bloquant ? »</b> Un seul : une allocation <code>GFP_NOFS</code> pour la copie, faite verrous relâchés, exactement comme jbd2 le fait déjà pour les buffers gelés. Si elle échoue, on perd juste la précision (le bloc compte comme « pas de pré-image »), jbd2 continue normalement.</p>
+  <p class="qa"><b>« Combien de mémoire ? »</b> Au plus 2 pré-images de 4 KiB par buffer journalisé, libérées dès que le bloc est logué ou quitte sa transaction.</p>
+  <p class="qa"><b>« Et les performances ? »</b> Une copie de 4 KiB par bloc et par transaction, plus une comparaison par bloc logué. La fiche autorise la perturbation ; on la mesurera avec l'interrupteur <code>delta_stats=0/1</code>. C'est notre question 3.</p>
+
+  <h2 style="margin-top:22px">Slide 5 · Cas limites <small>30 s</small></h2>
+  <div class="say">"The sheet gives two cases where an image is missing. A new block, like a new directory block, is written without being read: we diff it against zeroes. A freed block is never logged: we count its revoke record instead."</div>
+  <ul>
+    <li>Bloc neuf = <code>get_create_access()</code>. Comptés à part, donc on peut aussi donner la variante « 4 KiB pleins ».</li>
+    <li>Revoke record : 4 ou 8 octets (journal 64 bits), plus les revoke blocks.</li>
+    <li>On compte aussi les blocs descripteurs (et les octets de tags) et les blocs de commit.</li>
+    <li>Interface : <code>/proc/fs/jbd2/&lt;dev&gt;/delta</code> (écrire dedans remet à zéro), tracepoints <code>jbd2_delta_block</code> et <code>jbd2_delta_commit</code>.</li>
+  </ul>
+  <p class="qa"><b>« Pourquoi compter un revoke ? »</b> Sans lui, au replay, une vieille image du bloc libéré puis réutilisé écraserait le nouveau contenu. C'est donc un coût nécessaire.</p>
+</div>
+
+<div class="page">
+  <h2>Slide 6 · Premiers chiffres <small>45 s</small></h2>
+  <div class="say">"With fsync_bm, each fsync is one transaction. It writes six 4 KiB blocks, 24 KiB, while only about 63 bytes really changed. Over 2000 transactions that is 49 MB written for 127 KB needed, a factor of 388."</div>
+  <table>
+    <tr><td>Workload</td><td>fsync_bm N=2000, 4 KiB, freq 1 → 1000 fichiers, 2 fsyncs chacun (bug de la boucle)</td></tr>
+    <tr><td>Par transaction</td><td>4 blocs de métadonnées + 1 descripteur + 1 commit = 24 KiB</td></tr>
+    <tr><td>Par bloc de métadonnées</td><td>~14 octets changés, en 5,7 zones, étalées sur ~240 octets</td></tr>
+    <tr><td>Total</td><td>49,1 MB écrits / 126,6 KB nécessaires ≈ 388×</td></tr>
+  </table>
+  <h3>Questions probables</h3>
+  <p class="qa"><b>« Quels champs changent ? »</b> Pas encore mesuré par type. Hypothèse : timestamps et taille de l'inode, bitmaps, compteurs du group descriptor, checksums. Le tracepoint par bloc donne le numéro de bloc, la répartition par type de structure est la prochaine étape d'analyse.</p>
+  <p class="qa"><b>« Les chiffres sont fiables ? »</b> Les comptes d'octets ne dépendent presque pas de la machine. Le temps, lui, n'est pas encore mesuré (QEMU/KVM sous WSL, bruité).</p>
+  <p class="qa"><b>« 4 blocs de métadonnées, lesquels ? »</b> Ne pas inventer : « We have not mapped them yet; most likely the inode table block, bitmaps, group descriptor and the directory block. »</p>
+</div>
+
+<div class="page">
+  <h2>Slide 7 · Validation <small>30 s</small></h2>
+  <div class="say">"Our counts match jbd2's own statistics for every transaction, including frozen buffers. A debug kernel with KASAN, lockdep and kmemleak reports nothing. xfstests shows no regression compared to vanilla 7.1, and the crash-replay tests pass. CrashMonkey does not build on 7.1, which is one of our questions."</div>
+  <ul>
+    <li><code>scripts/test-delta.sh</code> : charge mixte (créations, renommages, suppressions avec revokes, gros fichiers fragmentés, écrivains concurrents qui forcent des buffers gelés). Vérifie : métadonnées = known + new + nopre ; blocs logués = <code>jbd2_run_stats</code> pour chaque transaction (889/889).</li>
+    <li>xfstests <code>quick</code> + tests log-writes : 691 tests, 4 échecs (generic/398 keyctl absent, 563 cgroups, 794 et 805 bugs de 7.1). Les 4 échouent aussi sur vanilla, même config, 3 fois sur 3.</li>
+    <li>generic/455 et 482 : enregistrent toutes les écritures (dm-log-writes), rejouent chaque point de crash, vérifient fsck et contenu.</li>
+  </ul>
+  <p class="warn">Attention : xfstests relève de la Part 2. Dire « we », pas « I ».</p>
+
+  <h2 style="margin-top:22px">Slide 8 · État de l'équipe <small>25 s</small></h2>
+  <div class="say">"Part 1, the patch, is done and on main. For Part 2, we ran xfstests and the crash-replay tests on both kernels with no regression, and the bpftrace scripts are ready; the vanilla-versus-patched timing runs are next. Part 3, the workloads, has not started yet; here is the plan."</div>
+  <ul>
+    <li>Part 2 (Haytham) : scripts bpftrace testés (<code>jbd2_run_stats</code>, latence de commit, deltas), vérification croisée avec <code>/proc</code>, runners xfstests et perturbation. Premier trace : 6 blocs par transaction, commit 1 à 4 ms.</li>
+    <li>Fait par nous pour la Part 2 : xfstests <code>quick</code> + log-writes sur vanilla et patché (691 tests, mêmes 4 échecs des deux côtés) ; crash-replay generic/455 et 482 OK. Pas encore : perturbation vanilla vs patché sur une seule machine, CrashMonkey.</li>
+    <li>Part 3 : fsync_bm à 3 fréquences, varmail 1 et 10 threads, compilation noyau, sur les deux noyaux.</li>
+  </ul>
+  <p class="qa"><b>« Vos compteurs sont-ils justes en cas d'erreur IO / abort ? »</b> « On the normal path, yes. On IO error or journal abort, records may be counted before the commit is durable; we treat logged_bytes as normal-path accounting and plan fault-injection tests on the debug kernel. »</p>
+  <p class="qa"><b>« Pourquoi la Part 3 n'a pas commencé ? »</b> Rester factuel : « The patch had to be ready first; Part 3 starts now with the plan on this slide. » Ne pas accuser un coéquipier devant les TAs.</p>
+</div>
+
+<!-- ===================== QUESTIONS ===================== -->
+
+<div class="page">
+  <h2>Question 1 · Que doit compter la borne basse ?</h2>
+  <div class="say">"What exactly should the lower bound count? Today: changed bytes plus revoke records. Should we also add a header per run of changed bytes, the descriptor tags, or the commit block?"</div>
+  <p><b>Pourquoi :</b> c'est la définition de notre chiffre principal. Un vrai journal octet par octet aurait besoin de dire <i>où</i> sont les octets (offset + longueur).</p>
+  <p><b>Ce qu'on a :</b> tous les compteurs pour chaque variante (<code>known_runs</code>, <code>tag_bytes</code>, <code>commit_blocks</code>). Seul le chiffre mis en avant change, pas le code.</p>
+  <p><b>Suite selon la réponse :</b> si « octets seuls » → rien à faire. Si « avec en-têtes » → calculer changed + runs × taille d'en-tête dans l'analyse.</p>
+
+  <h2 style="margin-top:20px">Question 2 · Que reproduire du papier ATC '24 ?</h2>
+  <div class="say">"Which motivational results from the ATC '24 Fast Commit paper should we replicate, and which jbd2 statistics do you expect from kprobes or bpftrace? Are tracepoints fine instead of raw kprobes?"</div>
+  <p><b>Pourquoi :</b> 25 % de la note, et la fiche dit seulement « try replicating ». Sans réponse, la Part 2 risque de mesurer les mauvaises choses.</p>
+  <p><b>Ce qu'on a :</b> <code>jbd2_run_stats</code> (handles, blocs, blocs logués, temps par phase), latence des commits, nos deltas par transaction.</p>
+  <p><b>À noter :</b> les figures citées, les métriques (octets journal par fsync ? débit ? latence ?), et si un nombre de threads est attendu.</p>
+
+  <h2 style="margin-top:20px">Question 3 · Perturbation : référence, métriques, machine ?</h2>
+  <div class="say">"For the perturbation, what baseline and which metrics do you expect? Vanilla against patched, or the patched kernel with capture switched off? And can timing come from a VM, or should we use the bare-metal machine you offered?"</div>
+  <p><b>Pourquoi :</b> 20 % (analyse) et la grille parle de « perturbation of system ». Nos temps sous WSL/QEMU varient du simple au double.</p>
+  <p><b>Options :</b> vanilla vs patché, ou <code>delta_stats=0</code> vs <code>1</code> sur le même noyau. Métriques possibles : débit, latence fsync, temps de commit, CPU, mémoire.</p>
+  <p><b>Suite :</b> s'ils conseillent la machine bare-metal → mail à cs477-staff@groupes.epfl.ch (numéro de projet + équipe). <span class="warn">À décider en équipe, rien n'est envoyé.</span></p>
+</div>
+
+<div class="page">
+  <h2>Question 4 · CrashMonkey sur 7.1 ?</h2>
+  <div class="say">"CrashMonkey does not build on 7.1: its kernel module uses make_request_fn and bio->bi_disk, which were removed around 5.9, and it is only tested up to 5.6. Which version will you run? Should we port it, or are the xfstests crash-replay tests enough on our side?"</div>
+  <p><b>Pourquoi :</b> la fiche dit qu'ils évalueront avec CrashMonkey ; ils ont donc forcément une version qui marche, ou ils ne le savent pas encore.</p>
+  <p><b>Suite :</b> s'ils ont une version → la récupérer. S'ils veulent un portage → gros travail (réécrire 2 modules bloc), à planifier pour la Part 2. Sinon → s'appuyer sur generic/455 et 482.</p>
+
+  <h2 style="margin-top:20px">Question 5 · Paramètres des workloads ?</h2>
+  <div class="say">"Which three fsync frequencies would you consider meaningful? For the kernel compilation: which version, config and number of jobs, and should the source tree be on the instrumented filesystem? For varmail: keep the artifact's files and durations?"</div>
+  <p><b>Pourquoi :</b> la Part 3 n'a pas commencé ; ces réponses fixent son plan.</p>
+  <p><b>À savoir :</b> fsync_bm incrémente sa boucle 2 fois : fréquences paires = moitié moins de fichiers fsyncés qu'attendu, d'où des fréquences impaires (ex. 1, 5, 25 ; à confirmer).</p>
+
+  <h2 style="margin-top:20px">Question 6 · Bloc neuf : zéros ou 4 KiB pleins ?</h2>
+  <div class="say">"For new blocks with no pre-image, we diff against zeroes, and we also count them separately. Which one do you want as the headline number: diff against zeroes or the full 4 KiB?"</div>
+  <p><b>Pourquoi :</b> la fiche autorise les deux. Réponse rapide attendue (oui/non).</p>
+  <p><b>Ce qu'on a :</b> <code>new_blocks</code> et <code>new_nonzero_bytes</code>, donc les deux chiffres sont déjà disponibles.</p>
+
+  <h2 style="margin-top:20px">Questions de réserve <small>après le passage, avec les TAs</small></h2>
+  <table>
+    <tr><th>Question</th><th>Notre position actuelle</th></tr>
+    <tr><td>Pré-image par transaction, pas par handle : OK ?</td><td>oui, une par (transaction, bloc)</td></tr>
+    <tr><td>Buffers gelés comme sur la slide 3 : OK ?</td><td>post-image = copie gelée</td></tr>
+    <tr><td>Checksums recalculés : à compter ou à part ?</td><td>comptés comme octets changés</td></tr>
+    <tr><td>Série de 3 patchs ou un seul ?</td><td>série de 3 (infrastructure, images, tracepoints)</td></tr>
+    <tr><td>xfstests : quick ou auto ? « Mêmes échecs que vanilla » suffit ?</td><td>quick + log-writes fait</td></tr>
+    <tr><td>Répartition de l'overhead par type de métadonnée attendue ?</td><td>prévu via le tracepoint par bloc</td></tr>
+    <tr><td>Bug de fsync_bm : garder le binaire tel quel ?</td><td>gardé tel quel, documenté</td></tr>
+    <tr><td>Grille de présentation et rapports d'exemple : quand ?</td><td>annoncés dans les guidelines</td></tr>
+  </table>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project 6 sync, 18 Nov</title>
+<style>
+  :root {
+    --bg: #eceae4; --slide: #fdfcf9; --ink: #17181c; --muted: #6b6f7b; --line: #dedbd2;
+    --blue: #1f5f8b; --blue-soft: #dcebf5; --orange: #d0611c; --orange-soft: #fbe6d7;
+    --green: #2f7a47; --green-soft: #dcefe2; --grey-soft: #efede7;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 18px/1.4 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  .deck { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 24px 16px 60px; }
+  .slide { width: min(1120px, 100%); aspect-ratio: 16 / 9; background: var(--slide); border-radius: 12px;
+    padding: 46px 60px; display: flex; flex-direction: column; position: relative; overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .kicker { color: var(--blue); font-weight: 700; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; }
+  h1 { font-size: 46px; line-height: 1.1; margin: 10px 0 0; letter-spacing: -0.02em; }
+  h2 { font-size: 34px; line-height: 1.15; margin: 8px 0 0; letter-spacing: -0.015em; }
+  .sub { color: var(--muted); font-size: 20px; margin-top: 10px; }
+  .num { position: absolute; right: 24px; bottom: 16px; font-size: 13px; color: var(--muted); }
+  code { font-family: var(--mono); font-size: .86em; }
+  .notes { width: min(1120px, 100%); font-size: 14.5px; color: #3c3f47; background: #f7f5ef; border-left: 3px solid var(--blue);
+    padding: 10px 16px; border-radius: 0 8px 8px 0; margin-top: -8px; }
+  .notes b { color: var(--blue); }
+  .hint { color: var(--muted); font-size: 14px; text-align: center; margin: 0; }
+
+  /* 4 KiB block drawn as 16 x 16 cells of 16 B */
+  .block { display: grid; grid-template-columns: repeat(16, 1fr); gap: 2px; width: 230px; aspect-ratio: 1; }
+  .block i { background: var(--grey-soft); border-radius: 2px; }
+  .block i.hot { background: var(--orange); }
+  .block.small { width: 150px; }
+  .blabel { text-align: center; font-size: 16px; color: var(--muted); margin-top: 10px; }
+  .blabel b { color: var(--ink); }
+
+  /* 1 title */
+  .hero { flex: 1; display: grid; grid-template-columns: 1fr auto; gap: 50px; align-items: center; }
+  .hero .big { font-size: 60px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.02; margin-top: 36px; }
+  .hero .big span { color: var(--orange); }
+
+  /* 2 pre / post / diff */
+  .pipeline { display: flex; align-items: center; justify-content: center; gap: 26px; flex: 1; }
+  .arrow { font-size: 34px; color: var(--muted); text-align: center; }
+  .arrow small { display: block; font-size: 14px; margin-top: 4px; }
+  .result { text-align: center; }
+  .result .v { font-size: 48px; font-weight: 800; color: var(--orange); }
+
+  /* 3 timeline */
+  .timeline { position: relative; margin-top: 120px; height: 200px; }
+  .lane { position: relative; height: 62px; }
+  .lane .name { position: absolute; left: 0; top: 18px; font-weight: 700; font-size: 20px; }
+  .bar { position: absolute; top: 10px; height: 42px; border-radius: 8px; display: flex; align-items: center; padding: 0 14px; font-size: 15px; font-weight: 600; }
+  .bar.run { background: var(--blue-soft); color: var(--blue); }
+  .bar.commit { background: var(--grey-soft); color: #4a4d55; }
+  .pin { position: absolute; display: flex; flex-direction: column; align-items: center; transform: translateX(-50%); }
+  .pin .stem { width: 2px; height: 34px; background: currentColor; }
+  .pin .dot { width: 18px; height: 18px; border-radius: 50%; background: currentColor; }
+  .pin .lbl { margin-bottom: 8px; text-align: center; font-size: 16px; font-weight: 700; white-space: nowrap; }
+  .pin .lbl code { display: block; font-weight: 400; color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+  .pin.pre { color: var(--blue); }
+  .pin.post { color: var(--orange); }
+  .frozen { position: absolute; right: 60px; bottom: 44px; border: 2px dashed var(--orange); border-radius: 10px; padding: 9px 14px;
+    font-size: 15px; background: var(--orange-soft); max-width: 360px; }
+
+  /* 4 pillars */
+  .pillars { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; align-items: center; }
+  .pillar { text-align: center; padding: 30px 18px; border-radius: 14px; background: var(--green-soft); }
+  .pillar .ic { font-size: 46px; line-height: 1; color: var(--green); font-weight: 700; }
+  .pillar b { display: block; font-size: 24px; margin: 14px 0 6px; }
+  .pillar span { color: #3d5a45; font-size: 16.5px; }
+
+  /* 5 edge cases */
+  .cases { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
+  .case { display: flex; gap: 22px; align-items: center; }
+  .case h3 { margin: 0 0 6px; font-size: 24px; }
+  .case p { margin: 0; color: var(--muted); font-size: 17px; }
+  .case .answer { margin-top: 10px; font-weight: 700; font-size: 19px; color: var(--green); }
+  .revoke { width: 150px; aspect-ratio: 1; border-radius: 6px; flex: none;
+    background: repeating-linear-gradient(45deg, var(--grey-soft) 0 8px, #e4e1d9 8px 16px);
+    display: flex; align-items: center; justify-content: center; }
+  .revoke span { background: var(--orange); color: #fff; font-weight: 800; font-size: 15px; padding: 4px 8px; border-radius: 4px; }
+  .strip { display: flex; gap: 12px; justify-content: center; }
+  .chip { background: var(--blue-soft); color: var(--blue); border-radius: 999px; padding: 6px 14px; font-size: 15px; font-weight: 600; }
+
+  /* 6 results */
+  .res { flex: 1; display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; }
+  .row { display: flex; align-items: center; gap: 16px; margin: 18px 0; }
+  .row .k { width: 96px; font-weight: 700; font-size: 19px; }
+  .cells { display: flex; gap: 6px; }
+  .cell { width: 60px; height: 60px; border-radius: 6px; display: flex; align-items: flex-end; justify-content: center;
+    font-size: 11px; color: #fff; padding-bottom: 4px; font-weight: 600; }
+  .cell.m { background: var(--blue); }
+  .cell.o { background: #7c8597; }
+  .speck { width: 3px; height: 60px; background: var(--orange); border-radius: 2px; }
+  .row .v { font-size: 22px; font-weight: 800; }
+  .ratio { text-align: center; }
+  .ratio .v { font-size: 108px; font-weight: 800; color: var(--orange); letter-spacing: -0.04em; line-height: 1; }
+  .ratio p { color: var(--muted); font-size: 18px; margin: 10px 0 0; }
+
+  /* 7 checklist */
+  .checks { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+  .check { display: flex; align-items: center; gap: 18px; font-size: 23px; }
+  .check .mk { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 21px; flex: none; }
+  .check.ok .mk { background: var(--green-soft); color: var(--green); }
+  .check.no .mk { background: var(--orange-soft); color: var(--orange); }
+  .check small { color: var(--muted); font-size: 16px; margin-left: 4px; }
+
+  /* 8 team */
+  .team { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 26px; }
+  .part { border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+  .part.done { background: var(--green-soft); }
+  .part.mid { background: var(--blue-soft); }
+  .part.todo { background: var(--grey-soft); }
+  .part .pn { font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .part h3 { margin: 0; font-size: 24px; }
+  .pill { align-self: flex-start; border-radius: 999px; padding: 4px 12px; font-weight: 700; font-size: 14px; color: #fff; }
+  .done .pill { background: var(--green); } .mid .pill { background: var(--blue); } .todo .pill { background: #8b8d93; }
+  .part ul { margin: 4px 0 0; padding-left: 18px; font-size: 17px; }
+  .part li { margin: 5px 0; }
+
+  /* 9-11 questions */
+  .qs { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 26px; }
+  .q { display: flex; align-items: center; gap: 22px; }
+  .qn { width: 52px; height: 52px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 800; font-size: 24px;
+    display: flex; align-items: center; justify-content: center; flex: none; }
+  .q b { font-size: 28px; letter-spacing: -0.01em; }
+  .q span { display: block; color: var(--muted); font-size: 17px; margin-top: 3px; }
+  .tag { display: inline-block; font-size: 13px; font-weight: 700; color: var(--blue); background: var(--blue-soft);
+    border-radius: 4px; padding: 1px 6px; margin-right: 8px; vertical-align: 2px; }
+  .backup { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 40px; align-content: center; font-size: 18.5px; }
+  .backup div { padding: 12px 0; border-bottom: 1px solid var(--line); }
+
+  @media screen and (max-width: 760px) {
+    .slide { aspect-ratio: auto; padding: 26px 20px; }
+    .hero, .res, .cases, .pillars, .team, .backup { grid-template-columns: 1fr; }
+    .pipeline { flex-direction: column; }
+    .timeline, .frozen { position: static; height: auto; }
+  }
+  body.present { background: #111; }
+  body.present .deck { padding: 0; gap: 0; height: 100vh; justify-content: center; }
+  body.present .slide { display: none; width: min(100vw, 177.78vh); border-radius: 0; box-shadow: none; }
+  body.present .slide.on { display: flex; }
+  body.present .notes, body.present .hint { display: none; }
+  @media print {
+    @page { size: 13.333in 7.5in; margin: 0; }
+    html, body { background: #fff; }
+    .deck { padding: 0; gap: 0; }
+    .slide { width: 13.333in; height: 7.5in; aspect-ratio: auto; border-radius: 0; box-shadow: none; break-after: page; display: flex !important; }
+    .notes, .hint { display: none; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+<p class="hint"><b>P</b> = present (← → to move, Esc to leave). The grey boxes under each slide are speaker notes, hidden when presenting.</p>
+
+<!-- 1 -->
+<section class="slide">
+  <div class="kicker">CS-477 · Project 6 · Team Triple Fault</div>
+  <div class="hero">
+    <div>
+      <h1>How much does the ext4 journal write for nothing?</h1>
+      <div class="sub">Project sync · 18 Nov 2026</div>
+      <div class="big">4 KiB logged<br><span>≈ 14 B changed</span></div>
+    </div>
+    <div>
+      <div class="block" data-hot="1"></div>
+      <div class="blabel">one metadata block = 256 × 16 B<br><b>orange = what really changed</b></div>
+    </div>
+  </div>
+  <div class="num">1</div>
+</section>
+<div class="notes"><b>Say:</b> under data=ordered, jbd2 writes the full 4 KiB of every metadata block a transaction touches, even if only a few bytes changed. Our patch measures the bytes that really changed: a lower bound on what the journal needs, without changing jbd2.</div>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="kicker">The idea</div>
+  <h2>Diff each block before and after the transaction</h2>
+  <div class="pipeline">
+    <div><div class="block small" data-hot="0"></div><div class="blabel"><b>pre-image</b><br>start of transaction</div></div>
+    <div class="arrow">→<small>transaction<br>modifies it</small></div>
+    <div><div class="block small" data-hot="1"></div><div class="blabel"><b>post-image</b><br>what is logged</div></div>
+    <div class="arrow">=</div>
+    <div class="result"><div class="v">14 B</div><div class="blabel">needed<br>instead of 4096 B</div></div>
+  </div>
+  <div class="num">2</div>
+</section>
+<div class="notes"><b>Say:</b> one pre-image per (transaction, block), one post-image = the exact bytes sent to the log. The differences summed over all blocks, plus revoke records, give the lower bound. Patch on v7.1.0 (8cd9520d), ext4 without fast_commit.</div>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="kicker">Architecture</div>
+  <h2>Two capture points in the journaling path</h2>
+  <div class="timeline">
+    <div class="lane"><div class="name">T</div>
+      <div class="bar run" style="left:70px; width:440px">running · handles modify blocks</div>
+      <div class="bar commit" style="left:520px; width:480px">committing · blocks written to the log</div>
+    </div>
+    <div class="lane"><div class="name">T+1</div>
+      <div class="bar run" style="left:520px; width:480px">running</div>
+    </div>
+    <div class="pin pre" style="left:440px; bottom:160px"><div class="lbl">① pre-image · block joins T<code>do_get_write_access()</code></div><div class="stem"></div><div class="dot"></div></div>
+    <div class="pin post" style="left:905px; bottom:160px"><div class="lbl">② post-image + diff · block goes to the log<code>jbd2_journal_write_metadata_buffer()</code></div><div class="stem"></div><div class="dot"></div></div>
+  </div>
+  <div class="frozen">❄ <b>T+1 touches a block T is still committing?</b> jbd2 freezes a copy: T logs the copy, T+1 starts from it.</div>
+  <div class="num">3</div>
+</section>
+<div class="notes"><b>Say:</b> ① every handle must get write access before modifying a block, so when the block joins T nobody in T has touched it yet (taken under b_state_lock). ② we diff the exact bytes written: b_frozen_data if T+1 already copied it out, else the buffer; after the checksum trigger, before escaping. Result: all changes of T, nothing from T−1 or T+1.</div>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="kicker">Correctness</div>
+  <h2>We only look: jbd2 behaves exactly the same</h2>
+  <div class="pillars">
+    <div class="pillar"><div class="ic">◉</div><b>Read-only</b><span>copies and compares,<br>never writes journaled data</span></div>
+    <div class="pillar"><div class="ic">⇄</div><b>Same IO, same order</b><span>no new IO, no new wait,<br>no list change</span></div>
+    <div class="pillar"><div class="ic">↺</div><b>Same recovery</b><span>the on-disk log<br>is byte-identical</span></div>
+  </div>
+  <div class="num">4</div>
+</section>
+<div class="notes"><b>Say:</b> the only new blocking point is a GFP_NOFS allocation with locks dropped, like jbd2's own frozen buffers; if it fails we only lose precision. At most 2 pre-images per buffer, freed when logged or when the buffer leaves its transaction. Can be compiled out, or switched off at run time (delta_stats=0) to measure its cost.</div>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="kicker">Edge cases from the sheet</div>
+  <h2>When one of the two images does not exist</h2>
+  <div class="cases">
+    <div class="case">
+      <div class="block small" data-hot="dir"></div>
+      <div><h3>New block</h3><p>e.g. new directory block,<br>"." and ".." written blindly</p><div class="answer">→ diff against zeroes</div></div>
+    </div>
+    <div class="case">
+      <div class="revoke"><span>REVOKE</span></div>
+      <div><h3>Freed block</h3><p>e.g. extent blocks of a<br>deleted file, never logged</p><div class="answer">→ count the revoke record</div></div>
+    </div>
+  </div>
+  <div class="strip"><span class="chip">/proc/fs/jbd2/&lt;dev&gt;/delta</span><span class="chip">per-block tracepoint</span><span class="chip">per-transaction tracepoint</span></div>
+  <div class="num">5</div>
+</section>
+<div class="notes"><b>Say:</b> new blocks come from get_create_access(); we diff them against a zeroed block and count them apart, so the "full 4 KiB" variant is also available. Revoke records: 4 or 8 B each, plus revoke blocks. Descriptor and commit blocks are counted too. Stats in /proc (write to reset) and two tracepoints.</div>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="kicker">First numbers · fsync_bm, 1000 files, every file fsync'ed</div>
+  <h2>Per transaction: 24 KiB written, 63 B needed</h2>
+  <div class="res">
+    <div>
+      <div class="row"><div class="k">written</div>
+        <div class="cells"><div class="cell m">meta</div><div class="cell m">meta</div><div class="cell m">meta</div><div class="cell m">meta</div><div class="cell o">desc</div><div class="cell o">commit</div></div>
+        <div class="v">24 KiB</div></div>
+      <div class="row"><div class="k">needed</div><div class="speck"></div><div class="v" style="color:var(--orange)">63 B</div></div>
+      <p style="color:var(--muted); font-size:16px; margin:22px 0 0">each square = one 4 KiB block</p>
+    </div>
+    <div class="ratio"><div class="v">388×</div><p>49.1 MB written vs 126.6 KB needed<br>over 2000 transactions</p></div>
+  </div>
+  <div class="num">6</div>
+</section>
+<div class="notes"><b>Say:</b> 2000 transactions (N=2000 creates 1000 files, 2 fsyncs each). Each logs 4 metadata blocks + 1 descriptor + 1 commit block. About 14 changed bytes per metadata block, in 5.7 runs spread over ~240 B. Byte counts from one QEMU/KVM run; timing not measured yet. Which fields change (timestamps, bitmaps, checksums…) is the next analysis step.</div>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="kicker">Validation</div>
+  <h2>Does the patch break anything?</h2>
+  <div class="checks">
+    <div class="check ok"><div class="mk">✓</div>Our counts match jbd2's own stats<small>every transaction, frozen buffers included</small></div>
+    <div class="check ok"><div class="mk">✓</div>Debug kernel clean<small>KASAN · lockdep · kmemleak</small></div>
+    <div class="check ok"><div class="mk">✓</div>xfstests: no regression vs vanilla 7.1<small>691 tests, quick group</small></div>
+    <div class="check ok"><div class="mk">✓</div>Crash-replay tests pass<small>generic/455, 482 (dm-log-writes)</small></div>
+    <div class="check no"><div class="mk">!</div>CrashMonkey: tools build, kernel module does not<small>block API removed after 5.9 · see questions</small></div>
+  </div>
+  <div class="num">7</div>
+</section>
+<div class="notes"><b>Say:</b> scripts/test-delta.sh runs a mixed workload and checks meta = known + new + nopre, and per-transaction logged blocks = jbd2_run_stats (889/889). xfstests: 4 failures, and the same 4 fail on vanilla with the same config (keyctl missing, cgroup accounting, two 7.1 bugs). CrashMonkey's module uses make_request_fn / bi_disk, removed around 5.9.</div>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="kicker">Team status</div>
+  <h2>Where each part stands</h2>
+  <div class="team">
+    <div class="part done"><div class="pn">Part 1</div><h3>jbd2 patch</h3><span class="pill">Done</span>
+      <ul><li>3 patches on main</li><li>design note</li><li>validated (previous slide)</li></ul></div>
+    <div class="part mid"><div class="pn">Part 2</div><h3>Stats &amp; correctness</h3><span class="pill">In progress</span>
+      <ul><li>xfstests: 691 tests, no regression ✓</li><li>crash-replay 455/482 ✓</li><li>bpftrace scripts ✓</li><li>next: vanilla vs patched timing</li></ul></div>
+    <div class="part todo"><div class="pn">Part 3</div><h3>Workloads &amp; analysis</h3><span class="pill">Not started</span>
+      <ul><li>fsync_bm × 3 frequencies</li><li>varmail, 1 &amp; 10 threads</li><li>kernel compilation</li></ul></div>
+  </div>
+  <div class="num">8</div>
+</section>
+<div class="notes"><b>Say:</b> Part 2: xfstests quick + log-writes on vanilla and patched, same 4 failures on both; crash-replay 455/482 pass. Open: CrashMonkey, vanilla-vs-patched timing on one machine. Part 2 traces jbd2_run_stats (handles, blocks, logged blocks, phase times), commit latency and our delta tracepoint; first trace: 6 blocks per transaction, commits of 1–4 ms in QEMU. Next: motivational runs on vanilla, perturbation runs. Part 3 plan: the 3 workloads on both kernels, logged vs needed bytes, breakdown by metadata type.</div>
+
+<!-- 9 -->
+<section class="slide">
+  <div class="kicker">Our questions · 1/2</div>
+  <h2>What we need from you</h2>
+  <div class="qs">
+    <div class="q"><div class="qn">1</div><div><b>What should the lower bound count exactly?</b><span>changed bytes + revoke records today · add run headers, descriptor tags?</span></div></div>
+    <div class="q"><div class="qn">2</div><div><b>Which ATC '24 results should we replicate?</b><span>and which jbd2 stats from bpftrace · tracepoints OK instead of kprobes?</span></div></div>
+    <div class="q"><div class="qn">3</div><div><b>Perturbation: baseline, metrics, machine?</b><span>vanilla or capture off · VM or the bare-metal machine?</span></div></div>
+  </div>
+  <div class="num">9</div>
+</section>
+<div class="notes"><b>Ask, one sentence each.</b> Q1: we have the numbers for every variant, only the headline definition changes. Q2: 25 % of the grade and the sheet only says "try replicating". Q3: vanilla vs patched, or patched with delta_stats=0; metrics throughput, fsync latency, CPU, memory. The bare-metal offer is on Ed (mail to cs477-staff, not sent yet).</div>
+
+<!-- 10 -->
+<section class="slide">
+  <div class="kicker">Our questions · 2/2</div>
+  <h2>What we need from you</h2>
+  <div class="qs">
+    <div class="q"><div class="qn">4</div><div><b>CrashMonkey on 7.1: which version do you run?</b><span>port it, or are the xfstests crash-replay tests enough?</span></div></div>
+    <div class="q"><div class="qn">5</div><div><b>Workload parameters?</b><span>3 fsync frequencies · kernel build: version, config, -j · varmail as in the artifact?</span></div></div>
+    <div class="q"><div class="qn">6</div><div><b>New blocks: diff vs zeroes or full 4 KiB?</b><span>we have both · which one as the headline?</span></div></div>
+  </div>
+  <div class="num">10</div>
+</section>
+<div class="notes"><b>Ask.</b> Q4: the module uses make_request_fn / bio->bi_disk (removed ~5.9), tested up to 5.6. Q5: also ask whether the kernel tree should live on the instrumented fs. Q6: blocks from get_create_access() are counted apart. Write down every answer.</div>
+
+<!-- 11 -->
+<section class="slide">
+  <div class="kicker">Backup · if time is left</div>
+  <h2>More questions</h2>
+  <div class="backup">
+    <div><span class="tag">P1</span>Pre-image per transaction, not per handle: OK?</div>
+    <div><span class="tag">P2</span>xfstests: quick or auto? "Same as vanilla" OK?</div>
+    <div><span class="tag">P1</span>Frozen buffers handled as on slide 3: OK?</div>
+    <div><span class="tag">P3</span>Overhead breakdown by metadata type expected?</div>
+    <div><span class="tag">P1</span>Recomputed checksums: count or report apart?</div>
+    <div><span class="tag">P3</span>fsync_bm quirk (N → N/2 files): keep the binary?</div>
+    <div><span class="tag">P1</span>Patch: series of 3 or a single patch?</div>
+    <div><span class="tag">All</span>Presentation rubric and sample reports: when?</div>
+  </div>
+  <div class="num">11</div>
+</section>
+<div class="notes">Keep these for the follow-up with the TAs after all teams have presented. Full list with context: questions.md.</div>
+
+</div>
+<script>
+  (function () {
+    // 16x16 grids: data-hot="1" one changed cell, "dir" a new directory block, "0" nothing.
+    document.querySelectorAll('.block').forEach(function (b) {
+      var mode = b.getAttribute('data-hot'), hot = {};
+      if (mode === '1') hot[37] = 1;
+      if (mode === 'dir') { for (var k = 0; k < 6; k++) hot[k] = 1; }
+      for (var n = 0; n < 256; n++) {
+        var c = document.createElement('i');
+        if (hot[n]) c.className = 'hot';
+        b.appendChild(c);
+      }
+    });
+    var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+    var i = 0;
+    function show(n) {
+      i = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach(function (s, k) { s.classList.toggle('on', k === i); });
+    }
+    document.addEventListener('keydown', function (e) {
+      var present = document.body.classList.contains('present');
+      if (e.key === 'p' || e.key === 'P') { document.body.classList.toggle('present'); show(i); return; }
+      if (!present) return;
+      if (e.key === 'Escape') { document.body.classList.remove('present'); return; }
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(i + 1); }
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(i - 1); }
+    });
+    document.addEventListener('click', function (e) {
+      if (document.body.classList.contains('present')) show(i + (e.clientX > innerWidth / 3 ? 1 : -1));
+    });
+  })();
+</script>
+</body>
+</html>

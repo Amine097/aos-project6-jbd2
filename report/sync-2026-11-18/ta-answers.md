@@ -14,7 +14,7 @@ then what it means for us.
 | 6 | New blocks: diff vs zeroes or full 4 KiB? | 0 is good | Headline uses a zeroed pre-image. |
 | 7 | Pre-image per transaction, not per handle? | transaction | Confirmed: per transaction. |
 | 8 | Frozen buffers handled as on slide 3? | ok | Confirmed. |
-| 9 | Recomputed checksums: count or report apart? | no; checksums are "just journal data", not important, no point counting them | Read as jbd2's own checksums (descriptor tags, commit block, `journal_csum`): journal format, already not counted (see 1). ext4 in-block `metadata_csum` fields are block content and stay counted. Patch unchanged. One fsync_bm run on a disk formatted with `-O ^metadata_csum` gives their weight, in case the choice is challenged. |
+| 9 | Recomputed checksums: count or report apart? | no; checksums are "just journal data", not important, no point counting them | Read as jbd2's own checksums (descriptor tags, commit block, `journal_csum`): journal format, already not counted (see 1). ext4 in-block `metadata_csum` fields are block content and stay counted. Patch unchanged. Weight measured (fsync_bm N=2000 f1, 3 runs each): lower bound 136,985 B with `metadata_csum` vs 105,890 B without (-23 %), see `report/design.md` section 5. |
 | 10 | Patch: series of 3 or single? | ok | Series of 3 is fine. |
 | 11 | xfstests: quick or auto, "same as vanilla" OK? | ok | `quick` + "same failures as vanilla" is the criterion. |
 | 12 | Overhead breakdown by metadata type expected? | no | Not required (still possible as extra analysis). |

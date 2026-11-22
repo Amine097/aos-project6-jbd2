@@ -1,0 +1,33 @@
+== test-delta 2026-11-22T20:30:35+01:00 kernel 7.1.0+
+blocksize 4096
+capture 1
+pre_copies 12820
+pre_nomem 0
+transactions 1326
+meta_blocks 12828
+known_blocks 12286
+known_changed_bytes 1978502
+known_span_bytes 19624858
+known_runs 515413
+unchanged_blocks 4
+new_blocks 542
+new_nonzero_bytes 474943
+new_runs 97038
+nopre_blocks 0
+frozen_blocks 237
+desc_blocks 1332
+tag_bytes 226560
+revoke_blocks 3
+revoke_records 535
+revoke_record_bytes 4280
+commit_blocks 1326
+logged_bytes 63442944
+needed_bytes 2457725
+-- checks
+meta == known+new+nopre: OK (12828 vs 12828)
+pre_nomem == 0: OK
+frozen path exercised: OK (237 blocks)
+transactions traced: run_stats 1326, delta_commit 1326
+per-tx logged blocks match jbd2_run_stats: OK
+dmesg clean: OK
+kmemleak: not available (non-debug kernel)

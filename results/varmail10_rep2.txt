@@ -1,0 +1,75 @@
+== varmail label=varmail10 workload=varmail_10.f dev=/dev/vda 2026-11-22T17:38:33+01:00 ==
+kernel: Linux version 7.1.0+ (depo@depo-VMware20-1) (gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT_DYNAMIC Sun Nov 22 15:30:39 CET 2026
+cpu: QEMU Virtual CPU version 2.5+, 2 CPUs, 2020896 kB
+mount: /dev/vda /tmp/aos-varmail-mnt ext4 rw,relatime,data=ordered 0 0
+Filesystem features:      has_journal ext_attr resize_inode dir_index orphan_file filetype needs_recovery extent 64bit flex_bg metadata_csum_seed sparse_super large_file huge_file dir_nlink extra_isize metadata_csum orphan_present
+-- jbd2 before
+0 transactions (0 requested), each up to 5461 blocks
+Filebench Version 1.5-alpha3
+0.002: Allocated 177MB of shared memory
+0.084: Varmail Version 3.0 personality successfully loaded
+0.084: Populating and pre-allocating filesets
+0.100: bigfileset populated: 1000 files, avg. dir. width = 1000000, avg. dir. depth = 0.5, 0 leafdirs, 14.959MB total size
+0.102: Removing bigfileset tree (if exists)
+0.131: Pre-allocating directories in bigfileset tree
+0.147: Pre-allocating files in bigfileset tree
+0.288: Waiting for pre-allocation to finish (in case of a parallel pre-allocation)
+0.288: Population and pre-allocation of filesets completed
+0.292: Starting 1 filereader instances
+1.352: Running...
+61.418: Run took 60 seconds...
+61.421: Per-Operation Breakdown
+closefile4           29593ops      493ops/s   0.0mb/s    0.007ms/op [0.001ms - 7.171ms]
+readfile4            29593ops      493ops/s   7.8mb/s    0.181ms/op [0.004ms - 15.183ms]
+openfile4            29593ops      493ops/s   0.0mb/s    0.049ms/op [0.007ms - 13.073ms]
+closefile3           29593ops      493ops/s   0.0mb/s    0.011ms/op [0.001ms - 6.094ms]
+fsyncfile3           29593ops      493ops/s   0.0mb/s    8.868ms/op [0.606ms - 52.634ms]
+appendfilerand3      29598ops      493ops/s   3.8mb/s    0.167ms/op [0.011ms - 11.624ms]
+readfile3            29598ops      493ops/s   7.9mb/s    0.182ms/op [0.004ms - 11.959ms]
+openfile3            29598ops      493ops/s   0.0mb/s    0.051ms/op [0.007ms - 10.368ms]
+closefile2           29598ops      493ops/s   0.0mb/s    0.012ms/op [0.001ms - 2.942ms]
+fsyncfile2           29598ops      493ops/s   0.0mb/s    8.454ms/op [2.710ms - 53.780ms]
+appendfilerand2      29603ops      493ops/s   3.9mb/s    0.143ms/op [0.018ms - 17.552ms]
+createfile2          29603ops      493ops/s   0.0mb/s    0.354ms/op [0.063ms - 29.448ms]
+deletefile1          29603ops      493ops/s   0.0mb/s    1.583ms/op [0.096ms - 41.796ms]
+61.421: IO Summary: 384764 ops 6405.792 ops/s 985/986 rd/wr  23.4mb/s 1.543ms/op
+61.421: Shutting down processes
+wall_time_seconds: 62.681632
+-- jbd2 after
+13090 transactions (13090 requested), each up to 5461 blocks
+average: 
+  0ms waiting for transaction
+  2ms request delay
+  4ms running transaction
+  0ms transaction was being locked
+  0ms flushing data (in ordered mode)
+  4ms logging transaction
+  5901us average transaction commit time
+  24 handles per transaction
+  14 blocks per transaction
+  16 logged blocks per transaction
+-- jbd2 delta
+blocksize 4096
+capture 1
+pre_copies 188386
+pre_nomem 0
+transactions 13090
+meta_blocks 188437
+known_blocks 187021
+known_changed_bytes 3356950
+known_span_bytes 140083719
+known_runs 1245387
+unchanged_blocks 26221
+new_blocks 1416
+new_nonzero_bytes 59994
+new_runs 26318
+nopre_blocks 0
+frozen_blocks 14205
+desc_blocks 13090
+tag_bytes 3224432
+revoke_blocks 1272
+revoke_records 1365
+revoke_record_bytes 10920
+commit_blocks 13090
+logged_bytes 884281344
+needed_bytes 3427864

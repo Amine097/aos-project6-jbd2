@@ -18,6 +18,12 @@ if [ "$(git -C "$ATC_DIR" rev-parse HEAD)" != "$ATC_COMMIT" ]; then
 fi
 echo "artifact: $ATC_DIR @ $(git -C "$ATC_DIR" rev-parse --short HEAD)"
 
+FSYNC_SRC="fast-commit-atc-2024/benchmarks/fsync_bm/fsync_bm.c"
+FSYNC_COPY="bench/fsync_bm.c"
+if [[ -f "$FSYNC_COPY" ]] && [[ -d "$(dirname "$FSYNC_SRC")" ]]; then
+    cp -f "$FSYNC_COPY" "$FSYNC_SRC"
+fi
+
 mkdir -p "$REPO/bench/bin"
 SRC=$ATC_DIR/benchmarks/fsync_bm/fsync_bm.c
 OUT=$REPO/bench/bin/fsync_bm

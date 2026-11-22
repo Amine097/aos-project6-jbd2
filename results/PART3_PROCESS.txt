@@ -1,0 +1,52 @@
+Fixing fsync_bm changes:
+fast-commit-atc-2024/benchmarks/fsync_bm/fsync_bm.c: removed double increment of i in the loop (L63), so that N files are created. Changed clock type from using the CPU's clock() to using wall-clock elapsed time, which includes blocked fsync I/O. New file copied into `bench/fsync_bm.c`
+scripts/setup-bench.sh: updated to apply the patch above, now copies the modified `bench/fsync_bm.c` into `fast-commit-atc-2024/benchmarks/fsync_bm/fsync_bm.c`
+
+Commands used to run various tests:
+Between every run: scripts/mkdisk.sh disks/test.img 4G
+fsync with various frequencies, across 5 repetitions:
+f=1: scripts/vm.sh 'bench/run_fsync.sh -d /dev/vda 2000 4096 1 results/fsync_f1_rep1.txt'
+f=10: scripts/vm.sh 'bench/run_fsync.sh -d /dev/vda 20000 4096 10 results/fsync_f10_rep1.txt'
+f=100: scripts/vm.sh 'bench/run_fsync.sh -d /dev/vda 200000 4096 100 results/fsync_f100_rep1.txt'
+varmail_1: scripts/vm.sh 'bench/run_varmail.sh -d /dev/vda -w fast-commit-atc-2024/workloads/varmail_1.f -n varmail1 -o results/varmail1_rep1.txt'
+varmail_10: scripts/vm.sh 'bench/run_varmail.sh -d /dev/vda -w fast-commit-atc-2024/workloads/varmail_10.f -n varmail10 -o results/varmail10_rep1.txt'
+delta 0 fsync test with f=10: scripts/vm.sh 'echo N | sudo tee /sys/module/jbd2/parameters/delta_stats && bench/run_fsync.sh -d /dev/vda 20000 4096 10 results/fsync_delta_0_f10_rep1.txt'
+delta 1 fsync test with f=10: scripts/vm.sh 'echo Y | sudo tee /sys/module/jbd2/parameters/delta_stats && bench/run_fsync.sh -d /dev/vda 20000 4096 10 results/fsync_delta_1_f10_rep1.txt'
+
+fsync_commits_f10.log: (to run in the vm)
+sudo bpftrace -e '
+tracepoint:jbd2:jbd2_delta_commit {
+    $logged = (args->meta_blocks + args->desc_blocks + args->revoke_blocks + args->commit_blocks) * args->blocksize;
+    $needed = args->known_changed + args->new_changed + args->revoke_bytes;
+    printf("tid=%u logged=%llu needed=%llu\n", args->tid, $logged, $needed);
+}
+' > /tmp/commits_f10_rep1.log &
+BPF_PID=$!
+bench/run_fsync.sh -d /dev/vda 20000 4096 10 results/temp.txt
+sudo kill -INT "$BPF_PID"
+wait "$BPF_PID" 2>/dev/null || true
+sudo cp /tmp/commits_f10_rep1.log results/fsync_commits_f10_rep1.log
+
+writes_varmail1.log: (to run in the vm)
+sudo bpftrace -e '
+BEGIN {
+    @wr_bytes = (uint64)0;
+    @wr_calls = (uint64)0;
+}
+tracepoint:syscalls:sys_enter_write /comm == "filebench"/ {
+    @wr_bytes += args->count;
+    @wr_calls += 1;
+}
+tracepoint:syscalls:sys_enter_pwrite64 /comm == "filebench"/ {
+    @wr_bytes += args->count;
+    @wr_calls += 1;
+}
+END {
+    printf("filebench_write_bytes=%llu filebench_write_calls=%llu\n", @wr_bytes, @wr_calls);
+}
+' > /tmp/writes_varmail1_rep1.log &
+BPF_WR_PID=$!
+bench/run_varmail.sh -d /dev/vda -w fast-commit-atc-2024/benchmarks/filebench/workloads/varmail_1.f -n varmail1 -o results/varmail1_deltatest_rep1.txt
+sudo kill -INT "$BPF_WR_PID"
+wait "$BPF_WR_PID" 2>/dev/null || true
+sudo cp /tmp/writes_varmail1_rep1.log results/writes_varmail1_rep1.log

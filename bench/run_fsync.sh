@@ -8,7 +8,7 @@
 #   -m  mount point, must not be in use (default /tmp/aos-test)
 #   -b  fsync_bm binary (default bench/bin/fsync_bm, built by scripts/setup-bench.sh)
 # The test fs must be ext4 without fast_commit. Each run owns a temporary directory.
-# Careful: fsync_bm increments its loop counter twice; see "fsync_bm pitfall" in README.md.
+# Use the corrected fsync_bm (bench/fsync_bm.c): N files, 2*ceil(N/freq) fsyncs, wall-clock time.
 #
 # Example (vng):  scripts/vm.sh 'bench/run_fsync.sh -d /dev/vda 2000 4096 1 results/fsync_vanilla_n2000_f1.txt'
 set -euo pipefail
@@ -60,12 +60,15 @@ if [ -f "$J/delta" ]; then DELTA=$J/delta; echo reset > "$DELTA"; fi
     echo "mount: $(grep " $MNT " /proc/mounts)"
     echo "$FEATURES"
     echo "-- jbd2 before"; cat "$J/info"
+    # bench/measure-overhead.sh: trace only while fsync_bm runs, and time it alone.
+    [[ -z ${AOS_TRACE_INSTANCE:-} ]] || echo 1 > "$AOS_TRACE_INSTANCE/tracing_on"
     if [[ -n ${AOS_TIME_LOG:-} ]]; then
         LC_ALL=C /usr/bin/time -f '%e,%U,%S,%M' -o "$AOS_TIME_LOG" \
             "$BM" "$workdir" "$N" "$SZ" "$FREQ"
     else
         "$BM" "$workdir" "$N" "$SZ" "$FREQ"
     fi
+    [[ -z ${AOS_TRACE_INSTANCE:-} ]] || echo 0 > "$AOS_TRACE_INSTANCE/tracing_on"
     sync -f "$MNT"
     echo "-- jbd2 after"; cat "$J/info"
     if [ -n "$DELTA" ]; then echo "-- jbd2 delta (since start of run)"; cat "$DELTA"; fi

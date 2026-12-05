@@ -140,10 +140,8 @@ tid_count=$(awk '
     }
 ' "${OUT}.trace.txt")
 fsyncs=$(awk '/fsyncs issued/ {print $1; exit}' "${OUT}.workload.txt")
-# i advances by two. An even frequency has half the period in file iterations.
-period=$FREQ
-if (( FREQ % 2 == 0 )); then period=$((FREQ / 2)); fi
-expected_fsyncs=$((2 * ((N - 1) / (2 * period) + 1)))
+# Corrected fsync_bm (bench/fsync_bm.c): N files, two fsyncs for every FREQ-th file.
+expected_fsyncs=$((2 * ((N + FREQ - 1) / FREQ)))
 comparison=FAIL
 if [[ -n $before && -n $after && -n $traced && -n $tid_count ]] &&
    (( traced > 0 && after - before == traced && tid_count == traced )) &&

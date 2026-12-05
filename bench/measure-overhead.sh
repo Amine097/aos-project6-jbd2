@@ -1,38 +1,22 @@
 #!/usr/bin/env bash
-# Perturbation of the delta capture: the SAME patched kernel with
-# /sys/module/jbd2/parameters/delta_stats = 1 (capture on) and = 0 (capture off),
-# on one machine, fsync_bm at several fsync frequencies.
-#
-# Every run starts from a fresh filesystem (scripts/mkdisk.sh, which ERASES the device)
-# and dropped caches. On and off runs are interleaved, and their order alternates from
-# one repetition to the next, so slow drift of the machine hits both modes equally.
-#
-# Per run it records: wall/user/sys time and max RSS of fsync_bm (GNU time), the
-# benchmark's own wall time, the fsync count, the number of jbd2 commits and their
-# duration (jbd2_start_commit -> jbd2_end_commit, tracefs timestamps, only while
-# fsync_bm runs), the peak growth of used kernel memory (MemTotal - MemAvailable,
-# sampled every 50 ms) and the delta counters (pre-image copies, logged/needed bytes).
-#
-# Needs the corrected fsync_bm (bench/fsync_bm.c, built by scripts/setup-bench.sh):
-# one file per loop iteration, fsync before and after the write of every FREQ-th file,
-# i.e. 2*ceil(N/FREQ) fsyncs. The original artifact binary (double increment) is refused.
-#
-# Usage: sudo bench/measure-overhead.sh -d <dev> [-r reps] [-f "1 10 100"] [-n N] [-s size] [-o outdir] [-y]
-#   -d  dedicated test block device (vng: /dev/vda, VM: e.g. /dev/sdb1). Never the root disk.
-#       It is reformatted before every run.
-#   -r  repetitions per (frequency, mode), at least 5 (default 5)
-#   -f  fsync frequencies (default "1 10 100")
-#   -n  number of files; default 2000*FREQ, so every frequency issues 4000 fsyncs
-#   -s  file size in bytes (default 4096)
-#   -o  output directory (default results/perturbation/<UTC timestamp>)
-#   -y  do not ask before erasing the device
-# Then: python3 scripts/perturbation-summary.py <outdir>/runs.csv
 set -euo pipefail
 ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 # shellcheck source=scripts/part2-device-safe.sh
 source "$ROOT/scripts/part2-device-safe.sh"
 die() { echo "error: $*" >&2; exit 1; }
-usage() { sed -n '20,29p' "$0" >&2; exit 2; }
+usage() {
+    cat >&2 <<'USAGE'
+Usage: sudo bench/measure-overhead.sh -d <dev> [-r reps] [-f "1 10 100"] [-n N] [-s size] [-o outdir] [-y]
+  -d  dedicated test block device, reformatted before every run (never the root disk)
+  -r  repetitions per frequency and mode, at least 5 (default 5)
+  -f  fsync frequencies (default "1 10 100")
+  -n  number of files (default 2000*freq)
+  -s  file size in bytes (default 4096)
+  -o  output directory (default results/perturbation/<UTC timestamp>)
+  -y  do not ask before erasing the device
+USAGE
+    exit 2
+}
 
 DEV='' REPEATS=5 FREQS="1 10 100" FIXED_N='' SIZE=4096 OUT='' YES=0
 while getopts ':d:r:f:n:s:o:yh' opt; do
@@ -70,8 +54,6 @@ DEV=$(readlink -e -- "$DEV") || die "no such device"
 [[ -b $DEV ]] || die "$DEV is not a block device"
 part2_check_device "$DEV"
 
-# The original artifact fsync_bm increments its loop counter twice; check which one
-# this is in a throw-away temporary directory before erasing anything.
 probe=$(mktemp -d)
 probe_out=$("$BM" "$probe" 10 1 1) || die "$BM failed on a test directory: $probe_out"
 rm -rf -- "$probe"

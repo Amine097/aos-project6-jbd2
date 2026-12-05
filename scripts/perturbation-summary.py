@@ -1,17 +1,10 @@
 #!/usr/bin/env python3
-"""Summarise bench/measure-overhead.sh: capture on (delta_stats=1) vs off (=0).
-
-Usage: python3 scripts/perturbation-summary.py <runs.csv> [...]
-
-For every fsync frequency, prints a Markdown table with the median [min, max] of each
-metric for capture on and off, and the change of the medians (on relative to off).
-Refuses incomplete data: fewer than 5 runs per mode, a failed run, or runs that did not
-issue the same number of fsyncs.
-"""
 import csv
 import statistics
 import sys
 from collections import defaultdict
+
+USAGE = "Usage: python3 scripts/perturbation-summary.py <runs.csv> [...]"
 
 METRICS = (
     ("bm_wall_s", "fsync_bm wall time (s)"),
@@ -69,7 +62,7 @@ def summarise(path):
 
 def main():
     if len(sys.argv) < 2:
-        sys.exit(__doc__)
+        sys.exit(USAGE)
     print("\n".join(summarise(p) for p in sys.argv[1:]))
 
 

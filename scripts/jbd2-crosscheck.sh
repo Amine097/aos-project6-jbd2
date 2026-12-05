@@ -140,7 +140,6 @@ tid_count=$(awk '
     }
 ' "${OUT}.trace.txt")
 fsyncs=$(awk '/fsyncs issued/ {print $1; exit}' "${OUT}.workload.txt")
-# Corrected fsync_bm (bench/fsync_bm.c): N files, two fsyncs for every FREQ-th file.
 expected_fsyncs=$((2 * ((N + FREQ - 1) / FREQ)))
 comparison=FAIL
 if [[ -n $before && -n $after && -n $traced && -n $tid_count ]] &&

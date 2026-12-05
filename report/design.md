@@ -138,10 +138,17 @@ Definitions:
   `b_next_transaction = T` without passing through `do_get_write_access()`. If T then reuses
   and logs it, it has no pre-image and counts as `nopre` (a full block). This should be rare,
   and the `nopre_blocks` counter shows how often it happens.
-- Checksum bytes recomputed by ext4 count as changed bytes. That is correct, since a
-  byte-granular journal would need them too, but it is worth separating in the analysis.
-- Descriptor tag bytes are reported but not included in `needed_bytes`. Whether a minimal
-  journal needs a per-block header is an analysis choice.
+- Checksums. jbd2's own checksums (descriptor tags, commit block) are journal format and are
+  not counted in `needed_bytes`, like the tags themselves. ext4's in-block `metadata_csum`
+  fields (inode, bitmaps, extent and directory tails, group descriptors, superblock) are part of
+  the block content: they change whenever the block changes and a byte-granular journal would
+  have to replay them for recovery to pass checksum verification, so they count as changed
+  bytes. Their weight, fsync_bm N=2000, 4 KiB, freq 1, 3 runs each on a fresh fs that differs
+  only by `metadata_csum`/`metadata_csum_seed`: `needed_bytes` 136,985 with checksums vs
+  105,890 without (-23 %, about 3.6 B per logged block); `logged_bytes` is unchanged
+  (`results/fsync_patched-series_n2000_f1_csum-{on,off}_r{1,2,3}.txt`).
+- Descriptor tag bytes are reported but not included in `needed_bytes` (TA answer, 18 Nov:
+  the lower bound counts changed bytes and revoke records only).
 - Block and inode bitmaps of a `BLOCK_UNINIT`/`INODE_UNINIT` group are initialised in memory
   by ext4 before the first `get_write_access()`, so their pre-image is the initialised bitmap,
   not the uninitialised block on disk. This matches the logical state of the filesystem (the

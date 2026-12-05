@@ -1,0 +1,58 @@
+== fsync_bm N=2000 size=4096 freq=1  dev=/dev/vda  2026-11-18T16:26:33+01:00
+kernel: Linux version 7.1.0+ (ezzed@Amine) (gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #7 SMP PREEMPT_DYNAMIC Tue Nov 17 16:45:14 CET 2026
+cpu:  QEMU Virtual CPU version 2.5+ x20, MemTotal: 2016860 kB
+mount: /dev/vda /tmp/aos-test ext4 rw,relatime,data=ordered 0 0
+Filesystem features:      has_journal ext_attr resize_inode dir_index orphan_file filetype extent 64bit flex_bg metadata_csum_seed sparse_super large_file huge_file dir_nlink extra_isize metadata_csum
+-- jbd2 before
+1 transactions (1 requested), each up to 5461 blocks
+average: 
+  0ms waiting for transaction
+  5ms request delay
+  758ms running transaction
+  1ms transaction was being locked
+  0ms flushing data (in ordered mode)
+  25ms logging transaction
+  25786us average transaction commit time
+  1 handles per transaction
+  7 blocks per transaction
+  9 logged blocks per transaction
+Creating 2000 files of size 4096 each, fsync after 1 files
+2000 fsyncs issued, total time 2.508249 seconds
+-- jbd2 after
+2001 transactions (2001 requested), each up to 5461 blocks
+average: 
+  0ms waiting for transaction
+  0ms request delay
+  1ms running transaction
+  0ms transaction was being locked
+  0ms flushing data (in ordered mode)
+  7ms logging transaction
+  10870us average transaction commit time
+  2 handles per transaction
+  3 blocks per transaction
+  5 logged blocks per transaction
+-- jbd2 delta (since start of run)
+blocksize 4096
+capture 1
+pre_copies 7991
+pre_nomem 0
+transactions 2000
+meta_blocks 7995
+known_blocks 7991
+known_changed_bytes 118550
+known_span_bytes 1905895
+known_runs 40577
+unchanged_blocks 0
+new_blocks 4
+new_nonzero_bytes 11304
+new_runs 3199
+nopre_blocks 0
+frozen_blocks 0
+desc_blocks 2000
+tag_bytes 159920
+revoke_blocks 0
+revoke_records 0
+revoke_record_bytes 0
+commit_blocks 2000
+logged_bytes 49131520
+needed_bytes 129854

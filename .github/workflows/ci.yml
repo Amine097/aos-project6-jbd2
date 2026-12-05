@@ -1,5 +1,5 @@
 # Lightweight CI (issue #5). The logic is in scripts/ci.sh, runnable locally.
-# Not here on purpose: xfstests/CrashMonkey (hours, run manually) and timing
+# Not here on purpose: xfstests (hours, run manually) and timing
 # measurements (shared runners are noisy; timings come from one machine).
 name: CI
 

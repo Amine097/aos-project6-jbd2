@@ -111,8 +111,8 @@ All slot changes happen under `b_state_lock`:
   stubs). At run time, `/sys/module/jbd2/parameters/delta_stats` stops the copies and diffs,
   which isolates their cost for the perturbation measurements.
 
-These claims must be confirmed experimentally by Part 2: xfstests and CrashMonkey on the
-patched kernel, plus the lockdep/KASAN/kmemleak debug build (`scripts/debug.config`) and the
+These claims must be confirmed experimentally by Part 2: xfstests (`quick`, plus the log-writes
+replay tests `generic/455` and `generic/482`) on vanilla and patched kernels, plus the lockdep/KASAN/kmemleak debug build (`scripts/debug.config`) and the
 accounting checks in `scripts/test-delta.sh`.
 
 ## 4. Statistics and how users get them

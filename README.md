@@ -26,7 +26,7 @@ Edge cases required by the project sheet:
 Evaluation: workloads from the
 [ATC'24 Fast Commit artifact](https://github.com/harshadjs/fast-commit-atc-2024/tree/main/benchmarks):
 fsync_bm (1 thread, 3 fsync frequencies), Filebench varmail (`varmail_1.f`, `varmail_10.f`),
-and kernel compilation. Staff will check correctness with xfstests and CrashMonkey.
+and kernel compilation. Correctness is checked with xfstests (TA answer, 18 Nov).
 
 Deadlines: project sync on **18 Nov** (bring setup, jbd2 understanding, first numbers);
 slides **14 Dec**; presentations **15–16 Dec**; report (6–8 pages) and code **18 Dec**.
@@ -56,6 +56,11 @@ These are **not** in the repo (see `.gitignore`); each member recreates them loc
 | `scripts/vm.sh ['cmd']` | Option A only: boots `linux/` in a throwaway virtme-ng guest. |
 | `bench/run_fsync.sh -d <dev> N SIZE FREQ OUT` | Mounts the test device with `data=ordered`, runs fsync_bm, and records machine info and `/proc/fs/jbd2/<dev>-*/info` before and after (plus `/proc/fs/jbd2/<dev>-*/delta` on a patched kernel). |
 | `scripts/test-delta.sh -d <dev> [OUT]` | Sanity test of the patch, run as root in the patched kernel: a mixed metadata workload (including frozen buffers and revokes), then accounting invariants, a per-transaction comparison with `jbd2_run_stats`, and a dmesg/kmemleak check. |
+| `scripts/jbd2-{stats,latency,delta}.bt <encoded-dev>` | bpftrace on the jbd2 tracepoints: transactions and blocks, commit latency, per-commit byte deltas (patched). `encoded-dev = (major << 20) \| minor`. |
+| `scripts/jbd2-crosscheck.sh -d <dev>` | Runs fsync_bm under `jbd2-stats.bt` and compares with `/proc/fs/jbd2/<dev>/info`. |
+| `scripts/part2-prepare-disk.sh --erase-test-disk <disk>` | Splits a disposable disk into xfstests TEST / SCRATCH / LOGWRITES partitions. **Erases the disk.** |
+| `scripts/run-xfstests.sh -x <xfstests-dev> -k <label> [-g quick \| -t 'ids'] -y` | Runs xfstests on those devices, results in `results/correctness/xfstests/<label>/`. |
+| `bench/measure-overhead.sh -d <dev> [-r 5] [-f "1 10 100"]` | Perturbation: patched kernel, `delta_stats` on vs off, fresh mkfs before each run; summary with `scripts/perturbation-summary.py`. **Reformats `<dev>`.** |
 
 All scripts locate the repo from their own path, so the clone can live anywhere.
 
@@ -178,8 +183,8 @@ When choosing the 3 fsync frequencies, use odd values or account for the halving
 - **Results naming:** `results/<workload>_<kernel>_<params>.txt`, for example
   `fsync_vanilla_n2000_f1.txt` or `varmail1_patched_v2.txt`. `<kernel>` is `vanilla` or
   `patched` plus a short tag; mention the patch commit in the PR.
-- **Correctness:** run xfstests (on separate test and scratch devices, never the root fs)
-  and CrashMonkey on the patched kernel before claiming the patch is safe.
+- **Correctness:** run xfstests `quick` and `generic/455 generic/482` (separate test and
+  scratch devices, never the root fs) on vanilla and patched: same failures = no regression.
 - The artifact's prebuilt `bin/` and `kernel-images/` are untrusted. Build from source only.
 
 ## Status
@@ -190,5 +195,5 @@ When choosing the 3 fsync frequencies, use odd values or account for the halving
 - [ ] Filebench build (`fast-commit-atc-2024/benchmarks/filebench`) and varmail runner.
 - [ ] Kernel compilation workload runner.
 - [ ] Instrumentation patch: pre-image, post-image, diff, revoke records, stats interface.
-- [ ] xfstests and CrashMonkey runs.
+- [ ] xfstests runs (vanilla and patched).
 - [ ] Report and slides.

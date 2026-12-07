@@ -27,6 +27,8 @@ sudo kill -INT "$BPF_PID"
 wait "$BPF_PID" 2>/dev/null || true
 sudo cp /tmp/commits_f10_rep1.log results/fsync_commits_f10_rep1.log
 
+varmail1_commits.log: Same as above, but replace `bench/run_fsync.sh [...]` with the varmail command above
+
 writes_varmail1.log: (to run in the vm)
 sudo bpftrace -e '
 BEGIN {

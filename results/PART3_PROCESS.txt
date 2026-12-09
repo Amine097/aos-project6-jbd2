@@ -12,6 +12,7 @@ varmail_1: scripts/vm.sh 'bench/run_varmail.sh -d /dev/vda -w fast-commit-atc-20
 varmail_10: scripts/vm.sh 'bench/run_varmail.sh -d /dev/vda -w fast-commit-atc-2024/workloads/varmail_10.f -n varmail10 -o results/varmail10_rep1.txt'
 delta 0 fsync test with f=10: scripts/vm.sh 'echo N | sudo tee /sys/module/jbd2/parameters/delta_stats && bench/run_fsync.sh -d /dev/vda 20000 4096 10 results/fsync_delta_0_f10_rep1.txt'
 delta 1 fsync test with f=10: scripts/vm.sh 'echo Y | sudo tee /sys/module/jbd2/parameters/delta_stats && bench/run_fsync.sh -d /dev/vda 20000 4096 10 results/fsync_delta_1_f10_rep1.txt'
+kernel compile: It doesn't make sense to run the kernel compilation command on its own, since we're interested in the journaling of the operation and it isn't a benchmark by itself (see below for the bpftrace commands), but: fast-commit-atc-2024/workloads/kernel-compile/run.sh disks/linux-5.15.144.tar.xz
 
 fsync_commits_f10.log: (to run in the vm)
 sudo bpftrace -e '
@@ -52,3 +53,37 @@ bench/run_varmail.sh -d /dev/vda -w fast-commit-atc-2024/benchmarks/filebench/wo
 sudo kill -INT "$BPF_WR_PID"
 wait "$BPF_WR_PID" 2>/dev/null || true
 sudo cp /tmp/writes_varmail1_rep1.log results/writes_varmail1_rep1.log
+
+kcompile_commits_rep1.log (and kcompile_writes), to run in the vm:
+bpftrace -e '
+tracepoint:jbd2:jbd2_delta_commit {
+    $logged = (args->meta_blocks + args->desc_blocks + args->revoke_blocks + args->commit_blocks) * args->blocksize;
+    $needed = args->known_changed + args->new_changed + args->revoke_bytes;
+    printf("tid=%u logged=%llu needed=%llu\n", args->tid, $logged, $needed);
+}
+' > /tmp/kcompile_commits_rep1.log &
+COMMIT_PID=$!
+
+bpftrace -e '
+BEGIN {
+    @wr_bytes = (uint64)0;
+    @wr_calls = (uint64)0;
+}
+tracepoint:syscalls:sys_enter_write,
+tracepoint:syscalls:sys_enter_pwrite64 {
+    @wr_bytes += args->count;
+    @wr_calls += 1;
+}
+END {
+    printf("write_bytes=%llu write_calls=%llu\n", @wr_bytes, @wr_calls);
+}
+' > /tmp/kcompile_writes_rep1.log &
+WRITE_PID=$!
+
+fast-commit-atc-2024/workloads/kernel-compile/run.sh disks/linux-5.15.144.tar.xz > results/kcompile_patched_rep1.txt 2>&1
+
+kill -INT "$COMMIT_PID" "$WRITE_PID" 2>/dev/null || true
+wait "$COMMIT_PID" "$WRITE_PID" 2>/dev/null || true
+
+cp /tmp/kcompile_commits_rep1.log results/kcompile_commits_rep1.log
+cp /tmp/kcompile_writes_rep1.log results/kcompile_writes_rep1.log

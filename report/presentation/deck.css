@@ -49,3 +49,16 @@ body.present .slide.on { display: block; position: fixed; left: 50%; top: 50%; t
   .hint, #tip { display: none !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* Animations: presentation mode only (body.present), restarted on every slide change. */
+@keyframes a-up { from { opacity: 0; transform: translateY(16px); } }
+@keyframes a-fade { from { opacity: 0; } }
+@keyframes a-pop { from { opacity: 0; transform: scale(0); } }
+@keyframes a-grow { from { transform: scaleX(0); } }
+@keyframes a-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+body.present .slide.play .a-up { animation: a-up .6s cubic-bezier(.2,.7,.2,1) var(--d, 0s) both; }
+body.present .slide.play .a-fade { animation: a-fade .5s ease-out var(--d, 0s) both; }
+body.present .slide.play .a-pop { transform-box: fill-box; transform-origin: center; animation: a-pop .45s cubic-bezier(.3,1.4,.5,1) var(--d, 0s) both; }
+body.present .slide.play .a-grow { transform-box: fill-box; transform-origin: left center; animation: a-grow .75s cubic-bezier(.2,.7,.2,1) var(--d, 0s) both; }
+body.present .slide.play .a-draw { stroke-dasharray: 1; animation: a-draw 1.3s ease-in-out var(--d, 0s) both; }
+@media (prefers-reduced-motion: reduce) { body.present .slide.play * { animation: none !important; } }

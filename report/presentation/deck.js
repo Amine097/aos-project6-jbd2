@@ -172,8 +172,16 @@
       const x = k * 300, h = 270; let g = T(0, 20, m.label, { size: 21, w: 700 });
       if (!m.off || !m.on) g += pend(0, 44, w, h, 'Haythem');
       else {
-        const top = Math.max(...m.off, ...m.on) * 1.15 || 1, Y = v => 44 + h - v / top * h, num = v => v >= 100 ? Math.round(v) : +v.toPrecision(3);
+        // Zoomed axis: from just below the smallest run to just above the largest, with labelled ticks.
+        const all = [...m.off, ...m.on], mn = Math.min(...all), mx = Math.max(...all), pad = (mx - mn) * 0.1 || 1;
+        const lo = mn - pad, hi = mx + pad * 2.6, Y = v => 44 + h - (v - lo) / (hi - lo) * h, num = v => v >= 100 ? Math.round(v) : +v.toPrecision(3);
+        const raw = (hi - lo) / 4, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map(f => f * mag).find(f => f >= raw);
+        for (let t = Math.ceil(lo / step) * step; t <= hi; t += step) {
+          g += L(0, Y(t), w, Y(t), C.hair) + T(w + 8, Y(t) + 5, +t.toPrecision(4) + '', { size: 15, c: 'soft' });
+        }
         g += L(0, 44 + h, w, 44 + h, C.soft);
+        const d = (med(m.on) / med(m.off) - 1) * 100;
+        g += T(126, 44 + h + 64, (d >= 0 ? '+' : '−') + Math.abs(d).toFixed(1) + ' % median', { a: 'middle', w: 700, size: 21, fill: d > 0 ? C.red : C.ink });
         [[m.off, 62, C.mid, 'off'], [m.on, 190, C.red, 'on']].forEach(([a, cx, col, t]) => {
           g += L(cx - 40, Y(med(a)), cx + 40, Y(med(a)), C.ink, 3);
           const dx = Math.min(12, 96 / Math.max(1, a.length - 1)), r = a.length > 8 ? 4.5 : 6;
@@ -184,8 +192,8 @@
       g += T(62, 44 + h + 30, 'capture off', { a: 'middle', c: 'soft', size: 18 }) + T(190, 44 + h + 30, 'capture on', { a: 'middle', c: 'soft', size: 18 });
       o += `<g transform="translate(${x} 0)">${g}</g>`;
     });
-    svg($('#perturb'), 1152, 360, o);
-    $('#perturbcap').textContent = ready ? `${P.workload}, ${P.machine}. One dot per run, line = median.` : 'Same patched kernel, same machine, fresh disk for every run. One dot per run, line = median.';
+    svg($('#perturb'), 1152, 392, o);
+    $('#perturbcap').textContent = ready ? `${P.workload}, ${P.machine}. Dot = run, line = median. Axes are zoomed, not from zero.` : 'Same patched kernel, same machine, fresh disk for every run. One dot per run, line = median.';
   })();
 
   // 10. When each workload calls fsync (drawing, 100 files per line)
@@ -276,10 +284,39 @@
   const tip = document.createElement('div'); tip.id = 'tip'; document.body.appendChild(tip);
   document.addEventListener('mousemove', e => { const t = e.target.getAttribute && e.target.getAttribute('data-tip'); tip.style.display = t ? 'block' : 'none'; if (t) { tip.textContent = t; tip.style.left = Math.min(e.clientX + 14, innerWidth - 350) + 'px'; tip.style.top = e.clientY + 16 + 'px'; } });
 
+
+  // Animations: only in presentation mode (P). The scroll view and the PDF stay static.
+  const isRed = e => (e.getAttribute('fill') || '').toLowerCase() === C.red;
+  document.querySelectorAll('.slide').forEach(slide => {
+    let k = 0, red = 0;
+    const seq = (e, cls, base = 0.25, step = 0.045) => { e.classList.add(cls); e.style.setProperty('--d', (base + Math.min(k++ * step, 1.4)).toFixed(2) + 's'); };
+    const h2 = slide.querySelector('h2'); if (h2) { h2.classList.add('a-up'); h2.style.setProperty('--d', '0s'); }
+    slide.querySelectorAll('.body > :not(svg):not([id])').forEach((e, i) => { if (!e.querySelector('svg')) { e.classList.add('a-up'); e.style.setProperty('--d', (0.15 + i * 0.12) + 's'); } });
+    slide.querySelectorAll('svg *').forEach(e => {
+      const tag = e.tagName.toLowerCase();
+      if (tag === 'rect') {
+        const w = +e.getAttribute('width'), h = +e.getAttribute('height');
+        if (w <= 30 && h <= 30) {
+          if (isRed(e)) { e.classList.add('a-pop'); e.style.setProperty('--d', (0.7 + red++ * 0.1).toFixed(2) + 's'); }
+          else { e.classList.add('a-fade'); e.style.setProperty('--d', '0.1s'); }
+        } else if (h <= w * 0.5) seq(e, 'a-grow');
+        else seq(e, 'a-pop');
+      } else if (tag === 'circle') seq(e, 'a-pop', 0.25, 0.02);
+      else if (tag === 'path' || tag === 'polyline') {
+        if ((e.getAttribute('fill') || '') === 'none') { e.setAttribute('pathLength', '1'); seq(e, 'a-draw', 0.3, 0.15); }
+        else if (isRed(e)) { e.classList.add('a-fade'); e.style.setProperty('--d', '0.9s'); }
+        else { e.classList.add('a-fade'); e.style.setProperty('--d', '0.1s'); }
+      } else if (tag === 'polygon') seq(e, 'a-fade', 0.9);
+      else if (tag === 'text') seq(e, 'a-fade', 0.35);
+      else if (tag === 'line') { e.classList.add('a-fade'); e.style.setProperty('--d', '0.05s'); }
+    });
+    slide.querySelectorAll('.big').forEach(e => { e.classList.add('a-pop'); e.style.setProperty('--d', '0.6s'); });
+  });
+
   // Presenting. slides.html#7 opens slide 7 full screen.
   const S = [...document.querySelectorAll('.slide')]; let cur = 0;
   const fit = () => document.documentElement.style.setProperty('--fit', Math.min(innerWidth / 1280, innerHeight / 720));
-  const show = n => { cur = Math.max(0, Math.min(S.length - 1, n)); S.forEach((s, k) => s.classList.toggle('on', k === cur)); };
+  const show = n => { cur = Math.max(0, Math.min(S.length - 1, n)); S.forEach((s, k) => { s.classList.toggle('on', k === cur); s.classList.remove('play'); }); void S[cur].offsetWidth; S[cur].classList.add('play'); };
   const present = on => { document.body.classList.toggle('present', on); fit(); show(cur); if (!on) S[cur].scrollIntoView(); };
   addEventListener('resize', fit);
   document.addEventListener('keydown', e => {

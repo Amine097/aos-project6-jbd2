@@ -31,9 +31,9 @@ const DATA = {
       totals: {"runs": 5, "transactions": 926, "meta_blocks": 15964, "desc_blocks": 928, "revoke_blocks": 0, "commit_blocks": 926, "known_blocks": 15912, "known_changed_bytes": 640424, "known_runs": 223932, "new_runs": 26667, "logged_bytes": 72987443, "needed_bytes": 804921}
     },
     {
-      id: "kernel", label: "kernel compilation", fsyncs: null, workload_bytes: null,
-      source: null,
-      totals: null
+      id: "kernel", label: "kernel compilation", fsyncs: 0, workload_bytes: 1682936455,
+      source: "part2/finish: results/kcompile_patched_8cpu_rep1..3.txt (mean of 3 runs: linux-5.15.144 defconfig, make -j8, vng 8 vCPUs); workload = du -sb of the tree after the build",
+      totals: {"runs": 3, "transactions": 41, "meta_blocks": 24515, "desc_blocks": 116, "revoke_blocks": 12, "commit_blocks": 41, "known_blocks": 19467, "known_changed_bytes": 5175434, "known_runs": 1927303, "new_runs": 284543, "logged_bytes": 101108395, "needed_bytes": 6915504}
     },
   ],
 
@@ -51,12 +51,14 @@ const DATA = {
   // Same patched kernel, delta_stats = 0 (off) and 1 (on), same machine, fresh mkfs per run.
   // Give one value per run, e.g. off: [1.2, 1.3, ...], on: [...]. Set machine, workload and source too.
   perturbation: {
-    machine: null, workload: null, source: null,
+    machine: "KVM guest, 20 vCPUs (i7-13650HX)", workload: "fsync_bm every 100 files, 4000 fsyncs, 15 runs per mode",
+    source: "part2/finish: results/perturbation/fsync_patched_vng20cpu_r15_20261213/runs.csv (f = 100)",
     metrics: [
-      { label: "Run time", unit: "s", off: null, on: null },
-      { label: "CPU time", unit: "s", off: null, on: null },
-      { label: "Commit latency", unit: "ms", off: null, on: null },
-      { label: "Peak pre-image memory", unit: "KiB", off: null, on: null }
+      { label: "Run time", unit: "s", off: [13.059, 12.682, 13.803, 13.169, 12.894, 13.477, 14.002, 12.523, 13.906, 12.928, 12.579, 14.131, 14.273, 13.956, 13.438], on: [15.456, 14.223, 13.788, 13.804, 13.031, 14.716, 13.187, 15.032, 13.552, 14.186, 13.742, 13.723, 14.543, 13.255, 13.842] },
+      { label: "CPU time", unit: "s", off: [4.14, 3.91, 4.45, 4.23, 3.87, 4.3, 4.39, 3.89, 4.48, 3.98, 3.84, 4.54, 4.47, 4.42, 4.31], on: [5.47, 4.51, 4.49, 4.37, 4.13, 4.66, 4.14, 4.86, 4.27, 4.51, 4.35, 4.36, 4.63, 4.14, 4.37] },
+      { label: "Commit latency", unit: "ms", off: [1.602, 1.575, 1.65, 1.612, 1.609, 1.652, 1.713, 1.531, 1.695, 1.603, 1.545, 1.718, 1.727, 1.695, 1.613], on: [1.769, 1.734, 1.672, 1.69, 1.617, 1.808, 1.646, 1.836, 1.678, 1.742, 1.696, 1.682, 1.79, 1.656, 1.708] },
+      // peak growth of MemTotal - MemAvailable during the run: pre-images plus page cache and journal state
+      { label: "Peak memory growth", unit: "KiB", off: [43960, 59088, 56032, 96876, 52952, 62792, 61984, 63988, 46504, 82128, 63648, 62876, 77004, 66780, 55288], on: [136568, 83928, 86424, 84028, 100760, 100008, 77072, 84572, 97052, 72000, 85104, 71988, 81152, 106136, 103276] }
     ]
   },
 

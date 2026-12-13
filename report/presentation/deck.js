@@ -176,7 +176,8 @@
         g += L(0, 44 + h, w, 44 + h, C.soft);
         [[m.off, 62, C.mid, 'off'], [m.on, 190, C.red, 'on']].forEach(([a, cx, col, t]) => {
           g += L(cx - 40, Y(med(a)), cx + 40, Y(med(a)), C.ink, 3);
-          a.forEach((v, i) => { g += `<circle cx="${cx + (i - (a.length - 1) / 2) * 12}" cy="${Y(v)}" r="6" fill="${col}" stroke="${C.paper}" stroke-width="2" data-tip="capture ${t}, run ${i + 1}: ${num(v)} ${m.unit}"/>`; });
+          const dx = Math.min(12, 96 / Math.max(1, a.length - 1)), r = a.length > 8 ? 4.5 : 6;
+          a.forEach((v, i) => { g += `<circle cx="${cx + (i - (a.length - 1) / 2) * dx}" cy="${Y(v)}" r="${r}" fill="${col}" stroke="${C.paper}" stroke-width="2" data-tip="capture ${t}, run ${i + 1}: ${num(v)} ${m.unit}"/>`; });
           g += T(cx, Math.min(...a.map(Y)) - 16, num(med(a)) + ' ' + m.unit, { a: 'middle', w: 700, size: 19 });
         });
       }

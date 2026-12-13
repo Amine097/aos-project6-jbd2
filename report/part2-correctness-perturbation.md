@@ -79,8 +79,13 @@ sudo scripts/run-xfstests.sh -x ~/xfstests-dev -k <vanilla|patched> -t 'generic/
 are skipped by xfstests itself and recorded as "not run" with their reason (for example the
 scratch-size requirements in [capacity-skips.txt](../results/correctness/xfstests/capacity-skips.txt)).
 
-**Results.** See [results/correctness/xfstests/](../results/correctness/xfstests/): vanilla 7.1
-and patched, the failure list of each, and the reason for every failure.
+**Results** ([details](../results/correctness/xfstests/README.md)). `quick` + `generic/455 457 470 482`:
+patched 401 executed, 4 failures; vanilla (same selection, later environment with `keyutils`) 409 executed,
+10 failures. Rerunning every test whose status differs, 3 times per kernel in the same environment, gives the
+same 10 failures on both kernels (fscrypt `add_key` in the guest, cgroup I/O accounting, and two 7.1
+behaviours: generic/794, 805). The single difference is one generic/455 failure on patched (1 in 126 runs);
+120 further runs per kernel, alternating kernels, all pass. The log-writes replay test generic/482 passes on
+both. These runs were made in a vng guest (4 vCPUs, 4 GiB) on a different machine from the one described above.
 
 ## Perturbation: capture on vs off
 
@@ -107,7 +112,32 @@ and the change of the medians. The `journal_head` grows by two pointers and a fl
 (136 B in the final build, [layout](../results/perturbation/journal-head-layout.txt)); each
 captured pre-image is one block, held at most until the buffer is logged, refiled or unfiled.
 
-**Results.** See `results/perturbation/<stamp>/summary.md`.
+**Results** ([summary](../results/perturbation/fsync_patched_vng20cpu_r15_20261213/summary.md),
+[per-run CSV](../results/perturbation/fsync_patched_vng20cpu_r15_20261213/runs.csv)). Measured on one machine,
+not the VMware VM above: vng/KVM guest with 20 vCPUs (i7-13650HX) and 2 GiB, patched kernel `d41f44f4e`,
+15 runs per frequency and mode. Median, with [min, max] over the 15 runs:
+
+| f | Metric | Capture off | Capture on | Change of median |
+|---:|---|---:|---:|---:|
+| 1 | fsync_bm wall time (s) | 7.27 [6.41, 7.79] | 7.13 [5.34, 8.35] | -1.9 % |
+| 1 | Commit duration, mean (µs) | 1,590 [1,410, 1,722] | 1,552 [1,173, 1,805] | -2.4 % |
+| 10 | fsync_bm wall time (s) | 9.02 [7.27, 10.2] | 9.54 [7.36, 10.1] | +5.7 % |
+| 10 | Commit duration, mean (µs) | 1,566 [1,292, 1,750] | 1,642 [1,324, 1,734] | +4.9 % |
+| 100 | fsync_bm wall time (s) | 13.4 [12.5, 14.3] | 13.8 [13.0, 15.5] | +2.7 % |
+| 100 | System CPU (s) | 4.11 [3.69, 4.34] | 4.21 [3.96, 5.23] | +2.4 % |
+| 100 | Commit duration, mean (µs) | 1,613 [1,531, 1,727] | 1,696 [1,616, 1,836] | +5.1 % |
+| 100 | Commit duration, p99 (µs) | 3,857 [3,606, 4,029] | 4,032 [3,859, 4,241] | +4.5 % |
+| 100 | Peak used-memory growth (KiB) | 62,792 [43,960, 96,876] | 85,104 [71,988, 136,568] | +35.5 % |
+| 100 | Pre-image copies | 0 | 215,013 | |
+
+The number of commits is 4,000 in every run, in both modes: capture does not change how fsyncs are batched.
+At f = 1 the difference is below the run-to-run spread. At f = 10 and 100 the medians move by +3 to +6 %
+(time, system CPU, commit duration), still inside the min-max ranges of the other mode, so the cost is small
+but not resolved more precisely at 15 runs. The clearest cost is memory: one 4 KiB pre-image per buffer that
+joins a transaction (215,000 copies at f = 100, about 54 per commit), held until the buffer is logged, which
+shows as tens of MiB of peak growth. A first series with 5 runs per mode
+([summary](../results/perturbation/fsync_patched_vng20cpu_20261213/summary.md)) was too noisy to conclude
+(f = 10 came out faster with capture on). The raw tracefs commit traces (76 MB) are not committed.
 
 ## Patch review
 

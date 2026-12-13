@@ -21,14 +21,14 @@ const DATA = {
       totals: {"runs": 5, "transactions": 4001, "meta_blocks": 218364, "desc_blocks": 4009, "revoke_blocks": 0, "commit_blocks": 4001, "known_blocks": 217283, "known_changed_bytes": 18563907, "known_runs": 5147200, "new_runs": 717641, "logged_bytes": 927229542, "needed_bytes": 22239696}
     },
     {
-      id: "varmail1", label: "varmail, 1 thread", fsyncs: null, workload_bytes: null,
-      source: null,
-      totals: null
+      id: "varmail1", label: "varmail, 1 thread", fsyncs: 7775, workload_bytes: 194223913,
+      source: "part2/finish: results/varmail1_patched_2cpu_rep1..5.txt (mean of 5 runs, vng 2 vCPUs); fsyncs = fsyncfile2+3 ops, workload = filebench write bytes incl. pre-allocation",
+      totals: {"runs": 5, "transactions": 7777, "meta_blocks": 46753, "desc_blocks": 7780, "revoke_blocks": 0, "commit_blocks": 7777, "known_blocks": 46703, "known_changed_bytes": 898501, "known_runs": 334555, "new_runs": 25508, "logged_bytes": 255220941, "needed_bytes": 1057728}
     },
     {
-      id: "varmail10", label: "varmail, 10 threads", fsyncs: null, workload_bytes: null,
-      source: null,
-      totals: null
+      id: "varmail10", label: "varmail, 10 threads", fsyncs: 4613, workload_bytes: 167215958,
+      source: "part2/finish: results/varmail10_patched_2cpu_rep1..5.txt (mean of 5 runs, vng 2 vCPUs); fsyncs = fsyncfile2+3 ops, workload = filebench write bytes incl. pre-allocation",
+      totals: {"runs": 5, "transactions": 926, "meta_blocks": 15964, "desc_blocks": 928, "revoke_blocks": 0, "commit_blocks": 926, "known_blocks": 15912, "known_changed_bytes": 640424, "known_runs": 223932, "new_runs": 26667, "logged_bytes": 72987443, "needed_bytes": 804921}
     },
     {
       id: "kernel", label: "kernel compilation", fsyncs: null, workload_bytes: null,
@@ -65,7 +65,7 @@ const DATA = {
   xfstests: {
     source: "patched-quick.log and vanilla-recheck.log (17 Nov 2026)",
     selected: 691, skipped: 290, failed: 4, failed_also_on_vanilla: 4,
-    // 4-5 Dec, same environment: aos-ext/results/SUMMARY-full.md (vanilla-full.log, *-diff3.log, stress455-*)
+    // 4-5 Dec, same environment: part2/finish results/correctness/xfstests/README.md (vanilla-full, *-diff3, stress455-*)
     vanilla_full: { selected: 692, skipped: 283, failed: 10, same_failures_both_kernels: 10 },
     crash455: { patched_runs: 126, patched_failed: 1, vanilla_runs: 128, vanilla_failed: 0 }
   },

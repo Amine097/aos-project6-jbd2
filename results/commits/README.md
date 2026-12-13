@@ -64,3 +64,15 @@ scripts/commit-stats.py --md fsync_f1:results/commits/fsync_f1_patched.commits.l
   updates), not the steady state.
 - Throughput varies a lot between varmail runs on this host (2,193 to 7,905 fsyncs in 60 s at 10 threads);
   the per-commit shape (fsyncs/commit, needed per commit, minimum ratio) is stable across runs.
+
+## Kernel compilation
+
+`bench/run_kcompile.sh`: untar linux-5.15.144, defconfig, `make -j8` (two toolchain fixes, see the script header), vng 8 vCPUs, 6 GiB, fresh 8 GiB fs per run, 13 Dec. fsyncs are not counted (the build issues almost none: commits come from the 5 s commit timer and from memory pressure). Workload bytes = `du -sb` of the tree after the build (sources + objects). The `wall_s` of run 3 (5712 s) is wrong: the guest clock jumped during the run, which took about 3 min like runs 1 and 2; the byte counts are not affected.
+
+| workload | fsyncs | commits | fsyncs/commit | logged/commit p10 p50 p90 max | needed/commit p10 p50 p90 max | workload/commit (mean) | logged total | needed total | workload total | logged/needed | logged/workload | needed/workload | min logged/needed per commit |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| kcompile_r1 | - | 40 | - | 434.2 KB / 806.9 KB / 11.0 MB / 16.5 MB | 16.8 KB / 29.5 KB / 818.5 KB / 2.1 MB | 42.1 MB | 100.8 MB | 6.9 MB | 1.7 GB | 15x | 0.06 | 0.0041 | 7.9x |
+| kcompile_r2 | - | 41 | - | 413.7 KB / 794.6 KB / 10.8 MB / 16.2 MB | 16.7 KB / 29.1 KB / 449.5 KB / 2.1 MB | 41.0 MB | 101.4 MB | 6.9 MB | 1.7 GB | 15x | 0.06 | 0.0041 | 7.8x |
+| kcompile_r3 | - | 43 | - | 340.0 KB / 782.3 KB / 10.7 MB / 16.1 MB | 16.8 KB / 25.6 KB / 494.2 KB / 2.1 MB | 39.1 MB | 101.1 MB | 6.9 MB | 1.7 GB | 15x | 0.06 | 0.0041 | 7.8x |
+
+A compile commit is large (median ~800 KB logged, ~29 KB needed) and the journal still writes about 15x the minimum; no commit logs less than 7.8x what it needs. The workload itself writes 1.68 GB of data, so the journal (101 MB) is about 6 % of it, and the minimum (6.9 MB) 0.4 %.

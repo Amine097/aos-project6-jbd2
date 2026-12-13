@@ -1,0 +1,213 @@
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #2 SMP PREEMPT_DYNAMIC Tue Nov 17 17:57:39 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/398        [failed, exit status 1]- output mismatch (see /home/ezzed/aos-ext/results/current/generic/398.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/aos-ext/results/current/generic/398.out.bad': Operation not permitted
+    --- /home/ezzed/aos-ext/xfstests/tests/generic/398.out	2026-11-17 17:11:36.804015438 +0100
+    +++ /home/ezzed/aos-ext/results/current/generic/398.out.bad	2026-11-17 17:58:24.000000000 +0100
+    @@ -1,41 +1,4 @@
+     QA output created by 398
+    -
+    -*** Link encrypted <= encrypted ***
+    -ln: failed to create hard link 'SCRATCH_MNT/edir2/efile1' => 'SCRATCH_MNT/edir1/efile1': Invalid cross-device link
+    -
+    -*** Rename encrypted => encrypted ***
+    -Invalid cross-device link
+    ...
+    (Run 'diff -u /home/ezzed/aos-ext/xfstests/tests/generic/398.out /home/ezzed/aos-ext/results/current/generic/398.out.bad'  to see the entire diff)
+generic/455         14s
+generic/482         23s
+generic/563        - output mismatch (see /home/ezzed/aos-ext/results/current/generic/563.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/aos-ext/results/current/generic/563.out.bad': Operation not permitted
+    --- /home/ezzed/aos-ext/xfstests/tests/generic/563.out	2026-11-17 17:11:36.812015435 +0100
+    +++ /home/ezzed/aos-ext/results/current/generic/563.out.bad	2026-11-17 17:59:04.000000000 +0100
+    @@ -4,11 +4,13 @@
+     write is in range
+     write -> read/write
+     read is in range
+    -write is in range
+    +write has value of 0
+    +write is NOT in range 15938355.2 .. 17616076.8
+     read is in range
+    ...
+    (Run 'diff -u /home/ezzed/aos-ext/xfstests/tests/generic/563.out /home/ezzed/aos-ext/results/current/generic/563.out.bad'  to see the entire diff)
+generic/794        [failed, exit status 1]- output mismatch (see /home/ezzed/aos-ext/results/current/generic/794.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/aos-ext/results/current/generic/794.out.bad': Operation not permitted
+    --- /home/ezzed/aos-ext/xfstests/tests/generic/794.out	2026-11-17 17:11:36.824015432 +0100
+    +++ /home/ezzed/aos-ext/results/current/generic/794.out.bad	2026-11-17 17:59:06.000000000 +0100
+    @@ -1,4 +1,4 @@
+     QA output created by 794
+     append_write
+    -truncate_up
+    -fallocate
+    +append_write: file size rolled back after shutdown+remount: 4080 != 8192
+    +(see /home/ezzed/aos-ext/results/current/generic/794.full for details)
+    ...
+    (Run 'diff -u /home/ezzed/aos-ext/xfstests/tests/generic/794.out /home/ezzed/aos-ext/results/current/generic/794.out.bad'  to see the entire diff)
+generic/805        [failed, exit status 1]- output mismatch (see /home/ezzed/aos-ext/results/current/generic/805.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/aos-ext/results/current/generic/805.out.bad': Operation not permitted
+    --- /home/ezzed/aos-ext/xfstests/tests/generic/805.out	2026-11-17 17:11:36.824015432 +0100
+    +++ /home/ezzed/aos-ext/results/current/generic/805.out.bad	2026-11-17 17:59:07.000000000 +0100
+    @@ -1,2 +1,6 @@
+     QA output created by 805
+     Silence is golden
+    +mount: /mnt/scratch: /dev/mapper/805-test already mounted or mount point busy.
+    +       dmesg(1) may have more information after failed mount system call.
+    +failed to mount dm device after nested freeze/thaw
+    +(see /home/ezzed/aos-ext/results/current/generic/805.full for details)
+    ...
+    (Run 'diff -u /home/ezzed/aos-ext/xfstests/tests/generic/805.out /home/ezzed/aos-ext/results/current/generic/805.out.bad'  to see the entire diff)
+
+HINT: You _MAY_ be missing kernel fix:
+      fe967191e585 fs: don't return -EINVAL for successful nested thaw
+
+check: possible mount failures (see /home/ezzed/aos-ext/results/current/generic/805.mountfail)
+mv: failed to preserve ownership for '/home/ezzed/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/398 generic/455 generic/482 generic/563 generic/794 generic/805
+Failures: generic/398 generic/563 generic/794 generic/805
+Failed 4 of 6 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #2 SMP PREEMPT_DYNAMIC Tue Nov 17 17:57:39 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/398        [failed, exit status 1]- output mismatch (see /home/ezzed/aos-ext/results/current/generic/398.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/aos-ext/results/current/generic/398.out.bad': Operation not permitted
+    --- /home/ezzed/aos-ext/xfstests/tests/generic/398.out	2026-11-17 17:11:36.804015438 +0100
+    +++ /home/ezzed/aos-ext/results/current/generic/398.out.bad	2026-11-17 17:59:09.000000000 +0100
+    @@ -1,41 +1,4 @@
+     QA output created by 398
+    -
+    -*** Link encrypted <= encrypted ***
+    -ln: failed to create hard link 'SCRATCH_MNT/edir2/efile1' => 'SCRATCH_MNT/edir1/efile1': Invalid cross-device link
+    -
+    -*** Rename encrypted => encrypted ***
+    -Invalid cross-device link
+    ...
+    (Run 'diff -u /home/ezzed/aos-ext/xfstests/tests/generic/398.out /home/ezzed/aos-ext/results/current/generic/398.out.bad'  to see the entire diff)
+generic/455  14s ...  10s
+generic/482  23s ...  26s
+generic/563        - output mismatch (see /home/ezzed/aos-ext/results/current/generic/563.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/aos-ext/results/current/generic/563.out.bad': Operation not permitted
+    --- /home/ezzed/aos-ext/xfstests/tests/generic/563.out	2026-11-17 17:11:36.812015435 +0100
+    +++ /home/ezzed/aos-ext/results/current/generic/563.out.bad	2026-11-17 17:59:49.000000000 +0100
+    @@ -4,11 +4,13 @@
+     write is in range
+     write -> read/write
+     read is in range
+    -write is in range
+    +write has value of 0
+    +write is NOT in range 15938355.2 .. 17616076.8
+     read is in range
+    ...
+    (Run 'diff -u /home/ezzed/aos-ext/xfstests/tests/generic/563.out /home/ezzed/aos-ext/results/current/generic/563.out.bad'  to see the entire diff)
+generic/794        [failed, exit status 1]- output mismatch (see /home/ezzed/aos-ext/results/current/generic/794.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/aos-ext/results/current/generic/794.out.bad': Operation not permitted
+    --- /home/ezzed/aos-ext/xfstests/tests/generic/794.out	2026-11-17 17:11:36.824015432 +0100
+    +++ /home/ezzed/aos-ext/results/current/generic/794.out.bad	2026-11-17 17:59:51.000000000 +0100
+    @@ -1,4 +1,4 @@
+     QA output created by 794
+     append_write
+    -truncate_up
+    -fallocate
+    +append_write: file size rolled back after shutdown+remount: 4080 != 8192
+    +(see /home/ezzed/aos-ext/results/current/generic/794.full for details)
+    ...
+    (Run 'diff -u /home/ezzed/aos-ext/xfstests/tests/generic/794.out /home/ezzed/aos-ext/results/current/generic/794.out.bad'  to see the entire diff)
+generic/805        [failed, exit status 1]- output mismatch (see /home/ezzed/aos-ext/results/current/generic/805.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/aos-ext/results/current/generic/805.out.bad': Operation not permitted
+    --- /home/ezzed/aos-ext/xfstests/tests/generic/805.out	2026-11-17 17:11:36.824015432 +0100
+    +++ /home/ezzed/aos-ext/results/current/generic/805.out.bad	2026-11-17 17:59:54.000000000 +0100
+    @@ -1,2 +1,6 @@
+     QA output created by 805
+     Silence is golden
+    +mount: /mnt/scratch: /dev/mapper/805-test already mounted or mount point busy.
+    +       dmesg(1) may have more information after failed mount system call.
+    +failed to mount dm device after nested freeze/thaw
+    +(see /home/ezzed/aos-ext/results/current/generic/805.full for details)
+    ...
+    (Run 'diff -u /home/ezzed/aos-ext/xfstests/tests/generic/805.out /home/ezzed/aos-ext/results/current/generic/805.out.bad'  to see the entire diff)
+
+HINT: You _MAY_ be missing kernel fix:
+      fe967191e585 fs: don't return -EINVAL for successful nested thaw
+
+check: possible mount failures (see /home/ezzed/aos-ext/results/current/generic/805.mountfail)
+mv: failed to preserve ownership for '/home/ezzed/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/398 generic/455 generic/482 generic/563 generic/794 generic/805
+Failures: generic/398 generic/563 generic/794 generic/805
+Failed 4 of 6 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #2 SMP PREEMPT_DYNAMIC Tue Nov 17 17:57:39 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/398        [failed, exit status 1]- output mismatch (see /home/ezzed/aos-ext/results/current/generic/398.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/aos-ext/results/current/generic/398.out.bad': Operation not permitted
+    --- /home/ezzed/aos-ext/xfstests/tests/generic/398.out	2026-11-17 17:11:36.804015438 +0100
+    +++ /home/ezzed/aos-ext/results/current/generic/398.out.bad	2026-11-17 17:59:56.000000000 +0100
+    @@ -1,41 +1,4 @@
+     QA output created by 398
+    -
+    -*** Link encrypted <= encrypted ***
+    -ln: failed to create hard link 'SCRATCH_MNT/edir2/efile1' => 'SCRATCH_MNT/edir1/efile1': Invalid cross-device link
+    -
+    -*** Rename encrypted => encrypted ***
+    -Invalid cross-device link
+    ...
+    (Run 'diff -u /home/ezzed/aos-ext/xfstests/tests/generic/398.out /home/ezzed/aos-ext/results/current/generic/398.out.bad'  to see the entire diff)
+generic/455  10s ...  10s
+generic/482  26s ...  24s
+generic/563        - output mismatch (see /home/ezzed/aos-ext/results/current/generic/563.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/aos-ext/results/current/generic/563.out.bad': Operation not permitted
+    --- /home/ezzed/aos-ext/xfstests/tests/generic/563.out	2026-11-17 17:11:36.812015435 +0100
+    +++ /home/ezzed/aos-ext/results/current/generic/563.out.bad	2026-11-17 18:00:35.000000000 +0100
+    @@ -4,11 +4,13 @@
+     write is in range
+     write -> read/write
+     read is in range
+    -write is in range
+    +write has value of 0
+    +write is NOT in range 15938355.2 .. 17616076.8
+     read is in range
+    ...
+    (Run 'diff -u /home/ezzed/aos-ext/xfstests/tests/generic/563.out /home/ezzed/aos-ext/results/current/generic/563.out.bad'  to see the entire diff)
+generic/794        [failed, exit status 1]- output mismatch (see /home/ezzed/aos-ext/results/current/generic/794.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/aos-ext/results/current/generic/794.out.bad': Operation not permitted
+    --- /home/ezzed/aos-ext/xfstests/tests/generic/794.out	2026-11-17 17:11:36.824015432 +0100
+    +++ /home/ezzed/aos-ext/results/current/generic/794.out.bad	2026-11-17 18:00:37.000000000 +0100
+    @@ -1,4 +1,4 @@
+     QA output created by 794
+     append_write
+    -truncate_up
+    -fallocate
+    +append_write: file size rolled back after shutdown+remount: 4080 != 8192
+    +(see /home/ezzed/aos-ext/results/current/generic/794.full for details)
+    ...
+    (Run 'diff -u /home/ezzed/aos-ext/xfstests/tests/generic/794.out /home/ezzed/aos-ext/results/current/generic/794.out.bad'  to see the entire diff)
+generic/805        [failed, exit status 1]- output mismatch (see /home/ezzed/aos-ext/results/current/generic/805.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/aos-ext/results/current/generic/805.out.bad': Operation not permitted
+    --- /home/ezzed/aos-ext/xfstests/tests/generic/805.out	2026-11-17 17:11:36.824015432 +0100
+    +++ /home/ezzed/aos-ext/results/current/generic/805.out.bad	2026-11-17 18:00:38.000000000 +0100
+    @@ -1,2 +1,6 @@
+     QA output created by 805
+     Silence is golden
+    +mount: /mnt/scratch: /dev/mapper/805-test already mounted or mount point busy.
+    +       dmesg(1) may have more information after failed mount system call.
+    +failed to mount dm device after nested freeze/thaw
+    +(see /home/ezzed/aos-ext/results/current/generic/805.full for details)
+    ...
+    (Run 'diff -u /home/ezzed/aos-ext/xfstests/tests/generic/805.out /home/ezzed/aos-ext/results/current/generic/805.out.bad'  to see the entire diff)
+
+HINT: You _MAY_ be missing kernel fix:
+      fe967191e585 fs: don't return -EINVAL for successful nested thaw
+
+check: possible mount failures (see /home/ezzed/aos-ext/results/current/generic/805.mountfail)
+mv: failed to preserve ownership for '/home/ezzed/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/398 generic/455 generic/482 generic/563 generic/794 generic/805
+Failures: generic/398 generic/563 generic/794 generic/805
+Failed 4 of 6 tests
+

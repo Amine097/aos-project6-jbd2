@@ -1,0 +1,8 @@
+2026-12-04T15:13:04+01:00
+Linux version 7.1.0-xfs+ (ezzed@Amine) (gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #4 SMP PREEMPT_DYNAMIC Fri Dec  4 15:12:03 CET 2026
+jbd2 proc:
+info
+jbd2 params:
+jbd2_debug
+no delta_stats
+0

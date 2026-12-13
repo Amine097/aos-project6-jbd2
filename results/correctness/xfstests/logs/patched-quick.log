@@ -1,0 +1,757 @@
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Tue Nov 17 17:15:27 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+ext4/001            4s
+ext4/003            1s
+ext4/005            1s
+ext4/020            2s
+ext4/021            11s
+ext4/022            5s
+ext4/023            4s
+ext4/024           [not run] keyctl utility required, skipped this test
+ext4/025            1s
+ext4/026            2s
+ext4/027            2s
+ext4/028            4s
+ext4/029           [not run] This test requires a valid $SCRATCH_LOGDEV
+ext4/030           [not run] mount /dev/vdb with dax failed
+ext4/031           [not run] mount /dev/vdb with dax failed
+ext4/032            12s
+ext4/034            2s
+ext4/035            1s
+ext4/036            1s
+ext4/037            1s
+ext4/038            3s
+ext4/042            2s
+ext4/043            1s
+ext4/044            4s
+ext4/046            23s
+ext4/047           [not run] mount /dev/vdb with dax=always failed
+ext4/048            12s
+ext4/049            7s
+ext4/050            1s
+ext4/051            2s
+ext4/052            6s
+ext4/054            5s
+ext4/056            2s
+ext4/058            2s
+ext4/059            1s
+ext4/060           [not run] scratch device size too small, 8388608 < 9437184
+ext4/271            2s
+ext4/306            2s
+ext4/308            13s
+generic/001         13s
+generic/002         1s
+generic/003         11s
+generic/004         2s
+generic/005         1s
+generic/006         1s
+generic/007         1s
+generic/008         2s
+generic/009         3s
+generic/011         1s
+generic/012         2s
+generic/013         6s
+generic/014         1s
+generic/015         2s
+generic/016         2s
+generic/018         3s
+generic/020         3s
+generic/021         2s
+generic/022         2s
+generic/023         2s
+generic/024         2s
+generic/025         2s
+generic/026        [not run] ext4 does not define maximum ACL count
+generic/028         6s
+generic/029         1s
+generic/030         1s
+generic/031         1s
+generic/032         31s
+generic/033         1s
+generic/034         1s
+generic/035         2s
+generic/037         11s
+generic/039         1s
+generic/040         16s
+generic/041         19s
+generic/042         2s
+generic/050         2s
+generic/052         1s
+generic/053         2s
+generic/056         2s
+generic/057         1s
+generic/058         2s
+generic/059         3s
+generic/060         2s
+generic/061         3s
+generic/062         4s
+generic/063         2s
+generic/064         6s
+generic/065         3s
+generic/066         2s
+generic/067         3s
+generic/069         2s
+generic/070         3s
+generic/071         1s
+generic/073         2s
+generic/075         9s
+generic/076         3s
+generic/078         3s
+generic/079         1s
+generic/080         4s
+generic/081        [not run] lvm utility required, skipped this test
+generic/082         2s
+generic/084         6s
+generic/086         1s
+generic/087         2s
+generic/088         1s
+generic/090         2s
+generic/091         4s
+generic/092         2s
+generic/094         6s
+generic/095         4s
+generic/096         1s
+generic/097         2s
+generic/098         2s
+generic/099         3s
+generic/101         3s
+generic/103         3s
+generic/104         2s
+generic/105         2s
+generic/106         2s
+generic/107         2s
+generic/108        [not run] scsi_debug module not found
+generic/110        [not run] Reflink not supported by test filesystem type: ext4
+generic/111        [not run] Reflink not supported by test filesystem type: ext4
+generic/112         11s
+generic/113         5s
+generic/114         3s
+generic/115        [not run] Reflink not supported by test filesystem type: ext4
+generic/116        [not run] Reflink not supported by test filesystem type: ext4
+generic/117         3s
+generic/118        [not run] Reflink not supported by test filesystem type: ext4
+generic/119        [not run] Reflink not supported by test filesystem type: ext4
+generic/120         16s
+generic/121        [not run] Dedupe not supported by test filesystem type: ext4
+generic/122        [not run] Dedupe not supported by test filesystem type: ext4
+generic/123        [not run] fsgqa user not defined.
+generic/124         6s
+generic/126         2s
+generic/128        [not run] fsgqa user not defined.
+generic/129         2s
+generic/130         4s
+generic/131         2s
+generic/134        [not run] Reflink not supported by test filesystem type: ext4
+generic/135         1s
+generic/136        [not run] Dedupe not supported by test filesystem type: ext4
+generic/138        [not run] Reflink not supported by test filesystem type: ext4
+generic/139        [not run] Reflink not supported by test filesystem type: ext4
+generic/140        [not run] Reflink not supported by test filesystem type: ext4
+generic/141         2s
+generic/142        [not run] Reflink not supported by test filesystem type: ext4
+generic/143        [not run] Reflink not supported by test filesystem type: ext4
+generic/144        [not run] Reflink not supported by test filesystem type: ext4
+generic/145        [not run] Reflink not supported by test filesystem type: ext4
+generic/146        [not run] Reflink not supported by test filesystem type: ext4
+generic/147        [not run] Reflink not supported by test filesystem type: ext4
+generic/148        [not run] Reflink not supported by test filesystem type: ext4
+generic/149        [not run] Reflink not supported by test filesystem type: ext4
+generic/150        [not run] Reflink not supported by test filesystem type: ext4
+generic/151        [not run] Reflink not supported by test filesystem type: ext4
+generic/152        [not run] Reflink not supported by test filesystem type: ext4
+generic/153        [not run] Reflink not supported by test filesystem type: ext4
+generic/154        [not run] Reflink not supported by test filesystem type: ext4
+generic/155        [not run] Reflink not supported by test filesystem type: ext4
+generic/156        [not run] Reflink not supported by test filesystem type: ext4
+generic/157        [not run] Reflink not supported by test filesystem type: ext4
+generic/158        [not run] Dedupe not supported by test filesystem type: ext4
+generic/159        [not run] Reflink not supported by test filesystem type: ext4
+generic/160        [not run] Dedupe not supported by test filesystem type: ext4
+generic/161        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/162        [not run] Dedupe not supported by scratch filesystem type: ext4
+generic/163        [not run] Dedupe not supported by scratch filesystem type: ext4
+generic/169         2s
+generic/171        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/172        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/173        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/174        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/177         2s
+generic/178        [not run] Reflink not supported by test filesystem type: ext4
+generic/179        [not run] Reflink not supported by test filesystem type: ext4
+generic/180        [not run] Reflink not supported by test filesystem type: ext4
+generic/181        [not run] Reflink not supported by test filesystem type: ext4
+generic/182        [not run] Dedupe not supported by test filesystem type: ext4
+generic/183        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/184         1s
+generic/185        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/188        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/189        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/190        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/191        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/193        [not run] fsgqa user not defined.
+generic/194        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/195        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/196        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/197        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/198         2s
+generic/199        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/200        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/201        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/202        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/203        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/205        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/206        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/207         1s
+generic/210         1s
+generic/211         2s
+generic/212         1s
+generic/213         1s
+generic/214         1s
+generic/215         3s
+generic/216        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/217        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/218        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/219        [not run] fsgqa user not defined.
+generic/220        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/221         2s
+generic/222        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/223         8s
+generic/225         5s
+generic/227        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/228         1s
+generic/229        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/230        [not run] fsgqa user not defined.
+generic/235        [not run] fsgqa user not defined.
+generic/236         2s
+generic/237         1s
+generic/238        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/240         1s
+generic/244         10s
+generic/245         1s
+generic/246         1s
+generic/247         12s
+generic/248         1s
+generic/249         1s
+generic/250         3s
+generic/252         2s
+generic/253        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/254        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/255         4s
+generic/256        [not run] fsgqa user not defined.
+generic/257         3s
+generic/258         1s
+generic/259        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/260         2s
+generic/261        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/262        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/263         5s
+generic/264        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/265        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/266        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/267        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/268        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/271        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/272        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/276        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/277         3s
+generic/278        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/279        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/281        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/282        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/283        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/284        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/286         3s
+generic/287        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/288         2s
+generic/289        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/290        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/291        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/292        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/293        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/294         1s
+generic/295        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/296        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/301        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/302        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/303        [not run] Reflink not supported by test filesystem type: ext4
+generic/304        [not run] Dedupe not supported by test filesystem type: ext4
+generic/305        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/306         1s
+generic/307         3s
+generic/308         1s
+generic/309         2s
+generic/312         1s
+generic/313         5s
+generic/314        [not run] fsgqa user not defined.
+generic/315         1s
+generic/316         2s
+generic/317        [not run] fsgqa user not defined.
+generic/318         1s
+generic/319         1s
+generic/321         2s
+generic/322         2s
+generic/324         40s
+generic/325         1s
+generic/326        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/327        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/328        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/329        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/330        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/331        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/332        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/335         2s
+generic/336         2s
+generic/337         2s
+generic/338         2s
+generic/341         3s
+generic/342         2s
+generic/343         3s
+generic/346         2s
+generic/347         90s
+generic/348         2s
+generic/353        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/355        [not run] fsgqa user not defined.
+generic/356        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/357        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/358        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/359        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/360         1s
+generic/361         3s
+generic/362         1s
+generic/364         12s
+generic/366         22s
+generic/367        [not run] this test requires extsize support on the filesystem
+generic/368        [not run] /dev/vdb doesn't support hardware-wrapped inline encryption keys
+generic/369        [not run] /dev/vdb doesn't support hardware-wrapped inline encryption keys
+generic/370        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/371         6s
+generic/372        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/373        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/374        [not run] Dedupe not supported by scratch filesystem type: ext4
+generic/375         1s
+generic/376         3s
+generic/377         1s
+generic/378        [not run] fsgqa user not defined.
+generic/379         4s
+generic/380         18s
+generic/381        [not run] 123456-fsgqa user not defined.
+generic/382        [not run] fsgqa user not defined.
+generic/383         1s
+generic/384         2s
+generic/385         11s
+generic/386         1s
+generic/389         2s
+generic/391         14s
+generic/392         5s
+generic/393         1s
+generic/394         1s
+generic/395        [not run] fsgqa user not defined.
+generic/396         2s
+generic/397        [not run] keyctl utility required, skipped this test
+generic/398        [failed, exit status 1]- output mismatch (see /home/ezzed/aos-ext/results/current/generic/398.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/aos-ext/results/current/generic/398.out.bad': Operation not permitted
+    --- /home/ezzed/aos-ext/xfstests/tests/generic/398.out	2026-11-17 17:11:36.804015438 +0100
+    +++ /home/ezzed/aos-ext/results/current/generic/398.out.bad	2026-11-17 17:37:38.000000000 +0100
+    @@ -1,41 +1,4 @@
+     QA output created by 398
+    -
+    -*** Link encrypted <= encrypted ***
+    -ln: failed to create hard link 'SCRATCH_MNT/edir2/efile1' => 'SCRATCH_MNT/edir1/efile1': Invalid cross-device link
+    -
+    -*** Rename encrypted => encrypted ***
+    -Invalid cross-device link
+    ...
+    (Run 'diff -u /home/ezzed/aos-ext/xfstests/tests/generic/398.out /home/ezzed/aos-ext/results/current/generic/398.out.bad'  to see the entire diff)
+generic/400         2s
+generic/401         1s
+generic/402         2s
+generic/403         2s
+generic/404         34s
+generic/406         2s
+generic/407        [not run] Reflink not supported by test filesystem type: ext4
+generic/408        [not run] Dedupe not supported by test filesystem type: ext4
+generic/409         13s
+generic/410         26s
+generic/411         2s
+generic/412         1s
+generic/413        [not run] mount /dev/vdb with dax failed
+generic/414        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/417         12s
+generic/419        [not run] keyctl utility required, skipped this test
+generic/420         2s
+generic/421        [not run] keyctl utility required, skipped this test
+generic/422         2s
+generic/423         2s
+generic/424         2s
+generic/425         2s
+generic/426         2s
+generic/427         3s
+generic/428         1s
+generic/430         2s
+generic/431         2s
+generic/432         1s
+generic/433         1s
+generic/434         2s
+generic/436         1s
+generic/437         2s
+generic/439         2s
+generic/440        [not run] keyctl utility required, skipped this test
+generic/441         3s
+generic/443         2s
+generic/444         1s
+generic/445         2s
+generic/446         20s
+generic/448         1s
+generic/449         13s
+generic/450         2s
+generic/451         31s
+generic/452         2s
+generic/453         4s
+generic/454         4s
+generic/456         2s
+generic/457        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/458        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/460         3s
+generic/462        [not run] mount /dev/vdb with dax failed
+generic/463        [not run] Reflink not supported by test filesystem type: ext4
+generic/465         3s
+generic/466         3s
+generic/467         2s
+generic/468         5s
+generic/469         2s
+generic/470        [not run] /dev/mapper/logwrites-test ext4 does not support -o dax
+generic/471         2s
+generic/472         2s
+generic/474         2s
+generic/477         2s
+generic/478         18s
+generic/479         4s
+generic/480         2s
+generic/481         2s
+generic/482         32s
+generic/483         15s
+generic/484         2s
+generic/485         3s
+generic/486         2s
+generic/487        [not run] This test requires a valid $SCRATCH_LOGDEV
+generic/488         1s
+generic/489         2s
+generic/490         1s
+generic/491         2s
+generic/492         2s
+generic/493        [not run] Dedupe not supported by scratch filesystem type: ext4
+generic/494         2s
+generic/495         2s
+generic/496         8s
+generic/497         2s
+generic/498         3s
+generic/499         2s
+generic/501        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/502         3s
+generic/503         6s
+generic/504         1s
+generic/505         2s
+generic/506         2s
+generic/507         5s
+generic/508         3s
+generic/509         2s
+generic/510         2s
+generic/511         1s
+generic/512         3s
+generic/513        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/514        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/515        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/516        [not run] Dedupe not supported by test filesystem type: ext4
+generic/517        [not run] Dedupe not supported by scratch filesystem type: ext4
+generic/518        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/519         2s
+generic/520         22s
+generic/523         2s
+generic/524         5s
+generic/525        [not run] filesystem does not support huge file size
+generic/526         2s
+generic/527         2s
+generic/528         1s
+generic/529         2s
+generic/530         3s
+generic/531         4s
+generic/532         1s
+generic/533         2s
+generic/534         1s
+generic/535         2s
+generic/536         1s
+generic/537         1s
+generic/538         1s
+generic/539         1s
+generic/540        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/541        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/542        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/543        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/544        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/545         1s
+generic/546        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/547         2s
+generic/548        [not run] keyctl utility required, skipped this test
+generic/549        [not run] keyctl utility required, skipped this test
+generic/550        [not run] keyctl utility required, skipped this test
+generic/552         2s
+generic/553         1s
+generic/554         1s
+generic/555         1s
+generic/556        [not run] ext4 does not support casefold feature
+generic/557         2s
+generic/563        - output mismatch (see /home/ezzed/aos-ext/results/current/generic/563.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/aos-ext/results/current/generic/563.out.bad': Operation not permitted
+    --- /home/ezzed/aos-ext/xfstests/tests/generic/563.out	2026-11-17 17:11:36.812015435 +0100
+    +++ /home/ezzed/aos-ext/results/current/generic/563.out.bad	2026-11-17 17:45:55.000000000 +0100
+    @@ -4,11 +4,13 @@
+     write is in range
+     write -> read/write
+     read is in range
+    -write is in range
+    +write has value of 0
+    +write is NOT in range 15938355.2 .. 17616076.8
+     read is in range
+    ...
+    (Run 'diff -u /home/ezzed/aos-ext/xfstests/tests/generic/563.out /home/ezzed/aos-ext/results/current/generic/563.out.bad'  to see the entire diff)
+generic/564         1s
+generic/565        [not run] ext4 does not support cross-device copy_file_range
+generic/566        [not run] fsgqa user not defined.
+generic/567         1s
+generic/568         1s
+generic/569         2s
+generic/570        [not run] userspace hibernation to swap is enabled
+generic/571         7s
+generic/572        [not run] fsverity utility required, skipped this test
+generic/573        [not run] fsverity utility required, skipped this test
+generic/574        [not run] fsverity utility required, skipped this test
+generic/575        [not run] fsverity utility required, skipped this test
+generic/576        [not run] fsverity utility required, skipped this test
+generic/577        [not run] fsverity utility required, skipped this test
+generic/578        [not run] Reflink not supported by test filesystem type: ext4
+generic/580         3s
+generic/581        [not run] fsgqa user not defined.
+generic/582         6s
+generic/583        [not run] encryption policy '-c 5 -n 6 -v 2 -f 0' is unusable; probably missing kernel crypto API support
+generic/584        [not run] encryption policy '-c 9 -n 9 -v 2 -f 0' is unusable; probably missing kernel crypto API support
+generic/586         3s
+generic/587        [not run] fsgqa user not defined.
+generic/588        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/591         1s
+generic/592         6s
+generic/593        [not run] keyctl utility required, skipped this test
+generic/594         2s
+generic/595        [not run] keyctl utility required, skipped this test
+generic/596        [not run] accton utility required, skipped this test
+generic/597        [not run] fsgqa2 user not defined.
+generic/598        [not run] fsgqa2 user not defined.
+generic/599         1s
+generic/600        [not run] fsgqa user not defined.
+generic/601        [not run] fsgqa user not defined.
+generic/602         5s
+generic/603        [not run] fsgqa user not defined.
+generic/604         7s
+generic/605        [not run] mount /dev/vdb with dax=always failed
+generic/606        [not run] mount /dev/vdb with dax=always failed
+generic/607         2s
+generic/608        [not run] mount /dev/vdb with dax=always failed
+generic/609         1s
+generic/610         2s
+generic/611         1s
+generic/612        [not run] Reflink not supported by test filesystem type: ext4
+generic/613         12s
+generic/614         2s
+generic/615         57s
+generic/618         1s
+generic/620         4s
+generic/621         7s
+generic/623         1s
+generic/624        [not run] fsverity utility required, skipped this test
+generic/625        [not run] fsverity utility required, skipped this test
+generic/626         6s
+generic/628        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/629         3s
+generic/630        [not run] Dedupe not supported by scratch filesystem type: ext4
+generic/632         1s
+generic/633         1s
+generic/634         2s
+generic/635         2s
+generic/636         1s
+generic/637         2s
+generic/638         1s
+generic/639         1s
+generic/640         2s
+generic/641         1s
+generic/644         1s
+generic/645         1s
+generic/646         1s
+generic/647         1s
+generic/651        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/652        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/653        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/654        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/655        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/657        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/658        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/659        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/660        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/661        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/662        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/663        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/664        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/665        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/666        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/667        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/668        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/669        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/673        [not run] fsgqa user not defined.
+generic/674        [not run] fsgqa user not defined.
+generic/675        [not run] fsgqa user not defined.
+generic/676         2s
+generic/677         2s
+generic/678         2s
+generic/679         2s
+generic/680        [not run] fsgqa user not defined.
+generic/681        [not run] fsgqa user not defined.
+generic/682        [not run] fsgqa user not defined.
+generic/683        [not run] fsgqa user not defined.
+generic/684        [not run] fsgqa user not defined.
+generic/685        [not run] fsgqa user not defined.
+generic/686        [not run] fsgqa user not defined.
+generic/687        [not run] fsgqa user not defined.
+generic/688        [not run] fsgqa user not defined.
+generic/689        [not run] fsgqa user not defined.
+generic/690         2s
+generic/692        [not run] fsverity utility required, skipped this test
+generic/693        [not run] encryption policy '-c 1 -n 10 -v 2 -f 0' is unusable; probably missing kernel crypto API support
+generic/695         2s
+generic/696         1s
+generic/697         1s
+generic/698        [not run] fsgqa2 user not defined.
+generic/699        [not run] fsgqa2 user not defined.
+generic/700        [not run] Require selinux to be enabled
+generic/702        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/703         13s
+generic/704        [not run] scsi_debug module not found
+generic/706         1s
+generic/708         1s
+generic/709        [not run] xfs_io exchangerange  not supported on ext4
+generic/710        [not run] xfs_io exchangerange  not supported on ext4
+generic/711        [not run] xfs_io swapext  not supported on ext4
+generic/712        [not run] xfs_io exchangerange  not supported on ext4
+generic/713        [not run] xfs_io exchangerange  -s 64k -l 64k not supported on ext4
+generic/714        [not run] xfs_io exchangerange  not supported on ext4
+generic/715        [not run] xfs_io exchangerange  -s 64k -l 64k not supported on ext4
+generic/716        [not run] xfs_io exchangerange  not supported on ext4
+generic/717        [not run] xfs_io exchangerange  not supported on ext4
+generic/718        [not run] xfs_io exchangerange  not supported on ext4
+generic/719        [not run] xfs_io exchangerange  not supported on ext4
+generic/720        [not run] xfs_io exchangerange  not supported on ext4
+generic/721        [not run] xfs_io startupdate  not supported on ext4
+generic/722        [not run] xfs_io exchangerange  not supported on ext4
+generic/723        [not run] xfs_io exchangerange  not supported on ext4
+generic/724        [not run] xfs_io exchangerange  not supported on ext4
+generic/725        [not run] xfs_io exchangerange  not supported on ext4
+generic/726        [not run] fsgqa user not defined.
+generic/727        [not run] fsgqa user not defined.
+generic/728         5s
+generic/729         1s
+generic/730        [not run] scsi_debug module not found
+generic/731        [not run] scsi_debug module not found
+generic/732         1s
+generic/734        [not run] Reflink not supported by test filesystem type: ext4
+generic/735         1s
+generic/736         2s
+generic/737         3s
+generic/738         36s
+generic/739         11s
+generic/740        [not run] not suitable for this filesystem type: ext4
+generic/741         2s
+generic/742         1s
+generic/745        [not run] Requires support for > 1000 xattrs
+generic/748         179s
+generic/749         6s
+generic/752        [not run] xfs_io exchangerange  not supported on ext4
+generic/755         2s
+generic/756         1s
+generic/757         45s
+generic/758         2s
+generic/759        [not run] system doesn't support transparent hugepages
+generic/760        [not run] system doesn't support transparent hugepages
+generic/761         3s
+generic/763         1s
+generic/764         2s
+generic/765        [not run] write atomic not supported by this block device
+generic/766        [not run] This test requires a valid $SCRATCH_LOGDEV
+generic/767        [not run] scsi_debug module not found
+generic/768        [not run] xfs_io pwrite doesn't support -A
+generic/769        [not run] xfs_io pwrite doesn't support -A
+generic/770        [not run] xfs_io pwrite doesn't support -A
+generic/771         1s
+generic/775        [not run] multi-block atomic writes not supported by this filesystem
+generic/776        [not run] write atomic not supported by this block device
+generic/777         2s
+generic/779         1s
+generic/780        [not run] file_getattr not supported for special files on ext4
+generic/781        [not run] scratch device too small, 8388608 < 16777216
+generic/782         2s
+generic/783        [not run] ext4 does not support casefold feature
+generic/784         1s
+generic/785         1s
+generic/786         2s
+generic/787         7s
+generic/788        [not run] fsverity utility required, skipped this test
+generic/789         2s
+generic/790         2s
+generic/791        [not run] fanotify too old
+generic/792         2s
+generic/793        [not run] scratch device too small, 8388608 < 16777216
+generic/794        [failed, exit status 1]- output mismatch (see /home/ezzed/aos-ext/results/current/generic/794.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/aos-ext/results/current/generic/794.out.bad': Operation not permitted
+    --- /home/ezzed/aos-ext/xfstests/tests/generic/794.out	2026-11-17 17:11:36.824015432 +0100
+    +++ /home/ezzed/aos-ext/results/current/generic/794.out.bad	2026-11-17 17:56:24.000000000 +0100
+    @@ -1,4 +1,4 @@
+     QA output created by 794
+     append_write
+    -truncate_up
+    -fallocate
+    +append_write: file size rolled back after shutdown+remount: 4080 != 8192
+    +(see /home/ezzed/aos-ext/results/current/generic/794.full for details)
+    ...
+    (Run 'diff -u /home/ezzed/aos-ext/xfstests/tests/generic/794.out /home/ezzed/aos-ext/results/current/generic/794.out.bad'  to see the entire diff)
+generic/796         2s
+generic/797         2s
+generic/798         1s
+generic/799         2s
+generic/801        [not run] xfs_io fwzero  failed (old kernel/wrong fs?)
+generic/802        [not run] Reflink not supported by scratch filesystem type: ext4
+generic/805        [failed, exit status 1]- output mismatch (see /home/ezzed/aos-ext/results/current/generic/805.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/aos-ext/results/current/generic/805.out.bad': Operation not permitted
+    --- /home/ezzed/aos-ext/xfstests/tests/generic/805.out	2026-11-17 17:11:36.824015432 +0100
+    +++ /home/ezzed/aos-ext/results/current/generic/805.out.bad	2026-11-17 17:56:37.000000000 +0100
+    @@ -1,2 +1,6 @@
+     QA output created by 805
+     Silence is golden
+    +mount: /mnt/scratch: /dev/mapper/805-test already mounted or mount point busy.
+    +       dmesg(1) may have more information after failed mount system call.
+    +failed to mount dm device after nested freeze/thaw
+    +(see /home/ezzed/aos-ext/results/current/generic/805.full for details)
+    ...
+    (Run 'diff -u /home/ezzed/aos-ext/xfstests/tests/generic/805.out /home/ezzed/aos-ext/results/current/generic/805.out.bad'  to see the entire diff)
+
+HINT: You _MAY_ be missing kernel fix:
+      fe967191e585 fs: don't return -EINVAL for successful nested thaw
+
+check: possible mount failures (see /home/ezzed/aos-ext/results/current/generic/805.mountfail)
+generic/806         1s
+generic/808        [not run] fsverity utility required, skipped this test
+generic/809        [not run] fsgqa user not defined.
+mv: failed to preserve ownership for '/home/ezzed/aos-ext/results/current/check.time': Operation not permitted
+Ran: ext4/001 ext4/003 ext4/005 ext4/020 ext4/021 ext4/022 ext4/023 ext4/024 ext4/025 ext4/026 ext4/027 ext4/028 ext4/029 ext4/030 ext4/031 ext4/032 ext4/034 ext4/035 ext4/036 ext4/037 ext4/038 ext4/042 ext4/043 ext4/044 ext4/046 ext4/047 ext4/048 ext4/049 ext4/050 ext4/051 ext4/052 ext4/054 ext4/056 ext4/058 ext4/059 ext4/060 ext4/271 ext4/306 ext4/308 generic/001 generic/002 generic/003 generic/004 generic/005 generic/006 generic/007 generic/008 generic/009 generic/011 generic/012 generic/013 generic/014 generic/015 generic/016 generic/018 generic/020 generic/021 generic/022 generic/023 generic/024 generic/025 generic/026 generic/028 generic/029 generic/030 generic/031 generic/032 generic/033 generic/034 generic/035 generic/037 generic/039 generic/040 generic/041 generic/042 generic/050 generic/052 generic/053 generic/056 generic/057 generic/058 generic/059 generic/060 generic/061 generic/062 generic/063 generic/064 generic/065 generic/066 generic/067 generic/069 generic/070 generic/071 generic/073 generic/075 generic/076 generic/078 generic/079 generic/080 generic/081 generic/082 generic/084 generic/086 generic/087 generic/088 generic/090 generic/091 generic/092 generic/094 generic/095 generic/096 generic/097 generic/098 generic/099 generic/101 generic/103 generic/104 generic/105 generic/106 generic/107 generic/108 generic/110 generic/111 generic/112 generic/113 generic/114 generic/115 generic/116 generic/117 generic/118 generic/119 generic/120 generic/121 generic/122 generic/123 generic/124 generic/126 generic/128 generic/129 generic/130 generic/131 generic/134 generic/135 generic/136 generic/138 generic/139 generic/140 generic/141 generic/142 generic/143 generic/144 generic/145 generic/146 generic/147 generic/148 generic/149 generic/150 generic/151 generic/152 generic/153 generic/154 generic/155 generic/156 generic/157 generic/158 generic/159 generic/160 generic/161 generic/162 generic/163 generic/169 generic/171 generic/172 generic/173 generic/174 generic/177 generic/178 generic/179 generic/180 generic/181 generic/182 generic/183 generic/184 generic/185 generic/188 generic/189 generic/190 generic/191 generic/193 generic/194 generic/195 generic/196 generic/197 generic/198 generic/199 generic/200 generic/201 generic/202 generic/203 generic/205 generic/206 generic/207 generic/210 generic/211 generic/212 generic/213 generic/214 generic/215 generic/216 generic/217 generic/218 generic/219 generic/220 generic/221 generic/222 generic/223 generic/225 generic/227 generic/228 generic/229 generic/230 generic/235 generic/236 generic/237 generic/238 generic/240 generic/244 generic/245 generic/246 generic/247 generic/248 generic/249 generic/250 generic/252 generic/253 generic/254 generic/255 generic/256 generic/257 generic/258 generic/259 generic/260 generic/261 generic/262 generic/263 generic/264 generic/265 generic/266 generic/267 generic/268 generic/271 generic/272 generic/276 generic/277 generic/278 generic/279 generic/281 generic/282 generic/283 generic/284 generic/286 generic/287 generic/288 generic/289 generic/290 generic/291 generic/292 generic/293 generic/294 generic/295 generic/296 generic/301 generic/302 generic/303 generic/304 generic/305 generic/306 generic/307 generic/308 generic/309 generic/312 generic/313 generic/314 generic/315 generic/316 generic/317 generic/318 generic/319 generic/321 generic/322 generic/324 generic/325 generic/326 generic/327 generic/328 generic/329 generic/330 generic/331 generic/332 generic/335 generic/336 generic/337 generic/338 generic/341 generic/342 generic/343 generic/346 generic/347 generic/348 generic/353 generic/355 generic/356 generic/357 generic/358 generic/359 generic/360 generic/361 generic/362 generic/364 generic/366 generic/367 generic/368 generic/369 generic/370 generic/371 generic/372 generic/373 generic/374 generic/375 generic/376 generic/377 generic/378 generic/379 generic/380 generic/381 generic/382 generic/383 generic/384 generic/385 generic/386 generic/389 generic/391 generic/392 generic/393 generic/394 generic/395 generic/396 generic/397 generic/398 generic/400 generic/401 generic/402 generic/403 generic/404 generic/406 generic/407 generic/408 generic/409 generic/410 generic/411 generic/412 generic/413 generic/414 generic/417 generic/419 generic/420 generic/421 generic/422 generic/423 generic/424 generic/425 generic/426 generic/427 generic/428 generic/430 generic/431 generic/432 generic/433 generic/434 generic/436 generic/437 generic/439 generic/440 generic/441 generic/443 generic/444 generic/445 generic/446 generic/448 generic/449 generic/450 generic/451 generic/452 generic/453 generic/454 generic/456 generic/457 generic/458 generic/460 generic/462 generic/463 generic/465 generic/466 generic/467 generic/468 generic/469 generic/470 generic/471 generic/472 generic/474 generic/477 generic/478 generic/479 generic/480 generic/481 generic/482 generic/483 generic/484 generic/485 generic/486 generic/487 generic/488 generic/489 generic/490 generic/491 generic/492 generic/493 generic/494 generic/495 generic/496 generic/497 generic/498 generic/499 generic/501 generic/502 generic/503 generic/504 generic/505 generic/506 generic/507 generic/508 generic/509 generic/510 generic/511 generic/512 generic/513 generic/514 generic/515 generic/516 generic/517 generic/518 generic/519 generic/520 generic/523 generic/524 generic/525 generic/526 generic/527 generic/528 generic/529 generic/530 generic/531 generic/532 generic/533 generic/534 generic/535 generic/536 generic/537 generic/538 generic/539 generic/540 generic/541 generic/542 generic/543 generic/544 generic/545 generic/546 generic/547 generic/548 generic/549 generic/550 generic/552 generic/553 generic/554 generic/555 generic/556 generic/557 generic/563 generic/564 generic/565 generic/566 generic/567 generic/568 generic/569 generic/570 generic/571 generic/572 generic/573 generic/574 generic/575 generic/576 generic/577 generic/578 generic/580 generic/581 generic/582 generic/583 generic/584 generic/586 generic/587 generic/588 generic/591 generic/592 generic/593 generic/594 generic/595 generic/596 generic/597 generic/598 generic/599 generic/600 generic/601 generic/602 generic/603 generic/604 generic/605 generic/606 generic/607 generic/608 generic/609 generic/610 generic/611 generic/612 generic/613 generic/614 generic/615 generic/618 generic/620 generic/621 generic/623 generic/624 generic/625 generic/626 generic/628 generic/629 generic/630 generic/632 generic/633 generic/634 generic/635 generic/636 generic/637 generic/638 generic/639 generic/640 generic/641 generic/644 generic/645 generic/646 generic/647 generic/651 generic/652 generic/653 generic/654 generic/655 generic/657 generic/658 generic/659 generic/660 generic/661 generic/662 generic/663 generic/664 generic/665 generic/666 generic/667 generic/668 generic/669 generic/673 generic/674 generic/675 generic/676 generic/677 generic/678 generic/679 generic/680 generic/681 generic/682 generic/683 generic/684 generic/685 generic/686 generic/687 generic/688 generic/689 generic/690 generic/692 generic/693 generic/695 generic/696 generic/697 generic/698 generic/699 generic/700 generic/702 generic/703 generic/704 generic/706 generic/708 generic/709 generic/710 generic/711 generic/712 generic/713 generic/714 generic/715 generic/716 generic/717 generic/718 generic/719 generic/720 generic/721 generic/722 generic/723 generic/724 generic/725 generic/726 generic/727 generic/728 generic/729 generic/730 generic/731 generic/732 generic/734 generic/735 generic/736 generic/737 generic/738 generic/739 generic/740 generic/741 generic/742 generic/745 generic/748 generic/749 generic/752 generic/755 generic/756 generic/757 generic/758 generic/759 generic/760 generic/761 generic/763 generic/764 generic/765 generic/766 generic/767 generic/768 generic/769 generic/770 generic/771 generic/775 generic/776 generic/777 generic/779 generic/780 generic/781 generic/782 generic/783 generic/784 generic/785 generic/786 generic/787 generic/788 generic/789 generic/790 generic/791 generic/792 generic/793 generic/794 generic/796 generic/797 generic/798 generic/799 generic/801 generic/802 generic/805 generic/806 generic/808 generic/809
+Not run: ext4/024 ext4/029 ext4/030 ext4/031 ext4/047 ext4/060 generic/026 generic/081 generic/108 generic/110 generic/111 generic/115 generic/116 generic/118 generic/119 generic/121 generic/122 generic/123 generic/128 generic/134 generic/136 generic/138 generic/139 generic/140 generic/142 generic/143 generic/144 generic/145 generic/146 generic/147 generic/148 generic/149 generic/150 generic/151 generic/152 generic/153 generic/154 generic/155 generic/156 generic/157 generic/158 generic/159 generic/160 generic/161 generic/162 generic/163 generic/171 generic/172 generic/173 generic/174 generic/178 generic/179 generic/180 generic/181 generic/182 generic/183 generic/185 generic/188 generic/189 generic/190 generic/191 generic/193 generic/194 generic/195 generic/196 generic/197 generic/199 generic/200 generic/201 generic/202 generic/203 generic/205 generic/206 generic/216 generic/217 generic/218 generic/219 generic/220 generic/222 generic/227 generic/229 generic/230 generic/235 generic/238 generic/253 generic/254 generic/256 generic/259 generic/261 generic/262 generic/264 generic/265 generic/266 generic/267 generic/268 generic/271 generic/272 generic/276 generic/278 generic/279 generic/281 generic/282 generic/283 generic/284 generic/287 generic/289 generic/290 generic/291 generic/292 generic/293 generic/295 generic/296 generic/301 generic/302 generic/303 generic/304 generic/305 generic/314 generic/317 generic/326 generic/327 generic/328 generic/329 generic/330 generic/331 generic/332 generic/353 generic/355 generic/356 generic/357 generic/358 generic/359 generic/367 generic/368 generic/369 generic/370 generic/372 generic/373 generic/374 generic/378 generic/381 generic/382 generic/395 generic/397 generic/407 generic/408 generic/413 generic/414 generic/419 generic/421 generic/440 generic/457 generic/458 generic/462 generic/463 generic/470 generic/487 generic/493 generic/501 generic/513 generic/514 generic/515 generic/516 generic/517 generic/518 generic/525 generic/540 generic/541 generic/542 generic/543 generic/544 generic/546 generic/548 generic/549 generic/550 generic/556 generic/565 generic/566 generic/570 generic/572 generic/573 generic/574 generic/575 generic/576 generic/577 generic/578 generic/581 generic/583 generic/584 generic/587 generic/588 generic/593 generic/595 generic/596 generic/597 generic/598 generic/600 generic/601 generic/603 generic/605 generic/606 generic/608 generic/612 generic/624 generic/625 generic/628 generic/630 generic/651 generic/652 generic/653 generic/654 generic/655 generic/657 generic/658 generic/659 generic/660 generic/661 generic/662 generic/663 generic/664 generic/665 generic/666 generic/667 generic/668 generic/669 generic/673 generic/674 generic/675 generic/680 generic/681 generic/682 generic/683 generic/684 generic/685 generic/686 generic/687 generic/688 generic/689 generic/692 generic/693 generic/698 generic/699 generic/700 generic/702 generic/704 generic/709 generic/710 generic/711 generic/712 generic/713 generic/714 generic/715 generic/716 generic/717 generic/718 generic/719 generic/720 generic/721 generic/722 generic/723 generic/724 generic/725 generic/726 generic/727 generic/730 generic/731 generic/734 generic/740 generic/745 generic/752 generic/759 generic/760 generic/765 generic/766 generic/767 generic/768 generic/769 generic/770 generic/775 generic/776 generic/780 generic/781 generic/783 generic/788 generic/791 generic/793 generic/801 generic/802 generic/808 generic/809
+Failures: generic/398 generic/563 generic/794 generic/805
+Failed 4 of 691 tests
+

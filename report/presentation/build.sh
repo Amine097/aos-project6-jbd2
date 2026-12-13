@@ -1,7 +1,7 @@
 #!/bin/bash
 # Rebuild slides.pdf and notes.pdf with Chrome (Windows Chrome from WSL by default).
 #   ./build.sh            both PDFs
-#   ./build.sh shots DIR  one PNG per slide into DIR, to check the layout
+#   ./build.sh shots DIR  one PNG per slide into DIR, to check the layout (animations off: ?still)
 # Env: CHROME (path to the browser).
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -16,7 +16,7 @@ if [ "${1:-}" = shots ]; then
         png=$out/s$(printf %02d "$i").png
         touch "$png"
         # The window frame takes some height: 1280x820 leaves the slide at full size.
-        chrome --window-size=1280,820 --screenshot="$(p "$png")" "$(url slides.html)#$i" > /dev/null
+        chrome --window-size=1280,820 --screenshot="$(p "$png")" "$(url slides.html)?still#$i" > /dev/null
     done
     ls "$out"
 else

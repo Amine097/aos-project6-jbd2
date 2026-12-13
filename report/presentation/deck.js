@@ -316,7 +316,7 @@
   // Presenting. slides.html#7 opens slide 7 full screen.
   const S = [...document.querySelectorAll('.slide')]; let cur = 0;
   const fit = () => document.documentElement.style.setProperty('--fit', Math.min(innerWidth / 1280, innerHeight / 720));
-  const show = n => { cur = Math.max(0, Math.min(S.length - 1, n)); S.forEach((s, k) => { s.classList.toggle('on', k === cur); s.classList.remove('play'); }); void S[cur].offsetWidth; S[cur].classList.add('play'); };
+  const show = n => { cur = Math.max(0, Math.min(S.length - 1, n)); S.forEach((s, k) => { s.classList.toggle('on', k === cur); s.classList.remove('play'); }); void S[cur].offsetWidth; if (!/still/.test(location.search)) S[cur].classList.add('play'); };
   const present = on => { document.body.classList.toggle('present', on); fit(); show(cur); if (!on) S[cur].scrollIntoView(); };
   addEventListener('resize', fit);
   document.addEventListener('keydown', e => {

@@ -90,14 +90,15 @@
     <div class="key"><span><i style="background:var(--red)"></i>needed: what changed</span><span><i style="background:var(--blue)"></i>logged: what jbd2 writes</span></div>
     <div id="cdf" style="margin-top:34px"></div>
     <div class="soft" style="font-size:18px; margin-top:14px">Share of commits at or below this size. Dots: median commit.</div>
-    <div style="position:absolute; left:0; top:474px; font-size:25px"><b>4000 fsyncs, 4000 commits:</b> with one thread, nothing is batched</div>
+    <div style="position:absolute; left:0; top:458px; font-size:25px"><b>4000 fsyncs, 4000 commits:</b> with one thread, nothing is batched</div>
+    <div class="soft" style="position:absolute; left:0; top:496px; font-size:20px">Varmail (1 and 10 threads) and the kernel build: no commit below 4.4×. With 10 threads, about 5 fsyncs share a commit.</div>
   </div>
-  <div class="foot"><span>Haythem. bpftrace on the commit tracepoint, 1 run per frequency, about 4000 commits each.</span><span>8</span></div>
+  <div class="foot"><span>Haythem. Commit tracepoint, fsync_bm: 1 run per frequency, about 4000 commits each.</span><span>8</span></div>
 </section>
 
 <!-- 9. Source: data.js perturbation (pending). -->
 <section class="slide">
-  <h2>What does watching cost?</h2>
+  <h2>Watching costs a few percent, and some memory</h2>
   <div class="body" style="top:150px"><div id="perturb"></div>
     <div id="perturbcap" class="soft" style="margin-top:34px"></div></div>
   <div class="foot"><span>Haythem</span><span>9</span></div>
@@ -165,9 +166,9 @@
 <!-- B2. Computed: logged / (needed + 4 B x (known_runs + new_runs)), data.js. -->
 <section class="slide backup">
   <h2>Storing where each change goes</h2>
-  <div class="body" style="top:128px"><div class="key" style="margin-bottom:34px"><span><i style="background:var(--blue)"></i>our lower bound</span><span><i style="background:var(--blue-mid)"></i>plus 4 bytes (offset, length) per run of changed bytes</span></div><div id="headers"></div>
-  <p style="margin:24px 0 0">Bytes logged for each byte needed. The gap shrinks but stays large.</p></div>
-  <div class="foot"><span>Amine answers. Calculated from the number of runs we count, fsync_bm, mean of 5 runs.</span><span>B2</span></div>
+  <div class="body" style="top:128px"><div class="key" style="margin-bottom:22px"><span><i style="background:var(--blue)"></i>our lower bound</span><span><i style="background:var(--blue-mid)"></i>plus 4 bytes (offset, length) per run of changed bytes</span></div><div id="headers"></div>
+  <p style="margin:14px 0 0">Bytes logged for each byte needed. The gap shrinks but stays large.</p></div>
+  <div class="foot"><span>Amine answers. Calculated from the number of runs we count. Mean of 5 runs (kernel build: 3).</span><span>B2</span></div>
 </section>
 
 <!-- B3. Source: data.js checksums. -->
@@ -184,7 +185,7 @@
   <h2>The four failing tests</h2>
   <div class="body" style="top:136px"><table class="plain">
     <tr><th>Test</th><th>Why it fails</th><th>On the original kernel</th></tr>
-    <tr><td><code>generic/398</code></td><td>the <code>keyctl</code> tool is missing in our VM</td><td>fails, 3 of 3</td></tr>
+    <tr><td><code>generic/398</code></td><td>encryption keys (<code>add_key</code>) unavailable in our VM</td><td>fails, 3 of 3</td></tr>
     <tr><td><code>generic/563</code></td><td>cgroup writeback accounting</td><td>fails, 3 of 3</td></tr>
     <tr><td><code>generic/794</code></td><td>file size after append and shutdown</td><td>fails, 3 of 3</td></tr>
     <tr><td><code>generic/805</code></td><td>nested freeze and thaw</td><td>fails, 3 of 3</td></tr>

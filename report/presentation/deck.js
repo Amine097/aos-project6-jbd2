@@ -22,7 +22,7 @@
     needed_commit: Math.round(f1.needed_bytes / f1.transactions) + ' B',
     ratio1: times(f1.logged_bytes / f1.needed_bytes),
     per_block: Math.round(f1.known_changed_bytes / f1.known_blocks),
-    min_ratio: times(Math.min(...DATA.commits.map(c => c.dist.min_ratio))),
+    min_ratio: times(Math.min(...DATA.commits.map(c => c.dist.min_ratio), DATA.commits_other ? DATA.commits_other.min_ratio : Infinity)),
     executed: DATA.xfstests.selected - DATA.xfstests.skipped,
     passed: DATA.xfstests.selected - DATA.xfstests.skipped - DATA.xfstests.failed,
     failed: DATA.xfstests.failed, skipped: DATA.xfstests.skipped
@@ -95,7 +95,7 @@
     const x = 640;
     o += T(x, 24, 'Freed block: no post-image', { size: 27, w: 700, c: 'serif' });
     o += mini(x, y, s) + T(x + s / 2, y + s + 30, 'block to free', { a: 'middle', c: 'soft' }) + arrow(x + s + 22, m, x + s + 88, m);
-    o += `<rect x="${x + s + 110}" y="${m - 29}" width="210" height="58" fill="none" stroke="${C.red}" stroke-width="3"/>` + T(x + s + 215, m + 8, 'revoke: 8 B', { a: 'middle', size: 24, w: 700, fill: C.red }) + T(x + s + 215, y + s + 30, 'never logged, only revoked', { a: 'middle', c: 'soft' });
+    o += `<rect x="${x + s + 110}" y="${m - 29}" width="210" height="58" fill="none" stroke="${C.red}" stroke-width="3"/>` + T(x + s + 215, m + 8, 'revoke: 8 B', { a: 'middle', size: 24, w: 700, fill: C.red }) + T(x + s + 215, y + s + 30, 'only a revoke record', { a: 'middle', c: 'soft' });
     o += T(x, y + s + 96, 'Count the revoke record', { size: 25, w: 600 });
     svg($('#missing'), 1152, 380, o);
   })();
@@ -256,12 +256,12 @@
   (function () {
     const H = 4, x0 = 300, w = 640; let o = '', top = f1.logged_bytes / f1.needed_bytes;
     DATA.workloads.filter(r => r.totals).forEach((r, i) => {
-      const t = r.totals, a = t.logged_bytes / t.needed_bytes, b = t.logged_bytes / (t.needed_bytes + H * (t.known_runs + t.new_runs)), y = 10 + i * 96;
-      o += T(x0 - 18, y + 37, r.label, { a: 'end', size: 20 });
-      o += R(x0, y, a / top * w, 24, C.blue, '', 3) + T(x0 + a / top * w + 12, y + 20, times(a), { w: 700, size: 21 });
-      o += R(x0, y + 28, b / top * w, 24, C.mid, '', 3) + T(x0 + b / top * w + 12, y + 48, times(b), { w: 700, size: 21 });
+      const t = r.totals, a = t.logged_bytes / t.needed_bytes, b = t.logged_bytes / (t.needed_bytes + H * (t.known_runs + t.new_runs)), y = 6 + i * 52;
+      o += T(x0 - 18, y + 26, r.label, { a: 'end', size: 19 });
+      o += R(x0, y, a / top * w, 19, C.blue, '', 3) + T(x0 + a / top * w + 12, y + 16, times(a), { w: 700, size: 18 });
+      o += R(x0, y + 22, b / top * w, 19, C.mid, '', 3) + T(x0 + b / top * w + 12, y + 38, times(b), { w: 700, size: 18 });
     });
-    svg($('#headers'), 1152, 300, o + L(x0, 0, x0, 290, C.soft));
+    svg($('#headers'), 1152, 318, o + L(x0, 0, x0, 314, C.soft));
   })();
 
   // B3. Checksums

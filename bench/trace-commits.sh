@@ -8,7 +8,8 @@
 #   -d  block device of the test fs (its jbd2 commits only)
 #   -o  output: one line "tid=<tid> logged=<bytes> needed=<bytes>" per commit, the format read by
 #       report/presentation/summarise.py and scripts/commit-stats.py, then a "# totals" footer
-#   -w  also sum the write()/pwrite64() byte counts of processes named <comm> (e.g. filebench)
+#   -w  also sum the write()/pwrite64() byte counts of processes named <comm> (e.g. filebench),
+#       or of every process with -w '*'
 #
 # logged = (metadata + descriptor + revoke + commit blocks) * block size
 # needed = changed bytes of known blocks + non-zero bytes of new blocks + revoke record bytes
@@ -60,7 +61,7 @@ if [[ -n $COMM ]]; then
     echo 0 > "$T-w/tracing_on"
     echo 16384 > "$T-w/buffer_size_kb"
     for e in sys_enter_write sys_enter_pwrite64; do
-        echo "comm == \"$COMM\"" > "$T-w/events/syscalls/$e/filter"
+        [[ $COMM == '*' ]] || echo "comm == \"$COMM\"" > "$T-w/events/syscalls/$e/filter"
         echo 1 > "$T-w/events/syscalls/$e/enable"
     done
     cat "$T-w/trace_pipe" > "$wraw" & readers+=($!)

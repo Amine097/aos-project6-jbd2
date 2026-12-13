@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>The journal reprints the whole page</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="deck">
+<p class="hint"><b>P</b> to present, arrows to move, Esc to leave. Numbers come from data.js.</p>
+
+<!-- 1. Source: data.js fsync1 (known_changed_bytes / known_blocks). Run positions are illustrative. -->
+<section class="slide">
+  <div style="position:absolute; left:64px; top:118px; width:560px">
+    <h1 style="font-size:58px; line-height:1.08; letter-spacing:-.02em">The journal reprints the whole page to fix one word</h1>
+    <p style="font-size:24px; margin:34px 0 0">Measuring what ext4 really needs to log</p>
+    <p class="soft" style="margin:120px 0 0">Amine, Haythem, Nils<br>CS-477, Project 6</p>
+  </div>
+  <div style="position:absolute; right:64px; top:60px"><div data-page="548"></div>
+    <div class="soft" style="font-size:18px; margin-top:12px">One metadata block: 4096 bytes logged, <b class="red"><span data-v="per_block"></span> changed</b></div></div>
+  <div class="foot"><span>Average block, fsync_bm. Red positions are illustrative.</span></div>
+</section>
+
+<!-- 2. Source: data.js fsync1 (logged_bytes, needed_bytes / transactions); block mix from meta/desc/commit_blocks. -->
+<section class="slide">
+  <h2>One fsync writes <span data-v="logged_commit"></span> to the journal.<br><span data-v="needed_commit"></span> changed.</h2>
+  <div class="body" style="top:188px"><div id="scale"></div>
+    <div style="position:absolute; left:36px; top:263px; font-size:22px"><b class="red" data-v="needed_commit"></b> &nbsp;drawn at the same scale</div>
+    <div style="position:absolute; right:0; top:274px; text-align:right"><div class="big" style="font-size:118px" data-v="ratio1"></div><div style="font-size:22px; margin-top:10px">as many bytes logged as needed</div></div>
+    <div class="soft" style="position:absolute; left:0; top:350px; width:560px">ext4, data=ordered, no fast commit<br>fsync_bm, 4 KiB files, fsync on every file</div>
+  </div>
+  <div class="foot"><span>Amine. Mean per commit, 5 runs of 4000 fsyncs.</span><span>2</span></div>
+</section>
+
+<!-- 3. Checked in linux/fs/jbd2: transaction.c do_get_write_access(), journal.c jbd2_journal_write_metadata_buffer(). -->
+<section class="slide">
+  <h2>Two moments to look at a block</h2>
+  <div class="body"><div id="timeline"></div>
+    <div style="position:absolute; left:0; top:446px; font-size:25px">Post-image − pre-image = <b>everything T changed, nothing from its neighbours</b></div></div>
+  <div class="foot"><span>Amine</span><span>3</span></div>
+</section>
+
+<!-- 4. jbd2_journal_get_create_access() -> zeroes; write_one_revoke_record() -> 8 B with the 64bit feature (4 B without). -->
+<section class="slide">
+  <h2>When one of the two images is missing</h2>
+  <div class="body" style="top:170px"><div id="missing"></div></div>
+  <div class="foot"><span>Amine</span><span>4</span></div>
+</section>
+
+<!-- 5. Source: git diff --stat 8cd9520d..HEAD in linux/ (705 insertions); report/design.md section 4. -->
+<section class="slide">
+  <h2>From a block to a number you can read</h2>
+  <div class="body" style="top:164px"><div id="system"></div></div>
+  <div class="foot"><span>Amine</span><span>5</span></div>
+</section>
+
+<!-- 6. report/design.md section 3. -->
+<section class="slide">
+  <h2>We read. jbd2 writes.</h2>
+  <div class="body"><div id="readonly"></div>
+    <div class="trio" style="position:absolute; left:0; right:0; top:344px">
+      <div><div class="big" style="font-size:34px">No extra I/O</div><p style="margin:12px 0 0">It costs CPU and memory</p></div>
+      <div><div class="big" style="font-size:34px">Same order</div><p style="margin:12px 0 0">No list, barrier or wait on I/O changed</p></div>
+      <div><div class="big" style="font-size:34px">Same recovery</div><p style="margin:12px 0 0">The log format does not change</p></div>
+    </div></div>
+  <div class="foot"><span>Haythem</span><span>6</span></div>
+</section>
+
+<!-- 7. Sources: patched-quick.log (691 selected, 290 not run, 4 failed), vanilla-recheck.log (same 4 fail, 3/3),
+     patched-recheck.log, SUMMARY-full.md (full vanilla run, diff3 reruns, stress455: 455 fails 1/126 patched, 0/128 vanilla), results/test-delta_patched-series-debug.txt (889 transactions). -->
+<section class="slide">
+  <h2><span data-v="executed"></span> file system tests, same failures as the original</h2>
+  <div class="body" style="top:136px"><div id="dots"></div>
+    <div style="position:absolute; left:0; top:336px; width:660px; font-size:20px"><b data-v="passed"></b> pass. <b data-v="failed"></b> fail, and the same <span data-v="failed"></span> fail on the original kernel.
+      <div class="soft" style="font-size:18px; margin-top:6px">xfstests, quick group. <span data-v="skipped"></span> more were skipped, half of them for reflink.</div></div>
+    <div id="vanillafull" class="pending" style="position:absolute; left:0; top:440px; width:638px; height:66px"><div>DATA PENDING<small>full run on the original kernel</small></div></div>
+    <div style="position:absolute; left:730px; top:0; width:422px">
+      <div class="big" style="font-size:32px">Crash replay</div><p style="margin:8px 0 44px">Two tests rebuild the disk at many crash points and check it. One failure in 126 runs on our kernel, none in 128 on the original.</p>
+      <div class="big" style="font-size:32px">Debug kernel</div><p style="margin:8px 0 44px">No memory error, no lock error, no leak</p>
+      <div class="big" style="font-size:32px">889 of 889</div><p style="margin:8px 0 0">commits where our block count equals the kernel's own</p>
+    </div></div>
+  <div class="foot"><span>Haythem</span><span>7</span></div>
+</section>
+
+<!-- 8. Source: data.js commits (commits_f1/f10/f100.log), one run per frequency, fresh filesystem. -->
+<section class="slide">
+  <h2>Every commit logs at least <span data-v="min_ratio"></span> what it needs</h2>
+  <div class="body" style="top:118px">
+    <div class="key"><span><i style="background:var(--red)"></i>needed: what changed</span><span><i style="background:var(--blue)"></i>logged: what jbd2 writes</span></div>
+    <div id="cdf" style="margin-top:34px"></div>
+    <div class="soft" style="font-size:18px; margin-top:14px">Share of commits at or below this size. Dots: median commit.</div>
+    <div style="position:absolute; left:0; top:474px; font-size:25px"><b>4000 fsyncs, 4000 commits:</b> with one thread, nothing is batched</div>
+  </div>
+  <div class="foot"><span>Haythem. bpftrace on the commit tracepoint, 1 run per frequency, about 4000 commits each.</span><span>8</span></div>
+</section>
+
+<!-- 9. Source: data.js perturbation (pending). -->
+<section class="slide">
+  <h2>What does watching cost?</h2>
+  <div class="body" style="top:150px"><div id="perturb"></div>
+    <div id="perturbcap" class="soft" style="margin-top:34px"></div></div>
+  <div class="foot"><span>Haythem</span><span>9</span></div>
+</section>
+
+<!-- 10. docs/project6.md; varmail loop and 10,000 files from the artifact's workloads/varmail_{1,10}.f; 5 s = JBD2_DEFAULT_MAX_COMMIT_AGE.
+     Drawing of when each workload asks for an fsync, not a measurement. -->
+<section class="slide">
+  <h2>Three workloads, three fsync habits</h2>
+  <div class="body" style="top:128px"><div class="key" style="margin-bottom:26px"><span><i style="background:#b9cce6"></i>a file is written</span><span><i style="background:var(--ink); width:5px; height:24px; vertical-align:-5px"></i>fsync</span></div><div id="habits"></div></div>
+  <div class="foot"><span>Nils. Drawing, 100 files per line.</span><span>10</span></div>
+</section>
+
+<!-- 11. Source: data.js fsync1/10/100: logged_bytes / files, needed_bytes / files. -->
+<section class="slide">
+  <h2>The change stays the same. The journal does not.</h2>
+  <div class="body" style="top:116px">
+    <div class="key"><span><i style="background:var(--red)"></i>needed, per file</span><span><i style="background:var(--blue)"></i>logged, per file</span></div>
+    <div id="perfile" style="margin-top:30px"></div>
+    <div style="font-size:25px; margin-top:22px">What changed is about <b>3% of the user's data</b>, at every fsync rate</div></div>
+  <div class="foot"><span>Nils. fsync_bm, mean of 5 runs, log scale.</span><span>11</span></div>
+</section>
+
+<!-- 12. Source: data.js workloads: logged_bytes / needed_bytes. -->
+<section class="slide">
+  <h2>The more you fsync, the more you waste</h2>
+  <div class="body" style="top:118px"><div class="soft" style="font-size:20px; margin-bottom:28px">Bytes logged for each byte needed</div><div id="ratios"></div></div>
+  <div class="foot"><span>Nils. Mean of 5 runs.</span><span>12</span></div>
+</section>
+
+<!-- 13. Source: data.js workloads: meta/desc/revoke/commit_blocks x 4096, needed_bytes. -->
+<section class="slide">
+  <h2>Mostly bytes that did not change</h2>
+  <div class="body" style="top:122px"><div id="sourceskey" class="key" style="margin-bottom:34px"></div><div id="sources"></div></div>
+  <div class="foot"><span>Nils. Share of the bytes written to the journal.</span><span>13</span></div>
+</section>
+
+<!-- 14. Source: data.js fsync1, slides 11 and 12. -->
+<section class="slide">
+  <div style="position:absolute; left:64px; top:60px"><div data-page="548" data-onlyred></div></div>
+  <div style="position:absolute; left:680px; top:104px; width:536px">
+    <h1 style="font-size:52px; line-height:1.1">Same news,<br>far less paper</h1>
+    <p style="font-size:25px; margin:44px 0 0"><b>Up to <span data-v="ratio1"></span></b> as many bytes logged as needed</p>
+    <p style="font-size:25px; margin:24px 0 0"><b>fsync rate</b> drives the waste, not the amount of change</p>
+    <p style="font-size:25px; margin:24px 0 0"><b>A lower bound:</b> a real delta journal would also store where each change goes</p>
+  </div>
+  <div class="foot"><span>Nils</span><span>14</span></div>
+</section>
+
+<!-- B1. Line numbers from linux/ at d41f44f4e. -->
+<section class="slide backup">
+  <h2>Where the hooks sit</h2>
+  <div class="body" style="top:136px"><table class="plain">
+    <tr><th>What</th><th>Where</th><th>Held at that point</th></tr>
+    <tr><td><b>Pre-image</b>, block not in the journal</td><td><code>do_get_write_access()</code></td><td>buffer lock + <code>b_state_lock</code></td></tr>
+    <tr><td><b>Pre-image</b>, previous transaction commits it</td><td><code>do_get_write_access()</code>, attach_next</td><td><code>b_state_lock</code></td></tr>
+    <tr><td><b>New block</b></td><td><code>jbd2_journal_get_create_access()</code></td><td><code>b_state_lock</code></td></tr>
+    <tr><td><b>Post-image</b>, frozen copy or the block itself</td><td><code>jbd2_journal_write_metadata_buffer()</code></td><td><code>b_state_lock</code></td></tr>
+    <tr><td><b>Revoke</b></td><td><code>write_one_revoke_record()</code></td><td>commit thread only</td></tr>
+  </table>
+  <p style="margin:30px 0 0">Memory for the copy is allocated with the locks dropped, then the function starts again. If it fails, the block counts as 4 KiB.</p></div>
+  <div class="foot"><span>Amine answers</span><span>B1</span></div>
+</section>
+
+<!-- B2. Computed: logged / (needed + 4 B x (known_runs + new_runs)), data.js. -->
+<section class="slide backup">
+  <h2>Storing where each change goes</h2>
+  <div class="body" style="top:128px"><div class="key" style="margin-bottom:34px"><span><i style="background:var(--blue)"></i>our lower bound</span><span><i style="background:var(--blue-mid)"></i>plus 4 bytes (offset, length) per run of changed bytes</span></div><div id="headers"></div>
+  <p style="margin:24px 0 0">Bytes logged for each byte needed. The gap shrinks but stays large.</p></div>
+  <div class="foot"><span>Amine answers. Calculated from the number of runs we count, fsync_bm, mean of 5 runs.</span><span>B2</span></div>
+</section>
+
+<!-- B3. Source: data.js checksums. -->
+<section class="slide backup">
+  <h2>How much of the change is checksums?</h2>
+  <div class="body" style="top:170px"><div id="csum"></div>
+  <p style="margin:54px 0 0; font-size:24px"><b class="big" id="csumpc" style="font-size:54px; margin-right:18px"></b>without ext4's checksums inside the blocks</p>
+  <p style="margin:34px 0 0">We count them: recovery needs them to accept the block.<br>The journal's own checksums are not counted.</p></div>
+  <div class="foot"><span>Amine answers. fsync_bm, 1000 files, fsync on every file, mean of 3 runs.</span><span>B3</span></div>
+</section>
+
+<!-- B4. Source: aos-ext/results/SUMMARY.md (17 Nov 2026). -->
+<section class="slide backup">
+  <h2>The four failing tests</h2>
+  <div class="body" style="top:136px"><table class="plain">
+    <tr><th>Test</th><th>Why it fails</th><th>On the original kernel</th></tr>
+    <tr><td><code>generic/398</code></td><td>the <code>keyctl</code> tool is missing in our VM</td><td>fails, 3 of 3</td></tr>
+    <tr><td><code>generic/563</code></td><td>cgroup writeback accounting</td><td>fails, 3 of 3</td></tr>
+    <tr><td><code>generic/794</code></td><td>file size after append and shutdown</td><td>fails, 3 of 3</td></tr>
+    <tr><td><code>generic/805</code></td><td>nested freeze and thaw</td><td>fails, 3 of 3</td></tr>
+  </table>
+  <p style="margin:34px 0 0"><b>CrashMonkey</b> does not build on 7.1: its kernel module uses block layer calls removed years ago. We use the crash replay tests of xfstests instead (generic/455 and 482).</p></div>
+  <div class="foot"><span>Haythem answers</span><span>B4</span></div>
+</section>
+
+<!-- B5. Source: report/design.md section 5. -->
+<section class="slide backup">
+  <h2>What our number does not say</h2>
+  <div class="body" style="top:136px"><table class="plain">
+    <tr><td style="width:330px"><b>It is a lower bound</b></td><td>No offsets, no headers, no padding to disk sectors</td></tr>
+    <tr><td><b>Uninitialised bitmaps</b></td><td>We compare with the bitmap ext4 builds in memory, not with the old disk block</td></tr>
+    <tr><td><b>Block freed, then reused at once</b></td><td>May have no pre-image: counted as 4 KiB. It never happened in our fsync_bm runs</td></tr>
+    <tr><td><b>Failed commits</b></td><td>Blocks can be counted before the commit is safe on disk</td></tr>
+    <tr><td><b>Fast commit</b></td><td>Out of scope, switched off everywhere</td></tr>
+  </table></div>
+  <div class="foot"><span>Amine answers</span><span>B5</span></div>
+</section>
+</div>
+<script src="data.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>

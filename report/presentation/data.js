@@ -1,0 +1,78 @@
+// Every number used by the charts and the big figures of the deck.
+// null = not measured yet: the slide then shows DATA PENDING. See plan.md, section 4.
+// "totals" and "commits" lines are the output of ./summarise.py, pasted as is.
+const DATA = {
+
+  // fsyncs: fsync calls issued per run. workload_bytes: bytes written by the application per run.
+  workloads: [
+    {
+      id: "fsync1", label: "fsync_bm, every file", files: 2000, freq: 1, fsyncs: 4000, workload_bytes: 8192000,
+      source: "part3/workloads_benchmarks: results/fsync_f1_rep1..5.txt (mean of 5 runs)",
+      totals: {"runs": 5, "transactions": 4000, "meta_blocks": 16014, "desc_blocks": 4000, "revoke_blocks": 0, "commit_blocks": 4000, "known_blocks": 16004, "known_changed_bytes": 243186, "known_runs": 81194, "new_runs": 7674, "logged_bytes": 98362163, "needed_bytes": 275807}
+    },
+    {
+      id: "fsync10", label: "fsync_bm, every 10 files", files: 20000, freq: 10, fsyncs: 4000, workload_bytes: 81920000,
+      source: "part3/workloads_benchmarks: results/fsync_f10_rep1..5.txt (mean of 5 runs)",
+      totals: {"runs": 5, "transactions": 4001, "meta_blocks": 33719, "desc_blocks": 4005, "revoke_blocks": 0, "commit_blocks": 4001, "known_blocks": 33595, "known_changed_bytes": 1855001, "known_runs": 500610, "new_runs": 82668, "logged_bytes": 170905600, "needed_bytes": 2270314}
+    },
+    {
+      id: "fsync100", label: "fsync_bm, every 100 files", files: 200000, freq: 100, fsyncs: 4000, workload_bytes: 819200000,
+      source: "part3/workloads_benchmarks: results/fsync_f100_rep1..5.txt (mean of 5 runs)",
+      totals: {"runs": 5, "transactions": 4001, "meta_blocks": 218364, "desc_blocks": 4009, "revoke_blocks": 0, "commit_blocks": 4001, "known_blocks": 217283, "known_changed_bytes": 18563907, "known_runs": 5147200, "new_runs": 717641, "logged_bytes": 927229542, "needed_bytes": 22239696}
+    },
+    {
+      id: "varmail1", label: "varmail, 1 thread", fsyncs: null, workload_bytes: null,
+      source: null,
+      totals: null
+    },
+    {
+      id: "varmail10", label: "varmail, 10 threads", fsyncs: null, workload_bytes: null,
+      source: null,
+      totals: null
+    },
+    {
+      id: "kernel", label: "kernel compilation", fsyncs: null, workload_bytes: null,
+      source: null,
+      totals: null
+    },
+  ],
+
+  // Per-commit distribution: quantiles 0..100 %, one run per frequency on a fresh filesystem (KVM guest).
+  // The mount commit and the final sync are included.
+  commits: [
+    { id: "fsync1", label: "fsync every file", source: "commits_f1.log (jbd2_delta_commit tracepoint, bpftrace)",
+      dist: {"commits": 4001, "logged": [20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 24576, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 28672, 40960], "needed": [22, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 25, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 71, 77, 78, 79, 80, 80, 80, 80, 81, 81, 81, 81, 81, 81, 81, 82, 82, 82, 82, 82, 82, 82, 82, 82, 82, 82, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 83, 84, 84, 84, 7940], "min_ratio": 5.2} },
+    { id: "fsync10", label: "fsync every 10 files", source: "commits_f10.log (jbd2_delta_commit tracepoint, bpftrace)",
+      dist: {"commits": 4002, "logged": [20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 28672, 36864, 45056, 49152, 49152, 53248, 53248, 57344, 57344, 57344, 57344, 57344, 61440, 61440, 61440, 61440, 61440, 61440, 61440, 61440, 61440, 61440, 61440, 65536, 65536, 65536, 65536, 65536, 65536, 65536, 65536, 65536, 65536, 65536, 65536, 65536, 65536, 65536, 65536, 65536, 69632, 69632, 69632, 69632, 69632, 69632, 69632, 69632, 73728, 77824, 5197824], "needed": [23, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 25, 25, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 117, 574, 606, 612, 621, 624, 627, 629, 631, 633, 635, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648, 649, 649, 650, 651, 652, 652, 653, 654, 654, 655, 656, 656, 657, 658, 658, 659, 660, 660, 661, 662, 663, 664, 665, 666, 5263, 5727, 6066, 200471], "min_ratio": 5.0} },
+    { id: "fsync100", label: "fsync every 100 files", source: "commits_f100.log (jbd2_delta_commit tracepoint, bpftrace)",
+      dist: {"commits": 4002, "logged": [20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 20480, 81920, 114688, 143360, 196608, 249856, 274432, 311296, 331776, 344064, 360448, 368640, 376832, 385024, 389120, 397312, 401408, 405504, 405504, 409600, 413696, 417792, 417792, 421888, 421888, 425984, 425984, 430080, 430080, 430080, 434176, 434176, 434176, 438272, 438272, 438272, 438272, 442368, 442368, 442368, 442368, 446464, 446464, 446464, 450560, 450560, 450560, 454656, 454656, 458752, 471040, 589824, 741376, 8192000], "needed": [22, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 25, 25, 25, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 28, 2330, 3892, 5881, 6018, 6121, 6167, 6196, 6218, 6230, 6243, 6258, 6270, 6282, 6294, 6305, 6317, 6334, 6369, 6392, 6401, 6407, 6413, 6418, 6424, 6429, 6435, 6441, 6447, 6454, 6462, 6491, 10961, 11271, 11465, 11605, 11780, 11908, 12052, 12162, 12334, 12534, 12751, 13055, 13296, 13825, 16302, 16881, 17505, 17975, 18931, 22705, 27003, 347829], "min_ratio": 4.9} },
+  ],
+
+  // Same patched kernel, delta_stats = 0 (off) and 1 (on), same machine, fresh mkfs per run.
+  // Give one value per run, e.g. off: [1.2, 1.3, ...], on: [...]. Set machine, workload and source too.
+  perturbation: {
+    machine: null, workload: null, source: null,
+    metrics: [
+      { label: "Run time", unit: "s", off: null, on: null },
+      { label: "CPU time", unit: "s", off: null, on: null },
+      { label: "Commit latency", unit: "ms", off: null, on: null },
+      { label: "Peak pre-image memory", unit: "KiB", off: null, on: null }
+    ]
+  },
+
+  // quick group + generic/457, 470, 482. "selected" counts the tests xfstests tried; "skipped" are its "Not run"
+  // (290, of which 148 need reflink, which ext4 does not have). executed = selected - skipped.
+  xfstests: {
+    source: "patched-quick.log and vanilla-recheck.log (17 Nov 2026)",
+    selected: 691, skipped: 290, failed: 4, failed_also_on_vanilla: 4,
+    // 4-5 Dec, same environment: aos-ext/results/SUMMARY-full.md (vanilla-full.log, *-diff3.log, stress455-*)
+    vanilla_full: { selected: 692, skipped: 283, failed: 10, same_failures_both_kernels: 10 },
+    crash455: { patched_runs: 126, patched_failed: 1, vanilla_runs: 128, vanilla_failed: 0 }
+  },
+
+  // ext4 metadata_csum on / off, fsync_bm N=2000 f=1 with the original binary (1000 files), mean of 3 runs.
+  checksums: {
+    source: "results/fsync_patched-series_n2000_f1_csum-{on,off}_r{1,2,3}.txt",
+    needed_on: 136985, needed_off: 105890
+  }
+};

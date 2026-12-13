@@ -1,0 +1,447 @@
+% CS-477 Project 6, final report. Build: pdflatex report (twice).
+% Format limit: 6 to 8 pages.
+\documentclass[10pt,twocolumn,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1.9cm,columnsep=0.7cm]{geometry}
+\usepackage{microtype}
+\usepackage[raggedright]{titlesec}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+
+% \code{a_b()}: verbatim identifier that may break at underscores.
+% Not allowed in captions and headings: use \texttt{a\_b} there.
+\DeclareUrlCommand\code{\urlstyle{tt}}
+\newcommand{\TODO}[1]{\textcolor{red!75!black}{\textbf{[TODO: #1]}}}
+\setlist{nosep,leftmargin=*}
+\setlength{\emergencystretch}{2em}
+
+\title{Measuring the Write Overhead of the ext4 Journal}
+\author{Amine Nouira \and Haytham Malek \and \TODO{full names of the whole team}}
+\date{CS-477 Advanced Operating Systems, Project 6, EPFL, December 2026}
+
+\begin{document}
+\maketitle
+
+%======================================================================
+\section{Introduction}
+\label{sec:intro}
+\TODO{shared, written last}
+% Suggested content:
+%  - Problem: jbd2 logs a full block for every modified metadata block.
+%  - What we built: a patch on Linux 7.1 that measures the bytes that really changed.
+%  - Main results: one number per workload.
+%  - Who did what.
+%======================================================================
+\section{Background: How jbd2 Logs Metadata}
+\label{sec:background}
+
+ext4 delegates journaling to jbd2, a physical redo log~\cite{ostep}. In \texttt{data=ordered} mode
+only metadata is logged, always as whole blocks (4\,KiB here). All code references are to Linux 7.1
+(commit \texttt{8cd9520d}).
+
+\paragraph{Handles and transactions.}
+A file system operation opens a \emph{handle}, which joins the single \emph{running} transaction
+(\code{start_this_handle()}). Many handles share one transaction. Before it modifies a metadata
+buffer, the handle must call \code{jbd2_journal_get_write_access()}, or
+\code{jbd2_journal_get_create_access()} for a newly allocated block that it will fill without
+reading. This attaches the buffer's \code{journal_head} to the transaction: \code{b_transaction}
+points to it, and the buffer is filed on its \code{BJ_Reserved} list. After the modification,
+\code{jbd2_journal_dirty_metadata()} moves the buffer to \code{BJ_Metadata}, the list of blocks to
+log.
+
+\paragraph{Commit.}
+The commit thread runs \code{jbd2_journal_commit_transaction()} on the running transaction $T$:
+\begin{enumerate}
+  \item \code{T_LOCKED}: no new regular handle can join $T$, and the thread waits for the open ones to
+    stop. In \code{T_SWITCH} it releases buffers that were reserved but never modified.
+  \item \code{T_FLUSH}: $T$ becomes the \emph{committing} transaction, and a new running transaction
+    $T{+}1$ can start. File data is submitted, then the revoke blocks.
+  \item \code{T_COMMIT}: each \code{BJ_Metadata} buffer goes through
+    \code{jbd2_journal_write_metadata_buffer()}, which chooses the memory to write to the log. A
+    \emph{descriptor block} holds one tag per logged block, with its home location.
+  \item When these writes are done, the \emph{commit block} is written. Buffers are then handed to
+    $T{+}1$ if it wants them, or kept on a checkpoint list until they reach their home location.
+\end{enumerate}
+
+\paragraph{Frozen buffers.}
+$T{+}1$ may want to modify a buffer that $T$ has not finished with. There is a single in-memory copy
+of the block, so \code{do_get_write_access()} distinguishes three cases:
+\begin{itemize}
+  \item $T$ has not logged the buffer yet (\code{BJ_Metadata}): jbd2 copies it to
+    \code{b_frozen_data}. $T$ will log the frozen copy and $T{+}1$ can modify the buffer.
+  \item $T$ is writing the buffer itself to the log (\code{BH_Shadow} is set and there is no frozen
+    copy): $T{+}1$ sleeps until the write completes.
+  \item $T$ has already logged it: no copy is needed.
+\end{itemize}
+In all cases the buffer stays on $T$, and \code{b_next_transaction} is set to $T{+}1$.
+
+\paragraph{Revokes.}
+When a metadata block is freed, replaying an old image of it could overwrite its new owner's data.
+\code{jbd2_journal_revoke()} therefore records the block number, and the commit writes it in a
+\emph{revoke block}. The freed block itself is not logged by that transaction.
+%======================================================================
+\section{Motivational Experiments}
+\label{sec:motivation}
+\TODO{Nils and Haytham}
+% Suggested content:
+%  - Setup: ext4, \texttt{data=ordered}, no fast commit, machine, disk.
+%  - For X fsyncs: number of real commits, for each fsync frequency.
+%  - jbd2 statistics collected with bpftrace (commit latency, handles and blocks per transaction).
+%======================================================================
+\section{Capturing Pre- and Post-Images}
+\label{sec:capture}
+
+\begin{figure*}[t]
+  \centering
+  % One metadata buffer B across two transactions. x axis = time (not to scale).
+\begin{tikzpicture}[x=0.88cm,y=0.62cm,font=\footnotesize,
+  bar/.style={draw=black!65,line width=0.4pt},
+  ev/.style={densely dashed,black!55,line width=0.4pt},
+  lab/.style={anchor=east,align=right}]
+  \definecolor{vz}{RGB}{222,226,230}
+  \definecolor{vo}{RGB}{173,205,235}
+  \definecolor{vt}{RGB}{250,207,150}
+  % transactions
+  \node[lab] at (-0.1,6.5) {transaction $T$};
+  \draw[bar,fill=white] (0,6.1) rectangle node{running} (5.2,6.9);
+  \draw[bar,fill=black!8] (5.2,6.1) rectangle node{locked} (6.8,6.9);
+  \draw[bar,fill=black!16] (6.8,6.1) rectangle node{committing} (14.2,6.9);
+  \node[lab] at (-0.1,5.3) {transaction $T{+}1$};
+  \draw[bar,fill=white] (6.8,4.9) rectangle node{running} (16,5.7);
+  % buffer
+  \node[lab] at (-0.1,3.9) {buffer $B$ in memory};
+  \draw[bar,fill=vz] (0,3.5) rectangle node{$v_0$} (2.6,4.3);
+  \draw[bar,fill=vo] (2.6,3.5) rectangle node{$v_1$ ($T$'s changes)} (9.3,4.3);
+  \draw[bar,fill=vt] (9.3,3.5) rectangle node{$v_2$ ($T{+}1$'s changes)} (16,4.3);
+  % copies
+  \node[lab] at (-0.1,2.7) {\texttt{b\_delta\_pre}};
+  \draw[bar,fill=vz] (1.2,2.3) rectangle node{$v_0$: pre-image of $T$} (11,3.1);
+  \draw[bar,fill=vo] (13.5,2.3) rectangle node{$v_1$} (16,3.1);
+  \node[lab] at (-0.1,1.6) {\texttt{b\_delta\_next\_pre}};
+  \draw[bar,fill=vo] (8.2,1.2) rectangle node{$v_1$: pre-image of $T{+}1$} (13.5,2.0);
+  \draw[-{Stealth[length=4pt]},line width=0.6pt] (13.5,1.6) -- (14.3,1.6) -- (14.3,2.25);
+  \node[lab] at (-0.1,0.5) {\texttt{b\_frozen\_data}};
+  \draw[bar,fill=vo] (8.2,0.1) rectangle node{$v_1$: logged by $T$} (13.5,0.9);
+  % events
+  \foreach \x/\n in {1.2/1,8.2/2,11/3,13.5/4} {
+    \draw[ev] (\x,-0.1) -- (\x,7.25);
+    \node[circle,draw,fill=white,inner sep=1pt,font=\scriptsize\bfseries] at (\x,7.55) {\n};
+  }
+  \draw[-{Stealth[length=4pt]}] (0,-0.25) -- (16,-0.25) node[anchor=north east] {time};
+\end{tikzpicture}
+  \caption{One buffer modified by two consecutive transactions (time not to scale).
+    (1)~$T$ gets write access: the pre-image $v_0$ is saved.
+    (2)~$T{+}1$ gets write access before $T$ has logged the buffer: jbd2 freezes $v_1$, and we save
+    $v_1$ as the pre-image of $T{+}1$.
+    (3)~$T$ logs the frozen copy: we compare it with $v_0$ and free $v_0$.
+    (4)~$T$ is done with the buffer: it is refiled to $T{+}1$, and its pre-image moves with it.}
+  \label{fig:timeline}
+\end{figure*}
+
+For each block logged by a transaction $T$, we need its content before any handle of $T$ modified it
+(\emph{pre-image}) and the content that $T$ commits (\emph{post-image}). Figure~\ref{fig:timeline}
+shows the case that constrains the design, a buffer used by two transactions at once.
+
+\subsection{Pre-image: on attachment}
+
+\code{do_get_write_access()} has exactly two places where a buffer becomes part of $T$, and we copy
+the buffer at both:
+\begin{itemize}
+  \item the buffer belongs to no transaction and is filed on $T$. The copy goes to a new
+    \code{journal_head} field, \code{b_delta_pre}, under the buffer lock and \code{b_state_lock};
+  \item the buffer still belongs to the committing transaction, and \code{b_next_transaction} is set
+    to $T$. The copy goes to \code{b_delta_next_pre}, under \code{b_state_lock} only, because jbd2 has
+    already released the buffer lock.
+\end{itemize}
+Later calls by handles of $T$ find the buffer attached and return early, so there is one copy per
+buffer and transaction, whatever the number of handles.
+
+\subsection{Post-image: when jbd2 picks the bytes}
+
+\code{jbd2_journal_write_metadata_buffer()} decides, under \code{b_state_lock}, what is written to the
+log: \code{b_frozen_data} if it exists, and the buffer otherwise. We compare exactly that memory with
+the pre-image, at that point. The comparison runs after jbd2's frozen trigger, which can still change
+the block: ext4 uses it to checksum orphan-file blocks. It runs before \emph{escaping}, which replaces
+the first four bytes of a block that starts with the journal's magic number and is undone at replay.
+
+\subsection{Rejected alternatives}
+
+\begin{table}[t]
+  \centering\small
+  \begin{tabularx}{\columnwidth}{@{}lX@{}}
+    \toprule
+    Capture point & Why not \\
+    \midrule
+    \multicolumn{2}{@{}l}{\emph{Pre-image}}\\
+    \texttt{dirty\_metadata()} & The buffer is already modified. \\
+    Start of each handle & The blocks are not known yet, and handles of one transaction would be counted separately. \\
+    Hooks in ext4 & Many call sites. jbd2 already has one common entry point. \\
+    Read from disk & Extra IO, and the home location can be older than the last commit. \\
+    \midrule
+    \multicolumn{2}{@{}l}{\emph{Post-image}}\\
+    \texttt{jbd2\_journal\_stop()} & End of a handle. Other handles of $T$ can still modify the block. \\
+    After the commit & $T{+}1$ may have modified the buffer. \\
+    Start of the commit & Would duplicate jbd2's choice between buffer and frozen copy. \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Capture points we rejected.}
+  \label{tab:alternatives}
+\end{table}
+
+Table~\ref{tab:alternatives} lists the other points we considered. The two we kept are the last
+moment at which the old content is guaranteed to be intact, and the only moment at which jbd2 itself
+names the bytes it logs.
+
+\subsection{Edge cases}
+\label{sec:edge}
+
+\paragraph{New blocks.}
+After \code{jbd2_journal_get_create_access()} the old content is meaningless. We mark the slot as
+\emph{new} and compare the post-image with zeroes. This matches how ext4 uses these blocks: a new
+directory block, for instance, is zeroed in memory before ``.''\ and ``..''\ are written. New blocks
+have their own counters, so charging them as full blocks remains possible.
+
+\paragraph{Freed blocks.}
+A freed block has no post-image in the log, so no payload is counted and its pre-image is dropped. We
+count the revoke records where they are written, in \code{write_one_revoke_record()}: 8 bytes each
+with the journal's 64-bit feature, 4 otherwise.
+
+\paragraph{Missing pre-images.}
+If the copy cannot be allocated, the operation continues normally and the block is charged as a full
+4\,KiB. The \code{nopre_blocks} counter makes this visible. It was 0 in every workload run with capture enabled.
+Section~\ref{sec:correctness} also reports runs where we force it.
+% results/test-delta_patched-series{,-debug}.txt, results/fsync_patched-series_n2000_f1*.txt,
+% aos-ext/nils/results/dev/fsync_{f1,f10,f100}.txt: nopre_blocks 0
+
+\paragraph{Checksums.}
+jbd2's own checksums, in descriptor tags and commit blocks, belong to the log format and are not
+counted. ext4's checksums inside metadata blocks are block content, which recovery must restore, so
+they count as changed bytes. Their weight is not negligible. With 2000 fsyncs on 1000 files (three runs
+each), the lower bound is 137.0\,KB on a default file system and 105.9\,KB on one formatted without
+\texttt{metadata\_csum}, which is 23\,\% less. The journal writes the same 49.1\,MB in both cases.
+% needed_bytes, mean of r1..r3: results/fsync_patched-series_n2000_f1_csum-on_r{1,2,3}.txt
+%   (138303+129854+142799)/3 = 136985; csum-off_r{1,2,3}: (107303+108121+102245)/3 = 105890.
+% logged_bytes: 49131520..49156096. Old fsync_bm: N=2000 creates 1000 files, 2000 fsyncs.
+%======================================================================
+\section{Architecture and Interface}
+\label{sec:architecture}
+
+The instrumentation is a series of three patches: counters for what the journal writes, pre- and
+post-image capture, and tracepoints. It adds 705 lines, of which 462 are in two new files,
+\code{fs/jbd2/delta.c} and \code{delta.h}. The existing jbd2 code only gains calls to
+small hooks. With \code{CONFIG_JBD2_DELTA_STATS=n} the hooks are empty inline functions.
+% git diff --stat 8cd9520d..HEAD in linux/: 705 insertions; delta.c 356 + delta.h 106
+
+\paragraph{Collecting images.}
+The two pre-image slots live in the \code{journal_head} and are protected by the existing
+\code{b_state_lock}. They follow the buffer:
+\begin{itemize}
+  \item \emph{logged}: compare, then free \code{b_delta_pre};
+  \item \emph{refiled} to the next transaction: \code{b_delta_next_pre} becomes \code{b_delta_pre};
+  \item \emph{unfiled} (forgotten, aborted, or end of commit): free both.
+\end{itemize}
+The copy is taken inside a spinlock section, where we cannot sleep. When memory is needed, we drop the
+locks, allocate with \code{GFP_NOFS}, and restart the function from its beginning. jbd2 does the same
+for \code{b_frozen_data}, but that allocation must not fail, and ours may.
+
+\paragraph{Gathering statistics.}
+Comparison works one machine word at a time and only looks at individual bytes when two words differ.
+It yields the changed bytes, the number of runs of consecutive changed bytes, and the first and last
+changed offsets. Counts accumulate in the transaction, where only the commit thread writes them, and
+are added to the per-journal totals under \code{j_history_lock} at the end of the commit.
+
+\paragraph{Exposing them.}
+\begin{itemize}
+  \item \code{/proc/fs/jbd2/<dev>/delta} gives the totals since mount, next to jbd2's own \code{info}
+    file. Writing to it resets them.
+  \item The \code{jbd2_delta_commit} tracepoint fires once per transaction with its main counts. It
+    gives the per-commit distributions of Section~\ref{sec:evaluation}.
+  \item The \code{jbd2_delta_block} tracepoint fires once per logged block, with its block number,
+    changed bytes and runs.
+  \item \code{/sys/module/jbd2/parameters/delta_stats} turns capture on and off at run time. With
+    capture off there are no copies and no comparisons, which isolates their cost
+    (Section~\ref{sec:perturbation}).
+\end{itemize}
+
+\paragraph{Definitions.}
+Two derived totals are used in the rest of this report:
+\begin{align*}
+  \textit{logged} &= 4096 \times (\textit{metadata} + \textit{descriptor}\\
+                  &\qquad\quad\; + \textit{revoke} + \textit{commit blocks})\\
+  \textit{needed} &= \textit{changed bytes of known blocks}\\
+                  &\quad + \textit{non-zero bytes of new blocks}\\
+                  &\quad + 4096 \times \textit{blocks without pre-image}\\
+                  &\quad + \textit{revoke record bytes}
+\end{align*}
+\emph{Needed} is the number of literal bytes that a redo log with byte granularity would have to
+store. It is a lower bound for such a log, because it leaves out the encoding: offsets, lengths, block
+numbers, and the commit record. The number of runs is reported so that a per-run header can be added.
+%======================================================================
+\section{Correctness}
+\label{sec:correctness}
+\TODO{co-review with Haytham}
+
+We argue first that the deltas are right, then that jbd2 still behaves as before.
+
+\subsection{Deltas are consistent and transaction-scoped}
+
+\paragraph{The pre-image contains nothing from $T$.}
+Every handle of $T$ needs write access before it modifies a buffer. The copy is made under
+\code{b_state_lock}, before the buffer is visibly attached to $T$. A concurrent handle of $T$ therefore
+either waits for this lock or, on jbd2's lockless fast path, sees the attachment only after the copy is
+complete: the existing write barrier that orders the attachment also covers our slot.
+
+\paragraph{The pre-image contains everything before $T$.}
+If the buffer had no transaction, no earlier transaction is still using it. If it belonged to the
+committing transaction $T{-}1$, all handles of $T{-}1$ have stopped, since $T$ can only start after
+that. The buffer then holds the final content of $T{-}1$, which is also what a frozen copy contains.
+
+\paragraph{The post-image is what $T$ commits.}
+A frozen copy no longer changes, apart from escaping. If there is none, the buffer itself is logged,
+and it cannot change during the comparison: a handle of $T{+}1$ needs \code{b_state_lock} to get
+access, and then either freezes the buffer first or waits for the log write.
+
+\medskip\noindent
+Each delta therefore compares the state at the start of $T$ with the state $T$ commits. When $T$
+and $T{+}1$ both log a buffer, the pre-image of $T{+}1$ equals the post-image of $T$, so no change is lost
+or counted twice.
+
+\subsection{jbd2 semantics are unchanged}
+
+\paragraph{Data.}
+The instrumentation only reads buffers and frozen copies. It writes only to its own fields and its own
+memory. The set of logged blocks, their content, the tags and the checksums are chosen by unmodified
+code, so the on-disk format and recovery are unaffected.
+
+\paragraph{Ordering.}
+We issue no IO, and the commit performs the same steps in the same order. Timing does change, so commits
+can group operations differently than on an uninstrumented kernel. jbd2 allows any such grouping.
+
+\paragraph{Locking.}
+The commit path gains no sleeping operation. The only new one is the allocation in
+\code{do_get_write_access()}, made with both locks released. The function then restarts and checks all
+of its conditions again, because the buffer may have been attached, logged or unfiled meanwhile. One
+intermediate state deserves attention: we can release \code{b_state_lock} when
+\code{b_frozen_data} is already set but \code{b_next_transaction} is not. Unmodified jbd2 also reaches
+this state, when the commit thread makes a copy in order to escape a block, and
+\code{do_get_write_access()} has a branch for it. The frozen copy equals the buffer at that point, so
+$T$ logs the right content in either case.
+
+\paragraph{Memory.}
+A buffer has at most two pre-images, one per transaction that uses it, and they are freed at the latest
+when it leaves those transactions.
+
+\subsection{Evidence}
+
+\paragraph{Accounting.}
+Our test script creates, renames, truncates and deletes files, forces revokes, and runs concurrent
+writers against forced commits so that buffers get frozen. It then checks that every logged block is
+classified exactly once, and that for each transaction our block count equals the one in jbd2's own
+\code{jbd2_run_stats} tracepoint. Both checks pass, and Table~\ref{tab:testdelta} shows that the
+runs covered new blocks, frozen copies and revokes, but no missing pre-image. The debug kernel, with KASAN, lockdep and kmemleak, reported nothing.
+
+\begin{table}[t]
+  \centering\small
+  % results/test-delta_patched-series.txt and results/test-delta_patched-series-debug.txt
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+     & Normal & Debug \\
+    \midrule
+    Transactions, all matching jbd2 & 859 & 889 \\
+    Metadata blocks logged & 7324 & 9660 \\
+    \quad known pre-image & 7182 & 9120 \\
+    \quad new block & 142 & 540 \\
+    \quad missing pre-image & 0 & 0 \\
+    Logged from a frozen copy & 55 & 227 \\
+    Revoke records & 537 & 535 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Coverage of the accounting test on the normal and the debug kernel.}
+  \label{tab:testdelta}
+\end{table}
+
+\paragraph{Regression tests.}
+We ran the \texttt{quick} group of xfstests~\cite{xfstests}, plus generic/455, 457, 470 and 482, on the
+patched and on the unmodified kernel. Of the 692 selected tests, 283 were skipped by xfstests as not
+applicable to our setup (mostly reflink and deduplication, which ext4 lacks) and 409 ran. Run in the same
+environment, the two kernels fail the same 10 tests, each in three runs out of three: six of them need
+encryption keys that our test VM cannot provide, and none of the 10 is specific to the patched kernel.
+The crash-consistency tests generic/455 and 482 record every write and check the file system at many
+simulated crash points. generic/455 failed once in 126 runs on the patched kernel (a file content
+mismatch after replay) and never in 128 runs on the unmodified kernel. Such a difference is within noise
+at this sample size, but we cannot rule out a rare problem.
+% aos-ext/results/SUMMARY-full.md: vanilla-full.log (409 ran, 10 failed, 283 not run), patched-quick.log
+% (17 Nov, before keyutils: 401 ran, 4 failed), vanilla-diff3.log / patched-diff3.log (same 10 failures 3/3),
+% stress455-{patched,vanilla}-{1..8}.log (120/120 each).
+
+\paragraph{Failure paths.}
+On the debug kernel, we made the pre-image allocation fail in 30\,\% and in 100\,\% of cases, with
+1\,KiB and 4\,KiB blocks. The 11\,081 lost pre-images caused no file system error. The affected blocks
+were charged as full blocks, every block was still classified exactly once, and the files were intact
+after a remount. We also aborted the journal under load 40 times with capture enabled, through a forced
+shutdown (with and without a final log flush), a failing device, failing writes, and a reported file
+system error. Each time, every allocated pre-image was freed, unmount and journal replay succeeded, and
+\texttt{e2fsck} found no error. KASAN, lockdep and kmemleak reported nothing in any of these runs.
+% results/dev/faults/nomem_{4k,1k}_p{30,100}.txt: pre_nomem 843+2632+1733+5873 = 11081
+% results/dev/faults/abort_4k_on.txt (15), abort_1k_on.txt (15), abort_4k_dmerror_on.txt (10)
+%======================================================================
+\section{Evaluation}
+\label{sec:evaluation}
+\TODO{Nils}
+% Suggested content:
+%  - Workloads: fsync\_bm (3 frequencies, corrected binary), varmail (1 and 10 threads), kernel compilation.
+%  - Per commit: distribution of logged, minimum and workload bytes.
+%  - Amplification: logged and minimum bytes over workload bytes.
+%  - Sources of overhead: partial blocks, descriptor and commit blocks, revokes.
+%======================================================================
+\section{Perturbation}
+\label{sec:perturbation}
+\TODO{Haytham}
+% Suggested content:
+%  - Method: same kernel and machine, \texttt{delta\_stats} on and off, at least 5 runs each.
+%  - Run time, CPU time, commit latency, throughput.
+%  - Memory used by the pre-images.
+%======================================================================
+\section{Limitations}
+\label{sec:limitations}
+
+\begin{itemize}
+  \item \textbf{Log writes only.} \emph{Logged} does not include the later checkpoint writes to the
+    blocks' home locations, nor updates of the journal superblock. Fast commit is not instrumented.
+  \item \textbf{Logical pre-images.} ext4 sometimes initialises a block in memory instead of reading
+    it: the bitmaps of an uninitialised group, or an inode-table block in which all other inodes are
+    free. Our pre-image is then the initialised block, not the bytes on disk.
+  \item \textbf{Buffers attached without write access.} \code{jbd2_journal_forget()} can attach a
+    freed buffer to the running transaction without going through a capture point. If that transaction
+    logged the block again, it would be charged as a full block. We never observed this.
+  \item \textbf{Switching and resetting.} Blocks attached while capture is off have no pre-image and
+    count as full blocks, so \emph{needed} is meaningless for such runs. The counters should be reset
+    when the journal is idle, because a reset does not affect a commit already in progress.
+  \item \textbf{Failed commits.} Blocks are counted when they are prepared for the log. If the journal
+    aborts, the totals can include blocks that never became durable.
+\end{itemize}
+%======================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+\TODO{shared, written last}
+% Suggested content:
+%  - How far the journal is from the lower bound, per workload.
+%  - Where most of the overhead comes from.
+%======================================================================
+\begin{thebibliography}{9}
+\bibitem{ostep} R.~Arpaci-Dusseau and A.~Arpaci-Dusseau. \emph{Operating Systems: Three Easy
+  Pieces}, chapter ``Crash Consistency: FSCK and Journaling''.
+\bibitem{fastcommit} H.~Shirwadkar, S.~Kadekodi, and T.~Ts'o. FastCommit: Resource-efficient,
+  Performant and Cost-effective File System Journaling. \emph{USENIX ATC}, 2024.
+\bibitem{xfstests} xfstests, commit \texttt{d07dca72}. \url{https://github.com/kdave/xfstests}.
+\end{thebibliography}
+
+\end{document}

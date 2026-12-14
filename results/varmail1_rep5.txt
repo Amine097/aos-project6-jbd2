@@ -1,4 +1,4 @@
-== varmail label=varmail10 workload=varmail_10.f dev=/dev/vda 2026-12-07T19:29:56+01:00 ==
+== varmail label=varmail1 workload=varmail_1.f dev=/dev/vda 2026-12-14T18:18:39+01:00 ==
 kernel: Linux version 7.1.0+ (depo@depo-VMware20-1) (gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT_DYNAMIC Sun Nov 22 15:30:39 CET 2026
 cpu: QEMU Virtual CPU version 2.5+, 2 CPUs, 2020896 kB
 mount: /dev/vda /tmp/aos-varmail-mnt ext4 rw,relatime,data=ordered 0 0
@@ -6,70 +6,70 @@ Filesystem features:      has_journal ext_attr resize_inode dir_index orphan_fil
 -- jbd2 before
 0 transactions (0 requested), each up to 5461 blocks
 Filebench Version 1.5-alpha3
-0.001: Allocated 177MB of shared memory
-0.077: Varmail Version 3.0 personality successfully loaded
-0.077: Populating and pre-allocating filesets
-0.127: bigfileset populated: 10000 files, avg. dir. width = 1000000, avg. dir. depth = 0.7, 0 leafdirs, 154.084MB total size
-0.129: Removing bigfileset tree (if exists)
-0.164: Pre-allocating directories in bigfileset tree
-0.176: Pre-allocating files in bigfileset tree
-1.546: Waiting for pre-allocation to finish (in case of a parallel pre-allocation)
-1.546: Population and pre-allocation of filesets completed
-1.549: Starting 1 filereader instances
-2.657: Running...
-62.720: Run took 60 seconds...
-62.723: Per-Operation Breakdown
-closefile4           25379ops      423ops/s   0.0mb/s    0.006ms/op [0.001ms - 3.819ms]
-readfile4            25379ops      423ops/s   6.4mb/s    0.222ms/op [0.004ms - 14.746ms]
-openfile4            25379ops      423ops/s   0.0mb/s    0.053ms/op [0.007ms - 8.919ms]
-closefile3           25379ops      423ops/s   0.0mb/s    0.012ms/op [0.001ms - 5.819ms]
-fsyncfile3           25379ops      423ops/s   0.0mb/s   10.459ms/op [3.248ms - 31.985ms]
-appendfilerand3      25383ops      423ops/s   3.3mb/s    0.185ms/op [0.010ms - 15.435ms]
-readfile3            25383ops      423ops/s   6.4mb/s    0.227ms/op [0.005ms - 17.582ms]
-openfile3            25383ops      423ops/s   0.0mb/s    0.054ms/op [0.007ms - 8.434ms]
-closefile2           25383ops      423ops/s   0.0mb/s    0.012ms/op [0.001ms - 5.756ms]
-fsyncfile2           25383ops      423ops/s   0.0mb/s    9.985ms/op [3.296ms - 40.158ms]
-appendfilerand2      25389ops      423ops/s   3.3mb/s    0.154ms/op [0.008ms - 12.787ms]
-createfile2          25389ops      423ops/s   0.0mb/s    0.390ms/op [0.069ms - 18.965ms]
-deletefile1          25388ops      423ops/s   0.0mb/s    1.645ms/op [0.085ms - 26.688ms]
-62.723: IO Summary: 329976 ops 5494.042 ops/s 845/845 rd/wr  19.4mb/s 1.800ms/op
-62.723: Shutting down processes
-wall_time_seconds: 63.995927
+0.002: Allocated 177MB of shared memory
+0.090: Varmail Version 3.0 personality successfully loaded
+0.091: Populating and pre-allocating filesets
+0.148: bigfileset populated: 10000 files, avg. dir. width = 1000000, avg. dir. depth = 0.7, 0 leafdirs, 154.084MB total size
+0.152: Removing bigfileset tree (if exists)
+0.195: Pre-allocating directories in bigfileset tree
+0.211: Pre-allocating files in bigfileset tree
+1.627: Waiting for pre-allocation to finish (in case of a parallel pre-allocation)
+1.627: Population and pre-allocation of filesets completed
+1.629: Starting 1 filereader instances
+2.694: Running...
+62.729: Run took 60 seconds...
+62.731: Per-Operation Breakdown
+closefile4           8578ops      143ops/s   0.0mb/s    0.004ms/op [0.001ms - 0.229ms]
+readfile4            8578ops      143ops/s   2.4mb/s    0.075ms/op [0.012ms - 3.070ms]
+openfile4            8578ops      143ops/s   0.0mb/s    0.034ms/op [0.025ms - 0.339ms]
+closefile3           8578ops      143ops/s   0.0mb/s    0.010ms/op [0.007ms - 0.689ms]
+fsyncfile3           8578ops      143ops/s   0.0mb/s    2.871ms/op [1.107ms - 11.033ms]
+appendfilerand3      8579ops      143ops/s   1.1mb/s    0.069ms/op [0.018ms - 2.499ms]
+readfile3            8579ops      143ops/s   1.8mb/s    0.100ms/op [0.013ms - 7.563ms]
+openfile3            8579ops      143ops/s   0.0mb/s    0.036ms/op [0.026ms - 2.165ms]
+closefile2           8579ops      143ops/s   0.0mb/s    0.011ms/op [0.007ms - 1.140ms]
+fsyncfile2           8579ops      143ops/s   0.0mb/s    3.242ms/op [1.945ms - 31.295ms]
+appendfilerand2      8579ops      143ops/s   1.1mb/s    0.075ms/op [0.036ms - 2.242ms]
+createfile2          8579ops      143ops/s   0.0mb/s    0.144ms/op [0.084ms - 2.509ms]
+deletefile1          8579ops      143ops/s   0.0mb/s    0.220ms/op [0.123ms - 3.917ms]
+62.734: IO Summary: 111522 ops 1857.626 ops/s 286/286 rd/wr   6.4mb/s 0.530ms/op
+62.734: Shutting down processes
+wall_time_seconds: 63.980406
 -- jbd2 after
-10875 transactions (10875 requested), each up to 5461 blocks
+17158 transactions (17158 requested), each up to 5461 blocks
 average: 
   0ms waiting for transaction
-  2ms request delay
-  5ms running transaction
+  0ms request delay
+  1ms running transaction
   0ms transaction was being locked
   0ms flushing data (in ordered mode)
-  5ms logging transaction
-  5474us average transaction commit time
-  25 handles per transaction
-  17 blocks per transaction
-  19 logged blocks per transaction
+  2ms logging transaction
+  2636us average transaction commit time
+  6 handles per transaction
+  6 blocks per transaction
+  8 logged blocks per transaction
 -- jbd2 delta
 blocksize 4096
 capture 1
-pre_copies 190869
+pre_copies 105496
 pre_nomem 0
-transactions 10875
-meta_blocks 191222
-known_blocks 190722
-known_changed_bytes 3582863
-known_span_bytes 169424305
-known_runs 1246909
-unchanged_blocks 22262
-new_blocks 500
-new_nonzero_bytes 181794
-new_runs 34364
+transactions 17158
+meta_blocks 105552
+known_blocks 105496
+known_changed_bytes 1692746
+known_span_bytes 60945169
+known_runs 554347
+unchanged_blocks 17157
+new_blocks 56
+new_nonzero_bytes 178366
+new_runs 29026
 nopre_blocks 0
-frozen_blocks 12989
-desc_blocks 10877
-tag_bytes 3233584
-revoke_blocks 149
-revoke_records 154
-revoke_record_bytes 1232
-commit_blocks 10875
-logged_bytes 872951808
-needed_bytes 3765889
+frozen_blocks 76
+desc_blocks 17160
+tag_bytes 1963392
+revoke_blocks 0
+revoke_records 0
+revoke_record_bytes 0
+commit_blocks 17158
+logged_bytes 572907520
+needed_bytes 1871112

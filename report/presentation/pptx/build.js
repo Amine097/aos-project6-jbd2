@@ -174,6 +174,11 @@ function timing(entries) {
   const parts = W2.map(w => { const t = w.totals, K = 4096, p = [t.needed_bytes, t.meta_blocks * K - t.needed_bytes, (t.desc_blocks + t.revoke_blocks) * K, t.commit_blocks * K], S = p.reduce((a, b) => a + b, 0); return p.map(v => v / S); });
   for (const f of Object.keys(zip.files).filter(f => /ppt\/charts\/chart\d+\.xml$/.test(f))) {
     let x = await zip.file(f).async('string');
+    // pptxgenjs writes one-level categories as multiLvlStrRef: PowerPoint shows them, but other viewers
+    // (phones, Google Slides, Keynote) fall back to 1, 2, 3... Write a plain strRef instead.
+    x = x.replace(/<c:multiLvlStrRef>\s*(<c:f>[^<]*<\/c:f>)\s*<c:multiLvlStrCache>\s*(<c:ptCount val="\d+"\/>)\s*<c:lvl>([\s\S]*?)<\/c:lvl>\s*<\/c:multiLvlStrCache>\s*<\/c:multiLvlStrRef>/g,
+      '<c:strRef>$1<c:strCache>$2$3</c:strCache></c:strRef>');
+    zip.file(f, x);
     if (!x.includes('unchanged part of metadata blocks')) continue;
     let k = -1;
     x = x.replace(/<c:ser>[\s\S]*?<\/c:ser>/g, ser => {

@@ -1,0 +1,36 @@
+#!/usr/bin/env bpftrace
+
+/*
+ * Collect per-journal byte-delta statistics.
+ * Usage: sudo bpftrace scripts/jbd2-delta.bt <encoded-dev>
+ *
+ * Compute encoded-dev as (major << 20) | minor from lsblk -no MAJ:MIN.
+ * Requires the Part 1 jbd2 delta tracepoints.
+ */
+
+BEGIN
+{
+    printf("Tracing jbd2 delta commits. Press Ctrl+C to stop.\n");
+}
+
+tracepoint:jbd2:jbd2_delta_commit
+/args->dev == $1/
+{
+    @delta_transactions = count();
+
+    @metadata_blocks = sum(args->meta_blocks);
+    @descriptor_blocks = sum(args->desc_blocks);
+    @revoke_blocks = sum(args->revoke_blocks);
+    @commit_blocks = sum(args->commit_blocks);
+
+    @known_blocks = sum(args->known_blocks);
+    @new_blocks = sum(args->new_blocks);
+    @nopre_blocks = sum(args->nopre_blocks);
+
+    @known_changed_bytes = sum(args->known_changed);
+    @new_changed_bytes = sum(args->new_changed);
+
+    @frozen_blocks = sum(args->frozen_blocks);
+    @revoke_records = sum(args->revoke_records);
+    @revoke_bytes = sum(args->revoke_bytes);
+}

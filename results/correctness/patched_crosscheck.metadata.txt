@@ -1,0 +1,4 @@
+kernel: 7.1.0-aos+
+device: /dev/sdb1 (8:17 / encoded=8388625)
+benchmark: fsync_bm N=200 size=4096 freq=1
+time: 2026-11-18T13:32:00+01:00

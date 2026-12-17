@@ -1,0 +1,10 @@
+Source d07dca72d2455f4ba8c660ad4c008541ccccb707. Predicted limits from source, with zero observed skips.
+TEST and SCRATCH each have 8388608 512-byte sectors (4 GiB).
+generic/048: requires 10 GiB free on SCRATCH; outside quick.
+generic/781: requires a 16 GiB SCRATCH device; quick, let _require_scratch_size record the skip.
+generic/793: requires a 16 GiB SCRATCH device; quick, let _require_scratch_size record the skip.
+ext4/046: requires a 6 GiB SCRATCH device; quick, let _require_scratch_size record the skip.
+ext4/060: requires a 9 GiB SCRATCH device; quick, let _require_scratch_size_nocheck record the skip.
+generic/620: 4 GiB device-size threshold, equal to observed device size; confirm during actual run.
+generic/455 and generic/482: outside quick and no 10 GiB prerequisite in this revision; 200 MiB initial thin-volume size with scaling, plus thin-pool, log-writes, and replay-log.
+No tests manually excluded.

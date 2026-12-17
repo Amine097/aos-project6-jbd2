@@ -22,3 +22,6 @@ bzImage
 .DS_Store
 /ci-linux/
 /linux-debug/
+
+# Machine-specific xfstests config (copy config/xfstests.local.config.example)
+/config/xfstests.local.config

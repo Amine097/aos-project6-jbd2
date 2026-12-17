@@ -1,0 +1,75 @@
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #3 SMP PREEMPT_DYNAMIC Tue Nov 17 18:01:14 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455         12s
+generic/482         25s
+generic/794        [failed, exit status 1]- output mismatch (see /home/ezzed/aos-ext/results/current/generic/794.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/aos-ext/results/current/generic/794.out.bad': Operation not permitted
+    --- /home/ezzed/aos-ext/xfstests/tests/generic/794.out	2026-11-17 17:11:36.824015432 +0100
+    +++ /home/ezzed/aos-ext/results/current/generic/794.out.bad	2026-11-17 18:02:39.000000000 +0100
+    @@ -1,4 +1,4 @@
+     QA output created by 794
+     append_write
+    -truncate_up
+    -fallocate
+    +append_write: file size rolled back after shutdown+remount: 4080 != 8192
+    +(see /home/ezzed/aos-ext/results/current/generic/794.full for details)
+    ...
+    (Run 'diff -u /home/ezzed/aos-ext/xfstests/tests/generic/794.out /home/ezzed/aos-ext/results/current/generic/794.out.bad'  to see the entire diff)
+mv: failed to preserve ownership for '/home/ezzed/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455 generic/482 generic/794
+Failures: generic/794
+Failed 1 of 3 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #3 SMP PREEMPT_DYNAMIC Tue Nov 17 18:01:14 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  12s ...  10s
+generic/482  25s ...  26s
+generic/794        [failed, exit status 1]- output mismatch (see /home/ezzed/aos-ext/results/current/generic/794.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/aos-ext/results/current/generic/794.out.bad': Operation not permitted
+    --- /home/ezzed/aos-ext/xfstests/tests/generic/794.out	2026-11-17 17:11:36.824015432 +0100
+    +++ /home/ezzed/aos-ext/results/current/generic/794.out.bad	2026-11-17 18:03:17.000000000 +0100
+    @@ -1,4 +1,4 @@
+     QA output created by 794
+     append_write
+    -truncate_up
+    -fallocate
+    +append_write: file size rolled back after shutdown+remount: 4080 != 8192
+    +(see /home/ezzed/aos-ext/results/current/generic/794.full for details)
+    ...
+    (Run 'diff -u /home/ezzed/aos-ext/xfstests/tests/generic/794.out /home/ezzed/aos-ext/results/current/generic/794.out.bad'  to see the entire diff)
+mv: failed to preserve ownership for '/home/ezzed/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455 generic/482 generic/794
+Failures: generic/794
+Failed 1 of 3 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #3 SMP PREEMPT_DYNAMIC Tue Nov 17 18:01:14 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  10s ...  10s
+generic/482  26s ...  28s
+generic/794        [failed, exit status 1]- output mismatch (see /home/ezzed/aos-ext/results/current/generic/794.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/aos-ext/results/current/generic/794.out.bad': Operation not permitted
+    --- /home/ezzed/aos-ext/xfstests/tests/generic/794.out	2026-11-17 17:11:36.824015432 +0100
+    +++ /home/ezzed/aos-ext/results/current/generic/794.out.bad	2026-11-17 18:03:59.000000000 +0100
+    @@ -1,4 +1,4 @@
+     QA output created by 794
+     append_write
+    -truncate_up
+    -fallocate
+    +append_write: file size rolled back after shutdown+remount: 4080 != 8192
+    +(see /home/ezzed/aos-ext/results/current/generic/794.full for details)
+    ...
+    (Run 'diff -u /home/ezzed/aos-ext/xfstests/tests/generic/794.out /home/ezzed/aos-ext/results/current/generic/794.out.bad'  to see the entire diff)
+mv: failed to preserve ownership for '/home/ezzed/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455 generic/482 generic/794
+Failures: generic/794
+Failed 1 of 3 tests
+

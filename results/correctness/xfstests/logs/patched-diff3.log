@@ -1,0 +1,481 @@
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #5 SMP PREEMPT_DYNAMIC Fri Dec  4 16:11:30 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+ext4/024           - output mismatch (see /home/ezzed/projects/aos/aos-ext/results/current/ext4/024.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/ext4/024.out.bad': Operation not permitted
+    --- /home/ezzed/projects/aos/aos-ext/xfstests/tests/ext4/024.out	2026-11-17 17:11:36.760015449 +0100
+    +++ /home/ezzed/projects/aos/aos-ext/results/current/ext4/024.out.bad	2026-12-04 16:12:30.000000000 +0100
+    @@ -1,2 +1,5 @@
+     QA output created by 024
+    +add_key: Required key not available
+    +/home/ezzed/projects/aos/aos-ext/xfstests/tests/ext4/024: line 42: /mnt/scratch/edir/file: Required key not available
+    +stat: cannot statx '/mnt/scratch/edir/file': No such file or directory
+     Didn't crash!
+    ...
+    (Run 'diff -u /home/ezzed/projects/aos/aos-ext/xfstests/tests/ext4/024.out /home/ezzed/projects/aos/aos-ext/results/current/ext4/024.out.bad'  to see the entire diff)
+generic/397        - output mismatch (see /home/ezzed/projects/aos/aos-ext/results/current/generic/397.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/generic/397.out.bad': Operation not permitted
+    --- /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/397.out	2026-11-17 17:11:36.804015438 +0100
+    +++ /home/ezzed/projects/aos/aos-ext/results/current/generic/397.out.bad	2026-12-04 16:12:32.000000000 +0100
+    @@ -1,9 +1,109 @@
+     QA output created by 397
+    +add_key: Required key not available
+    +touch: cannot touch '/mnt/scratch/edir/empty': Required key not available
+    +/mnt/scratch/edir/a: Required key not available
+    +/mnt/scratch/edir/abcdefghijklmnopqrstuvwxyz: Required key not available
+    +/mnt/scratch/edir/yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy: Required key not available
+    +ln: failed to create symbolic link '/mnt/scratch/edir/symlink': Required key not available
+    ...
+    (Run 'diff -u /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/397.out /home/ezzed/projects/aos/aos-ext/results/current/generic/397.out.bad'  to see the entire diff)
+generic/398        - output mismatch (see /home/ezzed/projects/aos/aos-ext/results/current/generic/398.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/generic/398.out.bad': Operation not permitted
+    --- /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/398.out	2026-11-17 17:11:36.804015438 +0100
+    +++ /home/ezzed/projects/aos/aos-ext/results/current/generic/398.out.bad	2026-12-04 16:12:34.000000000 +0100
+    @@ -1,41 +1,211 @@
+     QA output created by 398
+    +add_key: Required key not available
+    +add_key: Required key not available
+    +touch: cannot touch '/mnt/scratch/edir1/efile1': Required key not available
+    +touch: cannot touch '/mnt/scratch/edir2/efile2': Required key not available
+     
+     *** Link encrypted <= encrypted ***
+    ...
+    (Run 'diff -u /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/398.out /home/ezzed/projects/aos/aos-ext/results/current/generic/398.out.bad'  to see the entire diff)
+generic/419        - output mismatch (see /home/ezzed/projects/aos/aos-ext/results/current/generic/419.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/generic/419.out.bad': Operation not permitted
+    --- /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/419.out	2026-11-17 17:11:36.804015438 +0100
+    +++ /home/ezzed/projects/aos/aos-ext/results/current/generic/419.out.bad	2026-12-04 16:12:37.000000000 +0100
+    @@ -1,3 +1,85 @@
+     QA output created by 419
+    -mv: cannot move 'SCRATCH_MNT/edir/NOKEY_NAME' to 'SCRATCH_MNT/edir/NOKEY_NAME': Required key not available
+    -Required key not available
+    +add_key: Required key not available
+    +/home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/419: line 33: /mnt/scratch/edir/a: Required key not available
+    +/home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/419: line 34: /mnt/scratch/edir/b: Required key not available
+    +keyctl_search: Required key not available
+    ...
+    (Run 'diff -u /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/419.out /home/ezzed/projects/aos/aos-ext/results/current/generic/419.out.bad'  to see the entire diff)
+generic/421        - output mismatch (see /home/ezzed/projects/aos/aos-ext/results/current/generic/421.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/generic/421.out.bad': Operation not permitted
+    --- /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/421.out	2026-11-17 17:11:36.804015438 +0100
+    +++ /home/ezzed/projects/aos/aos-ext/results/current/generic/421.out.bad	2026-12-04 16:12:40.000000000 +0100
+    @@ -1,2 +1,79 @@
+     QA output created by 421
+    +add_key: Required key not available
+    +/mnt/scratch/encrypted_dir/file: Required key not available
+    +keyctl_search: Required key not available
+    +Format:
+    +  keyctl --version 
+    +  keyctl add [-x] <type> <desc> <data> <keyring>
+    ...
+    (Run 'diff -u /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/421.out /home/ezzed/projects/aos/aos-ext/results/current/generic/421.out.bad'  to see the entire diff)
+generic/440        - output mismatch (see /home/ezzed/projects/aos/aos-ext/results/current/generic/440.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/generic/440.out.bad': Operation not permitted
+    --- /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/440.out	2026-11-17 17:11:36.804015438 +0100
+    +++ /home/ezzed/projects/aos/aos-ext/results/current/generic/440.out.bad	2026-12-04 16:12:43.000000000 +0100
+    @@ -1,13 +1,166 @@
+     QA output created by 440
+    +add_key: Required key not available
+    +mkdir: cannot create directory '/mnt/scratch/edir/subdir': Required key not available
+    +ln: failed to create symbolic link '/mnt/scratch/edir/symlink': Required key not available
+    +/home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/440: line 40: /mnt/scratch/edir/file: Required key not available
+     
+     ***** Parent has key, but child doesn't *****
+    ...
+    (Run 'diff -u /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/440.out /home/ezzed/projects/aos/aos-ext/results/current/generic/440.out.bad'  to see the entire diff)
+generic/455        [failed, exit status 1]- output mismatch (see /home/ezzed/projects/aos/aos-ext/results/current/generic/455.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/generic/455.out.bad': Operation not permitted
+    --- /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/455.out	2026-11-17 17:11:36.804015438 +0100
+    +++ /home/ezzed/projects/aos/aos-ext/results/current/generic/455.out.bad	2026-12-04 16:12:48.000000000 +0100
+    @@ -1,2 +1,3 @@
+     QA output created by 455
+    -Silence is golden
+    +testfile0.mark7 md5sum mismatched
+    +(see /home/ezzed/projects/aos/aos-ext/results/current/generic/455.full for details)
+    ...
+    (Run 'diff -u /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/455.out /home/ezzed/projects/aos/aos-ext/results/current/generic/455.out.bad'  to see the entire diff)
+generic/548        [not run] encryption policy '-c 1 -n 4 -f 0' is unusable; probably missing kernel crypto API support
+generic/549        [not run] encryption policy '-c 5 -n 6 -f 0' is unusable; probably missing kernel crypto API support
+generic/550        [not run] encryption policy '-c 9 -n 9 -f 0' is unusable; probably missing kernel crypto API support
+generic/563        - output mismatch (see /home/ezzed/projects/aos/aos-ext/results/current/generic/563.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/generic/563.out.bad': Operation not permitted
+    --- /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/563.out	2026-11-17 17:11:36.812015435 +0100
+    +++ /home/ezzed/projects/aos/aos-ext/results/current/generic/563.out.bad	2026-12-04 16:12:57.000000000 +0100
+    @@ -4,11 +4,13 @@
+     write is in range
+     write -> read/write
+     read is in range
+    -write is in range
+    +write has value of 0
+    +write is NOT in range 15938355.2 .. 17616076.8
+     read is in range
+    ...
+    (Run 'diff -u /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/563.out /home/ezzed/projects/aos/aos-ext/results/current/generic/563.out.bad'  to see the entire diff)
+generic/593        - output mismatch (see /home/ezzed/projects/aos/aos-ext/results/current/generic/593.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/generic/593.out.bad': Operation not permitted
+    --- /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/593.out	2026-11-17 17:11:36.812015435 +0100
+    +++ /home/ezzed/projects/aos/aos-ext/results/current/generic/593.out.bad	2026-12-04 16:13:00.000000000 +0100
+    @@ -14,12 +14,13 @@
+     cat: SCRATCH_MNT/dir/file: No such file or directory
+     
+     # Adding fscrypt-provisioning key
+    +add_key: Required key not available
+     
+     # Adding key to filesystem via fscrypt-provisioning key
+    -Added encryption key with descriptor 0000111122223333
+    ...
+    (Run 'diff -u /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/593.out /home/ezzed/projects/aos/aos-ext/results/current/generic/593.out.bad'  to see the entire diff)
+generic/595         6s
+generic/794        [failed, exit status 1]- output mismatch (see /home/ezzed/projects/aos/aos-ext/results/current/generic/794.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/generic/794.out.bad': Operation not permitted
+    --- /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/794.out	2026-11-17 17:11:36.824015432 +0100
+    +++ /home/ezzed/projects/aos/aos-ext/results/current/generic/794.out.bad	2026-12-04 16:13:08.000000000 +0100
+    @@ -1,4 +1,4 @@
+     QA output created by 794
+     append_write
+    -truncate_up
+    -fallocate
+    +append_write: file size rolled back after shutdown+remount: 4080 != 8192
+    +(see /home/ezzed/projects/aos/aos-ext/results/current/generic/794.full for details)
+    ...
+    (Run 'diff -u /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/794.out /home/ezzed/projects/aos/aos-ext/results/current/generic/794.out.bad'  to see the entire diff)
+generic/805        [failed, exit status 1]- output mismatch (see /home/ezzed/projects/aos/aos-ext/results/current/generic/805.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/generic/805.out.bad': Operation not permitted
+    --- /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/805.out	2026-11-17 17:11:36.824015432 +0100
+    +++ /home/ezzed/projects/aos/aos-ext/results/current/generic/805.out.bad	2026-12-04 16:13:11.000000000 +0100
+    @@ -1,2 +1,6 @@
+     QA output created by 805
+     Silence is golden
+    +mount: /mnt/scratch: /dev/mapper/805-test already mounted or mount point busy.
+    +       dmesg(1) may have more information after failed mount system call.
+    +failed to mount dm device after nested freeze/thaw
+    +(see /home/ezzed/projects/aos/aos-ext/results/current/generic/805.full for details)
+    ...
+    (Run 'diff -u /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/805.out /home/ezzed/projects/aos/aos-ext/results/current/generic/805.out.bad'  to see the entire diff)
+
+HINT: You _MAY_ be missing kernel fix:
+      fe967191e585 fs: don't return -EINVAL for successful nested thaw
+
+check: possible mount failures (see /home/ezzed/projects/aos/aos-ext/results/current/generic/805.mountfail)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: ext4/024 generic/397 generic/398 generic/419 generic/421 generic/440 generic/455 generic/548 generic/549 generic/550 generic/563 generic/593 generic/595 generic/794 generic/805
+Not run: generic/548 generic/549 generic/550
+Failures: ext4/024 generic/397 generic/398 generic/419 generic/421 generic/440 generic/455 generic/563 generic/593 generic/794 generic/805
+Failed 11 of 15 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #5 SMP PREEMPT_DYNAMIC Fri Dec  4 16:11:30 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+ext4/024           - output mismatch (see /home/ezzed/projects/aos/aos-ext/results/current/ext4/024.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/ext4/024.out.bad': Operation not permitted
+    --- /home/ezzed/projects/aos/aos-ext/xfstests/tests/ext4/024.out	2026-11-17 17:11:36.760015449 +0100
+    +++ /home/ezzed/projects/aos/aos-ext/results/current/ext4/024.out.bad	2026-12-04 16:13:15.000000000 +0100
+    @@ -1,2 +1,5 @@
+     QA output created by 024
+    +add_key: Required key not available
+    +/home/ezzed/projects/aos/aos-ext/xfstests/tests/ext4/024: line 42: /mnt/scratch/edir/file: Required key not available
+    +stat: cannot statx '/mnt/scratch/edir/file': No such file or directory
+     Didn't crash!
+    ...
+    (Run 'diff -u /home/ezzed/projects/aos/aos-ext/xfstests/tests/ext4/024.out /home/ezzed/projects/aos/aos-ext/results/current/ext4/024.out.bad'  to see the entire diff)
+generic/397        - output mismatch (see /home/ezzed/projects/aos/aos-ext/results/current/generic/397.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/generic/397.out.bad': Operation not permitted
+    --- /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/397.out	2026-11-17 17:11:36.804015438 +0100
+    +++ /home/ezzed/projects/aos/aos-ext/results/current/generic/397.out.bad	2026-12-04 16:13:18.000000000 +0100
+    @@ -1,9 +1,109 @@
+     QA output created by 397
+    +add_key: Required key not available
+    +touch: cannot touch '/mnt/scratch/edir/empty': Required key not available
+    +/mnt/scratch/edir/a: Required key not available
+    +/mnt/scratch/edir/abcdefghijklmnopqrstuvwxyz: Required key not available
+    +/mnt/scratch/edir/yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy: Required key not available
+    +ln: failed to create symbolic link '/mnt/scratch/edir/symlink': Required key not available
+    ...
+    (Run 'diff -u /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/397.out /home/ezzed/projects/aos/aos-ext/results/current/generic/397.out.bad'  to see the entire diff)
+generic/398        - output mismatch (see /home/ezzed/projects/aos/aos-ext/results/current/generic/398.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/generic/398.out.bad': Operation not permitted
+    --- /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/398.out	2026-11-17 17:11:36.804015438 +0100
+    +++ /home/ezzed/projects/aos/aos-ext/results/current/generic/398.out.bad	2026-12-04 16:13:21.000000000 +0100
+    @@ -1,41 +1,211 @@
+     QA output created by 398
+    +add_key: Required key not available
+    +add_key: Required key not available
+    +touch: cannot touch '/mnt/scratch/edir1/efile1': Required key not available
+    +touch: cannot touch '/mnt/scratch/edir2/efile2': Required key not available
+     
+     *** Link encrypted <= encrypted ***
+    ...
+    (Run 'diff -u /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/398.out /home/ezzed/projects/aos/aos-ext/results/current/generic/398.out.bad'  to see the entire diff)
+generic/419        - output mismatch (see /home/ezzed/projects/aos/aos-ext/results/current/generic/419.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/generic/419.out.bad': Operation not permitted
+    --- /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/419.out	2026-11-17 17:11:36.804015438 +0100
+    +++ /home/ezzed/projects/aos/aos-ext/results/current/generic/419.out.bad	2026-12-04 16:13:23.000000000 +0100
+    @@ -1,3 +1,85 @@
+     QA output created by 419
+    -mv: cannot move 'SCRATCH_MNT/edir/NOKEY_NAME' to 'SCRATCH_MNT/edir/NOKEY_NAME': Required key not available
+    -Required key not available
+    +add_key: Required key not available
+    +/home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/419: line 33: /mnt/scratch/edir/a: Required key not available
+    +/home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/419: line 34: /mnt/scratch/edir/b: Required key not available
+    +keyctl_search: Required key not available
+    ...
+    (Run 'diff -u /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/419.out /home/ezzed/projects/aos/aos-ext/results/current/generic/419.out.bad'  to see the entire diff)
+generic/421        - output mismatch (see /home/ezzed/projects/aos/aos-ext/results/current/generic/421.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/generic/421.out.bad': Operation not permitted
+    --- /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/421.out	2026-11-17 17:11:36.804015438 +0100
+    +++ /home/ezzed/projects/aos/aos-ext/results/current/generic/421.out.bad	2026-12-04 16:13:26.000000000 +0100
+    @@ -1,2 +1,79 @@
+     QA output created by 421
+    +add_key: Required key not available
+    +/mnt/scratch/encrypted_dir/file: Required key not available
+    +keyctl_search: Required key not available
+    +Format:
+    +  keyctl --version 
+    +  keyctl add [-x] <type> <desc> <data> <keyring>
+    ...
+    (Run 'diff -u /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/421.out /home/ezzed/projects/aos/aos-ext/results/current/generic/421.out.bad'  to see the entire diff)
+generic/440        - output mismatch (see /home/ezzed/projects/aos/aos-ext/results/current/generic/440.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/generic/440.out.bad': Operation not permitted
+    --- /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/440.out	2026-11-17 17:11:36.804015438 +0100
+    +++ /home/ezzed/projects/aos/aos-ext/results/current/generic/440.out.bad	2026-12-04 16:13:28.000000000 +0100
+    @@ -1,13 +1,166 @@
+     QA output created by 440
+    +add_key: Required key not available
+    +mkdir: cannot create directory '/mnt/scratch/edir/subdir': Required key not available
+    +ln: failed to create symbolic link '/mnt/scratch/edir/symlink': Required key not available
+    +/home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/440: line 40: /mnt/scratch/edir/file: Required key not available
+     
+     ***** Parent has key, but child doesn't *****
+    ...
+    (Run 'diff -u /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/440.out /home/ezzed/projects/aos/aos-ext/results/current/generic/440.out.bad'  to see the entire diff)
+generic/455         12s
+generic/548        [not run] encryption policy '-c 1 -n 4 -f 0' is unusable; probably missing kernel crypto API support
+generic/549        [not run] encryption policy '-c 5 -n 6 -f 0' is unusable; probably missing kernel crypto API support
+generic/550        [not run] encryption policy '-c 9 -n 9 -f 0' is unusable; probably missing kernel crypto API support
+generic/563        - output mismatch (see /home/ezzed/projects/aos/aos-ext/results/current/generic/563.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/generic/563.out.bad': Operation not permitted
+    --- /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/563.out	2026-11-17 17:11:36.812015435 +0100
+    +++ /home/ezzed/projects/aos/aos-ext/results/current/generic/563.out.bad	2026-12-04 16:13:47.000000000 +0100
+    @@ -4,11 +4,13 @@
+     write is in range
+     write -> read/write
+     read is in range
+    -write is in range
+    +write has value of 0
+    +write is NOT in range 15938355.2 .. 17616076.8
+     read is in range
+    ...
+    (Run 'diff -u /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/563.out /home/ezzed/projects/aos/aos-ext/results/current/generic/563.out.bad'  to see the entire diff)
+generic/593        - output mismatch (see /home/ezzed/projects/aos/aos-ext/results/current/generic/593.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/generic/593.out.bad': Operation not permitted
+    --- /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/593.out	2026-11-17 17:11:36.812015435 +0100
+    +++ /home/ezzed/projects/aos/aos-ext/results/current/generic/593.out.bad	2026-12-04 16:13:49.000000000 +0100
+    @@ -14,12 +14,13 @@
+     cat: SCRATCH_MNT/dir/file: No such file or directory
+     
+     # Adding fscrypt-provisioning key
+    +add_key: Required key not available
+     
+     # Adding key to filesystem via fscrypt-provisioning key
+    -Added encryption key with descriptor 0000111122223333
+    ...
+    (Run 'diff -u /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/593.out /home/ezzed/projects/aos/aos-ext/results/current/generic/593.out.bad'  to see the entire diff)
+generic/595  6s ...  6s
+generic/794        [failed, exit status 1]- output mismatch (see /home/ezzed/projects/aos/aos-ext/results/current/generic/794.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/generic/794.out.bad': Operation not permitted
+    --- /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/794.out	2026-11-17 17:11:36.824015432 +0100
+    +++ /home/ezzed/projects/aos/aos-ext/results/current/generic/794.out.bad	2026-12-04 16:13:59.000000000 +0100
+    @@ -1,4 +1,4 @@
+     QA output created by 794
+     append_write
+    -truncate_up
+    -fallocate
+    +append_write: file size rolled back after shutdown+remount: 4080 != 8192
+    +(see /home/ezzed/projects/aos/aos-ext/results/current/generic/794.full for details)
+    ...
+    (Run 'diff -u /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/794.out /home/ezzed/projects/aos/aos-ext/results/current/generic/794.out.bad'  to see the entire diff)
+generic/805        [failed, exit status 1]- output mismatch (see /home/ezzed/projects/aos/aos-ext/results/current/generic/805.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/generic/805.out.bad': Operation not permitted
+    --- /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/805.out	2026-11-17 17:11:36.824015432 +0100
+    +++ /home/ezzed/projects/aos/aos-ext/results/current/generic/805.out.bad	2026-12-04 16:14:01.000000000 +0100
+    @@ -1,2 +1,6 @@
+     QA output created by 805
+     Silence is golden
+    +mount: /mnt/scratch: /dev/mapper/805-test already mounted or mount point busy.
+    +       dmesg(1) may have more information after failed mount system call.
+    +failed to mount dm device after nested freeze/thaw
+    +(see /home/ezzed/projects/aos/aos-ext/results/current/generic/805.full for details)
+    ...
+    (Run 'diff -u /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/805.out /home/ezzed/projects/aos/aos-ext/results/current/generic/805.out.bad'  to see the entire diff)
+
+HINT: You _MAY_ be missing kernel fix:
+      fe967191e585 fs: don't return -EINVAL for successful nested thaw
+
+check: possible mount failures (see /home/ezzed/projects/aos/aos-ext/results/current/generic/805.mountfail)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: ext4/024 generic/397 generic/398 generic/419 generic/421 generic/440 generic/455 generic/548 generic/549 generic/550 generic/563 generic/593 generic/595 generic/794 generic/805
+Not run: generic/548 generic/549 generic/550
+Failures: ext4/024 generic/397 generic/398 generic/419 generic/421 generic/440 generic/563 generic/593 generic/794 generic/805
+Failed 10 of 15 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #5 SMP PREEMPT_DYNAMIC Fri Dec  4 16:11:30 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+ext4/024           - output mismatch (see /home/ezzed/projects/aos/aos-ext/results/current/ext4/024.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/ext4/024.out.bad': Operation not permitted
+    --- /home/ezzed/projects/aos/aos-ext/xfstests/tests/ext4/024.out	2026-11-17 17:11:36.760015449 +0100
+    +++ /home/ezzed/projects/aos/aos-ext/results/current/ext4/024.out.bad	2026-12-04 16:14:03.000000000 +0100
+    @@ -1,2 +1,5 @@
+     QA output created by 024
+    +add_key: Required key not available
+    +/home/ezzed/projects/aos/aos-ext/xfstests/tests/ext4/024: line 42: /mnt/scratch/edir/file: Required key not available
+    +stat: cannot statx '/mnt/scratch/edir/file': No such file or directory
+     Didn't crash!
+    ...
+    (Run 'diff -u /home/ezzed/projects/aos/aos-ext/xfstests/tests/ext4/024.out /home/ezzed/projects/aos/aos-ext/results/current/ext4/024.out.bad'  to see the entire diff)
+generic/397        - output mismatch (see /home/ezzed/projects/aos/aos-ext/results/current/generic/397.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/generic/397.out.bad': Operation not permitted
+    --- /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/397.out	2026-11-17 17:11:36.804015438 +0100
+    +++ /home/ezzed/projects/aos/aos-ext/results/current/generic/397.out.bad	2026-12-04 16:14:06.000000000 +0100
+    @@ -1,9 +1,109 @@
+     QA output created by 397
+    +add_key: Required key not available
+    +touch: cannot touch '/mnt/scratch/edir/empty': Required key not available
+    +/mnt/scratch/edir/a: Required key not available
+    +/mnt/scratch/edir/abcdefghijklmnopqrstuvwxyz: Required key not available
+    +/mnt/scratch/edir/yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy: Required key not available
+    +ln: failed to create symbolic link '/mnt/scratch/edir/symlink': Required key not available
+    ...
+    (Run 'diff -u /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/397.out /home/ezzed/projects/aos/aos-ext/results/current/generic/397.out.bad'  to see the entire diff)
+generic/398        - output mismatch (see /home/ezzed/projects/aos/aos-ext/results/current/generic/398.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/generic/398.out.bad': Operation not permitted
+    --- /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/398.out	2026-11-17 17:11:36.804015438 +0100
+    +++ /home/ezzed/projects/aos/aos-ext/results/current/generic/398.out.bad	2026-12-04 16:14:08.000000000 +0100
+    @@ -1,41 +1,211 @@
+     QA output created by 398
+    +add_key: Required key not available
+    +add_key: Required key not available
+    +touch: cannot touch '/mnt/scratch/edir1/efile1': Required key not available
+    +touch: cannot touch '/mnt/scratch/edir2/efile2': Required key not available
+     
+     *** Link encrypted <= encrypted ***
+    ...
+    (Run 'diff -u /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/398.out /home/ezzed/projects/aos/aos-ext/results/current/generic/398.out.bad'  to see the entire diff)
+generic/419        - output mismatch (see /home/ezzed/projects/aos/aos-ext/results/current/generic/419.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/generic/419.out.bad': Operation not permitted
+    --- /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/419.out	2026-11-17 17:11:36.804015438 +0100
+    +++ /home/ezzed/projects/aos/aos-ext/results/current/generic/419.out.bad	2026-12-04 16:14:11.000000000 +0100
+    @@ -1,3 +1,85 @@
+     QA output created by 419
+    -mv: cannot move 'SCRATCH_MNT/edir/NOKEY_NAME' to 'SCRATCH_MNT/edir/NOKEY_NAME': Required key not available
+    -Required key not available
+    +add_key: Required key not available
+    +/home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/419: line 33: /mnt/scratch/edir/a: Required key not available
+    +/home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/419: line 34: /mnt/scratch/edir/b: Required key not available
+    +keyctl_search: Required key not available
+    ...
+    (Run 'diff -u /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/419.out /home/ezzed/projects/aos/aos-ext/results/current/generic/419.out.bad'  to see the entire diff)
+generic/421        - output mismatch (see /home/ezzed/projects/aos/aos-ext/results/current/generic/421.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/generic/421.out.bad': Operation not permitted
+    --- /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/421.out	2026-11-17 17:11:36.804015438 +0100
+    +++ /home/ezzed/projects/aos/aos-ext/results/current/generic/421.out.bad	2026-12-04 16:14:15.000000000 +0100
+    @@ -1,2 +1,79 @@
+     QA output created by 421
+    +add_key: Required key not available
+    +/mnt/scratch/encrypted_dir/file: Required key not available
+    +keyctl_search: Required key not available
+    +Format:
+    +  keyctl --version 
+    +  keyctl add [-x] <type> <desc> <data> <keyring>
+    ...
+    (Run 'diff -u /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/421.out /home/ezzed/projects/aos/aos-ext/results/current/generic/421.out.bad'  to see the entire diff)
+generic/440        - output mismatch (see /home/ezzed/projects/aos/aos-ext/results/current/generic/440.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/generic/440.out.bad': Operation not permitted
+    --- /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/440.out	2026-11-17 17:11:36.804015438 +0100
+    +++ /home/ezzed/projects/aos/aos-ext/results/current/generic/440.out.bad	2026-12-04 16:14:19.000000000 +0100
+    @@ -1,13 +1,166 @@
+     QA output created by 440
+    +add_key: Required key not available
+    +mkdir: cannot create directory '/mnt/scratch/edir/subdir': Required key not available
+    +ln: failed to create symbolic link '/mnt/scratch/edir/symlink': Required key not available
+    +/home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/440: line 40: /mnt/scratch/edir/file: Required key not available
+     
+     ***** Parent has key, but child doesn't *****
+    ...
+    (Run 'diff -u /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/440.out /home/ezzed/projects/aos/aos-ext/results/current/generic/440.out.bad'  to see the entire diff)
+generic/455  12s ...  19s
+generic/548        [not run] encryption policy '-c 1 -n 4 -f 0' is unusable; probably missing kernel crypto API support
+generic/549        [not run] encryption policy '-c 5 -n 6 -f 0' is unusable; probably missing kernel crypto API support
+generic/550        [not run] encryption policy '-c 9 -n 9 -f 0' is unusable; probably missing kernel crypto API support
+generic/563        - output mismatch (see /home/ezzed/projects/aos/aos-ext/results/current/generic/563.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/generic/563.out.bad': Operation not permitted
+    --- /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/563.out	2026-11-17 17:11:36.812015435 +0100
+    +++ /home/ezzed/projects/aos/aos-ext/results/current/generic/563.out.bad	2026-12-04 16:14:47.000000000 +0100
+    @@ -4,11 +4,13 @@
+     write is in range
+     write -> read/write
+     read is in range
+    -write is in range
+    +write has value of 0
+    +write is NOT in range 15938355.2 .. 17616076.8
+     read is in range
+    ...
+    (Run 'diff -u /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/563.out /home/ezzed/projects/aos/aos-ext/results/current/generic/563.out.bad'  to see the entire diff)
+generic/593        - output mismatch (see /home/ezzed/projects/aos/aos-ext/results/current/generic/593.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/generic/593.out.bad': Operation not permitted
+    --- /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/593.out	2026-11-17 17:11:36.812015435 +0100
+    +++ /home/ezzed/projects/aos/aos-ext/results/current/generic/593.out.bad	2026-12-04 16:14:50.000000000 +0100
+    @@ -14,12 +14,13 @@
+     cat: SCRATCH_MNT/dir/file: No such file or directory
+     
+     # Adding fscrypt-provisioning key
+    +add_key: Required key not available
+     
+     # Adding key to filesystem via fscrypt-provisioning key
+    -Added encryption key with descriptor 0000111122223333
+    ...
+    (Run 'diff -u /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/593.out /home/ezzed/projects/aos/aos-ext/results/current/generic/593.out.bad'  to see the entire diff)
+generic/595  6s ...  6s
+generic/794        [failed, exit status 1]- output mismatch (see /home/ezzed/projects/aos/aos-ext/results/current/generic/794.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/generic/794.out.bad': Operation not permitted
+    --- /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/794.out	2026-11-17 17:11:36.824015432 +0100
+    +++ /home/ezzed/projects/aos/aos-ext/results/current/generic/794.out.bad	2026-12-04 16:15:00.000000000 +0100
+    @@ -1,4 +1,4 @@
+     QA output created by 794
+     append_write
+    -truncate_up
+    -fallocate
+    +append_write: file size rolled back after shutdown+remount: 4080 != 8192
+    +(see /home/ezzed/projects/aos/aos-ext/results/current/generic/794.full for details)
+    ...
+    (Run 'diff -u /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/794.out /home/ezzed/projects/aos/aos-ext/results/current/generic/794.out.bad'  to see the entire diff)
+generic/805        [failed, exit status 1]- output mismatch (see /home/ezzed/projects/aos/aos-ext/results/current/generic/805.out.bad)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/generic/805.out.bad': Operation not permitted
+    --- /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/805.out	2026-11-17 17:11:36.824015432 +0100
+    +++ /home/ezzed/projects/aos/aos-ext/results/current/generic/805.out.bad	2026-12-04 16:15:03.000000000 +0100
+    @@ -1,2 +1,6 @@
+     QA output created by 805
+     Silence is golden
+    +mount: /mnt/scratch: /dev/mapper/805-test already mounted or mount point busy.
+    +       dmesg(1) may have more information after failed mount system call.
+    +failed to mount dm device after nested freeze/thaw
+    +(see /home/ezzed/projects/aos/aos-ext/results/current/generic/805.full for details)
+    ...
+    (Run 'diff -u /home/ezzed/projects/aos/aos-ext/xfstests/tests/generic/805.out /home/ezzed/projects/aos/aos-ext/results/current/generic/805.out.bad'  to see the entire diff)
+
+HINT: You _MAY_ be missing kernel fix:
+      fe967191e585 fs: don't return -EINVAL for successful nested thaw
+
+check: possible mount failures (see /home/ezzed/projects/aos/aos-ext/results/current/generic/805.mountfail)
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: ext4/024 generic/397 generic/398 generic/419 generic/421 generic/440 generic/455 generic/548 generic/549 generic/550 generic/563 generic/593 generic/595 generic/794 generic/805
+Not run: generic/548 generic/549 generic/550
+Failures: ext4/024 generic/397 generic/398 generic/419 generic/421 generic/440 generic/563 generic/593 generic/794 generic/805
+Failed 10 of 15 tests
+

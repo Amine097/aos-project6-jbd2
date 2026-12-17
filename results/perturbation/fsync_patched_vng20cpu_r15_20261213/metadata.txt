@@ -1,0 +1,15 @@
+start=2026-12-13T16:24:09+01:00
+kernel=7.1.0+
+kernel_build=#7 SMP PREEMPT_DYNAMIC Tue Nov 17 16:45:14 CET 2026
+device=/dev/vda (253:0)
+repeats=15 freqs=1 10 100 size=4096 n=2000*freq
+cpu=13th Gen Intel(R) Core(TM) i7-13650HX x20
+virt=kvm
+memtotal=2016980 kB
+repo_commit=3f385c72b5b6379cced4013d5c18e26aec7c92ed
+fsync_bm_sha256=1536b000c5149859426476c89206e79714825ea472a254decbfb71d9c4c2bb26
+mkfs=scripts/mkdisk.sh (ext4, ^fast_commit, no lazy init) before every run
+mount=data=ordered
+commit_latency=tracefs jbd2_start_commit -> jbd2_end_commit, while fsync_bm runs
+memory=peak (MemTotal - MemAvailable) minus value before the run, 50 ms samples
+end=2026-12-13T16:40:50+01:00

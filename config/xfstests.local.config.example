@@ -1,0 +1,10 @@
+# Copy the verified config to xfstests-dev/local.config. Use disposable
+# devices only. TEST must already be ext4 without the fast_commit feature.
+FSTYP=ext4
+TEST_DEV=/dev/disk/by-partlabel/AOS_TEST
+TEST_DIR=/mnt/aos-xfstest
+SCRATCH_DEV=/dev/disk/by-partlabel/AOS_SCRATCH
+SCRATCH_MNT=/mnt/aos-scratch
+LOGWRITES_DEV=/dev/disk/by-partlabel/AOS_LOGWRITES
+EXT_MOUNT_OPTIONS="-o data=ordered"
+MKFS_OPTIONS="-O ^fast_commit"

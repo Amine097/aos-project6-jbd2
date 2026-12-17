@@ -1,0 +1,1200 @@
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455         15s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  15s ...  12s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  12s ...  10s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  10s ...  12s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  12s ...  12s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  12s ...  11s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  11s ...  9s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  9s ...  10s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  10s ...  12s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  12s ...  11s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  11s ...  12s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  12s ...  13s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  13s ...  11s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  11s ...  11s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  11s ...  10s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455         14s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  14s ...  11s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  11s ...  9s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  9s ...  9s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  9s ...  11s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  11s ...  12s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  12s ...  10s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  10s ...  13s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  13s ...  12s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  12s ...  13s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  13s ...  14s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  14s ...  11s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  11s ...  14s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  14s ...  15s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  15s ...  14s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455         8s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  8s ...  11s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  11s ...  9s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  9s ...  12s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  12s ...  15s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  15s ...  16s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  16s ...  37s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  37s ...  13s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  13s ...  14s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  14s ...  12s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  12s ...  12s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  12s ...  11s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  11s ...  11s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  11s ...  17s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  17s ...  15s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455         14s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  14s ...  12s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  12s ...  13s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  13s ...  10s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  10s ...  13s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  13s ...  9s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  9s ...  8s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  8s ...  9s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  9s ...  15s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  15s ...  12s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  12s ...  9s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  9s ...  12s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  12s ...  10s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  10s ...  17s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  17s ...  14s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455         12s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  12s ...  10s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  10s ...  11s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  11s ...  16s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  16s ...  13s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  13s ...  16s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  16s ...  13s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  13s ...  13s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  13s ...  11s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  11s ...  12s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  12s ...  10s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  10s ...  14s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  14s ...  11s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  11s ...  14s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  14s ...  14s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455         9s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  9s ...  10s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  10s ...  12s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  12s ...  9s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  9s ...  9s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  9s ...  12s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  12s ...  13s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  13s ...  14s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  14s ...  10s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  10s ...  12s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  12s ...  11s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  11s ...  12s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  12s ...  9s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  9s ...  11s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  11s ...  11s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455         10s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  10s ...  11s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  11s ...  9s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  9s ...  12s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  12s ...  13s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  13s ...  9s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  9s ...  9s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  9s ...  9s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  9s ...  9s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  9s ...  10s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  10s ...  11s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  11s ...  11s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  11s ...  13s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  13s ...  13s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  13s ...  33s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455         49s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  49s ...  70s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  70s ...  55s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  55s ...  51s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  51s ...  66s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  66s ...  67s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  67s ...  48s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  48s ...  62s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  62s ...  60s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  60s ...  70s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  70s ...  62s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  62s ...  69s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  69s ...  72s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  72s ...  62s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 virtme-ng 7.1.0-xfs+ #1 SMP PREEMPT_DYNAMIC Fri Dec  4 18:45:10 CET 2026
+MKFS_OPTIONS  -- -F /dev/vdb
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/vdb /mnt/scratch
+
+generic/455  62s ...  57s
+mv: failed to preserve ownership for '/home/ezzed/projects/aos/aos-ext/results/current/check.time': Operation not permitted
+Ran: generic/455
+Passed all 1 tests
+

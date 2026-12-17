@@ -1,0 +1,41 @@
+#!/usr/bin/env bpftrace
+
+/*
+ * Standard jbd2 transaction statistics.
+ *
+ * Works on vanilla and patched Linux kernels.
+ *
+ * Usage:
+ * sudo bpftrace scripts/jbd2-stats.bt <encoded-dev>
+ *
+ * Compute encoded-dev as (major << 20) | minor from lsblk -no MAJ:MIN.
+ */
+
+BEGIN
+{
+    printf("Tracing jbd2 transactions...\n");
+    printf("Press Ctrl+C to stop.\n");
+}
+
+tracepoint:jbd2:jbd2_run_stats
+/args->dev == $1/
+{
+    // Number of completed transactions
+    @transactions = count();
+
+    // Journal activity
+    @handles = sum(args->handle_count);
+    @transaction_blocks = sum(args->blocks);
+    @logged_blocks = sum(args->blocks_logged);
+
+    // Transaction phases (raw jiffies)
+    @wait_jiffies = sum(args->wait);
+    @request_delay_jiffies = sum(args->request_delay);
+    @running_jiffies = sum(args->running);
+    @locked_jiffies = sum(args->locked);
+    @flushing_jiffies = sum(args->flushing);
+    @logging_jiffies = sum(args->logging);
+
+    // Distribution of blocks logged per transaction
+    @blocks_per_transaction = hist(args->blocks_logged);
+}

@@ -1,0 +1,6 @@
+patches/0001-jbd2-add-journal-byte-delta-statistics-infrastructur.patch
+exit=0
+patches/0002-jbd2-measure-the-changed-bytes-of-journaled-metadata.patch
+exit=0
+patches/0003-jbd2-add-byte-delta-tracepoints.patch
+exit=0

@@ -1,0 +1,29 @@
+struct journal_head {
+	struct buffer_head *       b_bh;                 /*     0     8 */
+	spinlock_t                 b_state_lock __attribute__((__aligned__(4))); /*     8     4 */
+	int                        b_jcount;             /*    12     4 */
+	unsigned int               b_jlist;              /*    16     4 */
+	unsigned int               b_modified;           /*    20     4 */
+	char *                     b_frozen_data;        /*    24     8 */
+	char *                     b_committed_data;     /*    32     8 */
+	transaction_t *            b_transaction;        /*    40     8 */
+	transaction_t *            b_next_transaction;   /*    48     8 */
+	struct journal_head *      b_tnext;              /*    56     8 */
+	/* --- cacheline 1 boundary (64 bytes) --- */
+	struct journal_head *      b_tprev;              /*    64     8 */
+	transaction_t *            b_cp_transaction;     /*    72     8 */
+	struct journal_head *      b_cpnext;             /*    80     8 */
+	struct journal_head *      b_cpprev;             /*    88     8 */
+	struct jbd2_buffer_trigger_type * b_triggers;    /*    96     8 */
+	struct jbd2_buffer_trigger_type * b_frozen_triggers; /*   104     8 */
+	char *                     b_delta_pre;          /*   112     8 */
+	char *                     b_delta_next_pre;     /*   120     8 */
+	/* --- cacheline 2 boundary (128 bytes) --- */
+	unsigned int               b_delta_flags;        /*   128     4 */
+
+	/* size: 136, cachelines: 3, members: 19 */
+	/* padding: 4 */
+	/* forced alignments: 1 */
+	/* last cacheline: 8 bytes */
+} __attribute__((__aligned__(8)));
+

@@ -1,0 +1,15 @@
+kernel=7.1.0-aos+
+device=/dev/sdb1
+bpftrace_exit=0
+proc_before=1
+proc_after=201
+trace_transactions=200
+proc_transaction_delta=200
+comparison=PASS (matching transaction counts)
+Note: /proc averages are rounded and cumulative; the comparison of sums is approximate.
+handles: approx_proc_delta=200 bpftrace_sum=364 (rounded cumulative averages)
+blocks: approx_proc_delta=798 bpftrace_sum=798 (rounded cumulative averages)
+logged: approx_proc_delta=1198 bpftrace_sum=1198 (rounded cumulative averages)
+handles: approx_proc_delta=200 bpftrace_sum=355 (rounded cumulative averages)
+blocks: approx_proc_delta=798 bpftrace_sum=798 (rounded cumulative averages)
+logged: approx_proc_delta=1198 bpftrace_sum=1198 (rounded cumulative averages)

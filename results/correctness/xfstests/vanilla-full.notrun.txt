@@ -1,0 +1,45 @@
+not-run reasons (B):
+  111 Reflink not supported by scratch filesystem type: ext4: generic/161 generic/171 generic/172 generic/173 generic/174 generic/183 ...
+   37 Reflink not supported by test filesystem type: ext4: generic/110 generic/111 generic/115 generic/116 generic/118 generic/119 ...
+   35 fsgqa user not defined.: generic/123 generic/128 generic/193 generic/219 generic/230 generic/235 ...
+   14 xfs_io exchangerange  not supported on ext4: generic/709 generic/710 generic/712 generic/714 generic/716 generic/717 ...
+   11 fsverity utility required, skipped this test: generic/572 generic/573 generic/574 generic/575 generic/576 generic/577 ...
+    9 Dedupe not supported by test filesystem type: ext4: generic/121 generic/122 generic/136 generic/158 generic/160 generic/182 ...
+    6 Dedupe not supported by scratch filesystem type: ext4: generic/162 generic/163 generic/374 generic/493 generic/517 generic/630
+    5 scsi_debug module not found: generic/108 generic/704 generic/730 generic/731 generic/767
+    4 mount /dev/vdb with dax failed: ext4/030 ext4/031 generic/413 generic/462
+    4 mount /dev/vdb with dax=always failed: ext4/047 generic/605 generic/606 generic/608
+    4 fsgqa2 user not defined.: generic/597 generic/598 generic/698 generic/699
+    3 This test requires a valid $SCRATCH_LOGDEV: ext4/029 generic/487 generic/766
+    3 xfs_io pwrite doesn't support -A: generic/768 generic/769 generic/770
+    2 /dev/vdb doesn't support hardware-wrapped inline encryption keys: generic/368 generic/369
+    2 ext4 does not support casefold feature: generic/556 generic/783
+    2 xfs_io exchangerange  -s 64k -l 64k not supported on ext4: generic/713 generic/715
+    2 system doesn't support transparent hugepages: generic/759 generic/760
+    2 write atomic not supported by this block device: generic/765 generic/776
+    2 scratch device too small, 8388608 < 16777216: generic/781 generic/793
+    1 scratch device size too small, 8388608 < 9437184: ext4/060
+    1 ext4 does not define maximum ACL count: generic/026
+    1 lvm utility required, skipped this test: generic/081
+    1 this test requires extsize support on the filesystem: generic/367
+    1 123456-fsgqa user not defined.: generic/381
+    1 /dev/mapper/logwrites-test ext4 does not support -o dax: generic/470
+    1 filesystem does not support huge file size: generic/525
+    1 encryption policy '-c 1 -n 4 -f 0' is unusable; probably missing kernel crypto API support: generic/548
+    1 encryption policy '-c 5 -n 6 -f 0' is unusable; probably missing kernel crypto API support: generic/549
+    1 encryption policy '-c 9 -n 9 -f 0' is unusable; probably missing kernel crypto API support: generic/550
+    1 ext4 does not support cross-device copy_file_range: generic/565
+    1 userspace hibernation to swap is enabled: generic/570
+    1 encryption policy '-c 5 -n 6 -v 2 -f 0' is unusable; probably missing kernel crypto API support: generic/583
+    1 encryption policy '-c 9 -n 9 -v 2 -f 0' is unusable; probably missing kernel crypto API support: generic/584
+    1 accton utility required, skipped this test: generic/596
+    1 encryption policy '-c 1 -n 10 -v 2 -f 0' is unusable; probably missing kernel crypto API support: generic/693
+    1 Require selinux to be enabled: generic/700
+    1 xfs_io swapext  not supported on ext4: generic/711
+    1 xfs_io startupdate  not supported on ext4: generic/721
+    1 not suitable for this filesystem type: ext4: generic/740
+    1 Requires support for > 1000 xattrs: generic/745
+    1 multi-block atomic writes not supported by this filesystem: generic/775
+    1 file_getattr not supported for special files on ext4: generic/780
+    1 fanotify too old: generic/791
+    1 xfs_io fwzero  failed (old kernel/wrong fs?): generic/801

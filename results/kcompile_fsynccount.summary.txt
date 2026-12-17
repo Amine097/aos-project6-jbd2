@@ -1,0 +1,13 @@
+sync-family syscalls during the kernel compile workload (tracefs syscalls events, all processes):
+fsync 0
+fdatasync 0
+sync 1
+syncfs 1
+sync_file_range 0
+msync 0
+by process:
+      2 sync
+transactions 45
+note: the 2 sync calls are the workload's own scripts (trace-commits.sh "sync" and run_kcompile.sh "sync -f"),
+after the build. The build itself (tar, make, gcc, ld) issues no fsync/fdatasync: its commits come from the
+5 s commit timer and from writeback.

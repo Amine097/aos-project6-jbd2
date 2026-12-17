@@ -1,0 +1,52 @@
+== kernel compile linux-5.15.144 defconfig make -j8  dev=/dev/vda  2026-12-13T16:50:22+01:00
+kernel: Linux version 7.1.0+ (ezzed@Amine) (gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #7 SMP PREEMPT_DYNAMIC Tue Nov 17 16:45:14 CET 2026
+cpu: 8 CPUs, MemTotal: 6072912 kB
+mount: /dev/vda /tmp/aos-kcompile.ghWQZh ext4 rw,relatime,data=ordered 0 0
+scripts/mod/modpost.c: In function 'match':
+scripts/mod/modpost.c:842:38: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  842 |                         char *here = strstr(sym, bare);
+      |                                      ^~~~~~
+arch/x86/kernel/smp.o: warning: objtool: sysvec_reboot()+0x43: unreachable instruction
+-rw-r--r-- 1 root root 11008992 Dec 13 16:53 arch/x86/boot/bzImage
+-rwxr-xr-x 1 root root 68143192 Dec 13 16:53 vmlinux
+workload_bytes 1682936419
+41 commits -> /home/minouch/Projects/WSL/ubuntu26/aos/aos-project/results/kcompile_patched_8cpu_rep2.commits.log
+wall_s 177
+-- jbd2 after
+41 transactions (41 requested), each up to 5461 blocks
+average: 
+  0ms waiting for transaction
+  1ms request delay
+  4257ms running transaction
+  0ms transaction was being locked
+  0ms flushing data (in ordered mode)
+  16ms logging transaction
+  25028us average transaction commit time
+  13342 handles per transaction
+  599 blocks per transaction
+  603 logged blocks per transaction
+-- jbd2 delta (since mount)
+blocksize 4096
+capture 1
+pre_copies 19534
+pre_nomem 0
+transactions 41
+meta_blocks 24581
+known_blocks 19534
+known_changed_bytes 5184515
+known_span_bytes 54219512
+known_runs 1928653
+unchanged_blocks 93
+new_blocks 5047
+new_nonzero_bytes 1744446
+new_runs 285822
+nopre_blocks 0
+frozen_blocks 71
+desc_blocks 114
+tag_bytes 395120
+revoke_blocks 13
+revoke_records 228
+revoke_record_bytes 1824
+commit_blocks 41
+logged_bytes 101371904
+needed_bytes 6930785

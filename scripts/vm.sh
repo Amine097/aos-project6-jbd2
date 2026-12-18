@@ -19,7 +19,7 @@ CMD=(vng -r "$LINUX_DIR" --user root --memory "${VM_MEM:-2G}" --disk "$DISK" --r
 [ -n "${VM_CPUS:-}" ] && CMD+=(--cpus "$VM_CPUS")
 [ $# -gt 0 ] && CMD+=(-- "$*")
 # Right after "usermod -aG kvm" the current session lacks the group: go through sg.
-if [ -w /dev/kvm ] || id -nG | grep -qw kvm; then
+if [ -w /dev/kvm ] || grep -qw kvm <<< "$(id -nG)"; then
     "${CMD[@]}"
 else
     sg kvm -c "$(printf '%q ' "${CMD[@]}")"

@@ -1,0 +1,11 @@
+host free MB: 2415
+/home/ezzed/projects/aos/aos-project/results/dev/faults/abort_4k_on.txt rc=0
+host free MB: 2439
+/home/ezzed/projects/aos/aos-project/results/dev/faults/abort_4k_off.txt rc=0
+host free MB: 2562
+/home/ezzed/projects/aos/aos-project/results/dev/faults/abort_1k_on.txt rc=0
+host free MB: 2601
+/home/ezzed/projects/aos/aos-project/results/dev/faults/abort_4k_dmerror_off.txt rc=0
+host free MB: 5803
+/home/ezzed/projects/aos/aos-project/results/dev/faults/abort_4k_dmerror_on.txt rc=0
+alldone

@@ -566,8 +566,8 @@ system error. Each time, every allocated pre-image was freed, unmount and journa
 \texttt{e2fsck} found no error. In one run, after an injected file system error, the last acknowledged
 \code{fsync} was missing after replay; the same happens with capture disabled, so it does not come
 from copying or comparing (we did not reproduce it on the unmodified kernel). KASAN, lockdep and kmemleak reported nothing in any of these runs.
-% results/dev/faults/nomem_{4k,1k}_p{30,100}.txt: pre_nomem 843+2632+1733+5873 = 11081
-% results/dev/faults/abort_4k_on.txt (15), abort_1k_on.txt (15), abort_4k_dmerror_on.txt (10)
+% results/correctness/faults/nomem_{4k,1k}_p{30,100}.txt: pre_nomem 843+2632+1733+5873 = 11081
+% results/correctness/faults/abort_4k_on.txt (15), abort_1k_on.txt (15), abort_4k_dmerror_on.txt (10)
 %======================================================================
 \section{Evaluation}
 \label{sec:evaluation}

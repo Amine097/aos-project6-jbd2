@@ -1,0 +1,22 @@
+##### nomem bs=4096 probability=30 kernel 7.1.0-debug+
+target: fail_page_alloc range 0xffffffff96e9d320-0xffffffff96e9e770 (do_get_write_access)
+injected failures (times consumed): 407
+ kprobe:do_get_write_access { @in[tid] = 1; } kretprobe:do_get_write_access { if (retval != 0) { @gwa_err = count(); } delete(@in, tid); }
+@null: 405
+@ok: 1034
+operation errors: 0
+live pre-images while running (detector control): 218
+meta==known+new+nopre: OK (1777 = 811 + 637 + 329)
+needed_bytes charges full block per nopre: OK (1748013 vs 1748013)
+pre_copies 1034 pre_nomem 405 nopre 329 frozen 10 transactions 12 commit_blocks 12
+per-tx blocks vs jbd2_run_stats: 12 vs 12 tx, 0 differ
+umount: OK
+live pre-images after umount: 0
+kmemleak: clean
+fsck rc=0
+Pass 5: Checking group summary information
+/dev/vda: 4067/262144 files (0.1% non-contiguous), 41499/1048576 blocks
+contents after remount: OK (3753 files)
+dmesg: clean
+lockdep: debug_locks: 1
+##### end

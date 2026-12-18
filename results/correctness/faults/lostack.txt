@@ -1,0 +1,111 @@
+Attached 1 probe
+round=1 capture=1 method=fserror acked=667 lost=2 holes=2
+round=1 capture=1 method=dmerror acked=970 lost=0 holes=0
+round=1 capture=0 method=fserror acked=1287 lost=2 holes=2
+round=1 capture=0 method=dmerror acked=1426 lost=1 holes=1
+round=2 capture=1 method=fserror acked=1113 lost=0 holes=0
+round=2 capture=1 method=dmerror acked=1529 lost=0 holes=0
+round=2 capture=0 method=fserror acked=1394 lost=0 holes=0
+round=2 capture=0 method=dmerror acked=929 lost=0 holes=0
+round=3 capture=1 method=fserror acked=1653 lost=2 holes=2
+round=3 capture=1 method=dmerror acked=1526 lost=0 holes=0
+round=3 capture=0 method=fserror acked=960 lost=0 holes=0
+round=3 capture=0 method=dmerror acked=1683 lost=0 holes=0
+round=4 capture=1 method=fserror acked=1857 lost=0 holes=0
+round=4 capture=1 method=dmerror acked=1292 lost=0 holes=0
+round=4 capture=0 method=fserror acked=1247 lost=0 holes=0
+round=4 capture=0 method=dmerror acked=1380 lost=0 holes=0
+round=5 capture=1 method=fserror acked=1175 lost=0 holes=0
+round=5 capture=1 method=dmerror acked=1107 lost=0 holes=0
+round=5 capture=0 method=fserror acked=1675 lost=0 holes=0
+round=5 capture=0 method=dmerror acked=1611 lost=0 holes=0
+round=6 capture=1 method=fserror acked=1174 lost=1 holes=1
+round=6 capture=1 method=dmerror acked=1612 lost=0 holes=0
+round=6 capture=0 method=fserror acked=997 lost=0 holes=0
+round=6 capture=0 method=dmerror acked=1132 lost=0 holes=0
+round=7 capture=1 method=fserror acked=1200 lost=0 holes=0
+round=7 capture=1 method=dmerror acked=1404 lost=0 holes=0
+round=7 capture=0 method=fserror acked=1408 lost=3 holes=3
+round=7 capture=0 method=dmerror acked=848 lost=0 holes=0
+round=8 capture=1 method=fserror acked=1096 lost=1 holes=1
+round=8 capture=1 method=dmerror acked=1573 lost=0 holes=0
+round=8 capture=0 method=fserror acked=1109 lost=0 holes=0
+round=8 capture=0 method=dmerror acked=906 lost=0 holes=0
+round=9 capture=1 method=fserror acked=1217 lost=0 holes=0
+round=9 capture=1 method=dmerror acked=879 lost=0 holes=0
+round=9 capture=0 method=fserror acked=1152 lost=0 holes=0
+round=9 capture=0 method=dmerror acked=1527 lost=0 holes=0
+round=10 capture=1 method=fserror acked=1030 lost=0 holes=0
+round=10 capture=1 method=dmerror acked=1234 lost=0 holes=0
+round=10 capture=0 method=fserror acked=1409 lost=2 holes=2
+round=10 capture=0 method=dmerror acked=1501 lost=0 holes=0
+round=11 capture=1 method=fserror acked=1181 lost=0 holes=0
+round=11 capture=1 method=dmerror acked=1588 lost=0 holes=0
+round=11 capture=0 method=fserror acked=1485 lost=0 holes=0
+round=11 capture=0 method=dmerror acked=1308 lost=0 holes=0
+round=12 capture=1 method=fserror acked=1308 lost=0 holes=0
+round=12 capture=1 method=dmerror acked=1315 lost=0 holes=0
+round=12 capture=0 method=fserror acked=979 lost=0 holes=0
+round=12 capture=0 method=dmerror acked=1142 lost=0 holes=0
+round=13 capture=1 method=fserror acked=1484 lost=1 holes=1
+round=13 capture=1 method=dmerror acked=1303 lost=0 holes=0
+round=13 capture=0 method=fserror acked=1488 lost=0 holes=0
+round=13 capture=0 method=dmerror acked=1313 lost=0 holes=0
+round=14 capture=1 method=fserror acked=906 lost=0 holes=0
+round=14 capture=1 method=dmerror acked=1602 lost=0 holes=0
+round=14 capture=0 method=fserror acked=1294 lost=0 holes=0
+round=14 capture=0 method=dmerror acked=1490 lost=0 holes=0
+round=15 capture=1 method=fserror acked=879 lost=0 holes=0
+round=15 capture=1 method=dmerror acked=1465 lost=0 holes=0
+round=15 capture=0 method=fserror acked=1307 lost=0 holes=0
+round=15 capture=0 method=dmerror acked=1239 lost=0 holes=0
+round=16 capture=1 method=fserror acked=864 lost=2 holes=2
+round=16 capture=1 method=dmerror acked=1116 lost=0 holes=0
+round=16 capture=0 method=fserror acked=1276 lost=0 holes=0
+round=16 capture=0 method=dmerror acked=958 lost=0 holes=0
+round=17 capture=1 method=fserror acked=980 lost=0 holes=0
+round=17 capture=1 method=dmerror acked=1476 lost=0 holes=0
+/home/ezzed/projects/aos/aos-ext/faults/lostack.sh: line 26: warning: command substitution: ignored null byte in input
+/home/ezzed/projects/aos/aos-ext/faults/lostack.sh: line 26: warning: command substitution: ignored null byte in input
+round=17 capture=0 method=fserror acked=1213 lost=2 holes=2
+round=17 capture=0 method=dmerror acked=1394 lost=0 holes=0
+round=18 capture=1 method=fserror acked=1007 lost=0 holes=0
+round=18 capture=1 method=dmerror acked=1406 lost=2 holes=2
+round=18 capture=0 method=fserror acked=1390 lost=0 holes=0
+round=18 capture=0 method=dmerror acked=1460 lost=0 holes=0
+round=19 capture=1 method=fserror acked=982 lost=0 holes=0
+round=19 capture=1 method=dmerror acked=1692 lost=0 holes=0
+round=19 capture=0 method=fserror acked=1269 lost=2 holes=2
+round=19 capture=0 method=dmerror acked=932 lost=0 holes=0
+round=20 capture=1 method=fserror acked=1532 lost=0 holes=0
+round=20 capture=1 method=dmerror acked=1163 lost=0 holes=0
+round=20 capture=0 method=fserror acked=1466 lost=0 holes=0
+round=20 capture=0 method=dmerror acked=1300 lost=0 holes=0
+round=21 capture=1 method=fserror acked=1028 lost=0 holes=0
+round=21 capture=1 method=dmerror acked=789 lost=0 holes=0
+round=21 capture=0 method=fserror acked=1196 lost=0 holes=0
+round=21 capture=0 method=dmerror acked=1070 lost=0 holes=0
+round=22 capture=1 method=fserror acked=840 lost=0 holes=0
+round=22 capture=1 method=dmerror acked=1690 lost=2 holes=2
+round=22 capture=0 method=fserror acked=1242 lost=0 holes=0
+round=22 capture=0 method=dmerror acked=1098 lost=0 holes=0
+round=23 capture=1 method=fserror acked=1565 lost=0 holes=0
+round=23 capture=1 method=dmerror acked=1371 lost=0 holes=0
+round=23 capture=0 method=fserror acked=1746 lost=0 holes=0
+round=23 capture=0 method=dmerror acked=1651 lost=0 holes=0
+round=24 capture=1 method=fserror acked=1402 lost=0 holes=0
+round=24 capture=1 method=dmerror acked=1279 lost=0 holes=0
+round=24 capture=0 method=fserror acked=1135 lost=0 holes=0
+round=24 capture=0 method=dmerror acked=969 lost=0 holes=0
+round=25 capture=1 method=fserror acked=1244 lost=5 holes=5
+round=25 capture=1 method=dmerror acked=1263 lost=0 holes=0
+round=25 capture=0 method=fserror acked=1070 lost=1 holes=1
+round=25 capture=0 method=dmerror acked=1362 lost=0 holes=0
+fsync-hole comm=python3 tid=171 committed_seq=171
+fsync-hole comm=python3 tid=171 committed_seq=171
+fsync-hole comm=python3 tid=341 committed_seq=341
+fsync-hole comm=python3 tid=341 committed_seq=341
+fsync-hole comm=python3 tid=370 committed_seq=370
+dmesg: clean
+lockdep: debug_locks: 1
+##### end

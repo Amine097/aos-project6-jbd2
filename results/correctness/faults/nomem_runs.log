@@ -1,0 +1,8 @@
+host free MB: 2067
+/home/ezzed/projects/aos/aos-project/results/dev/faults/nomem_4k_p30.txt rc=0
+host free MB: 2129
+/home/ezzed/projects/aos/aos-project/results/dev/faults/nomem_4k_p100.txt rc=0
+host free MB: 2132
+/home/ezzed/projects/aos/aos-project/results/dev/faults/nomem_1k_p30.txt rc=0
+host free MB: 2172
+/home/ezzed/projects/aos/aos-project/results/dev/faults/nomem_1k_p100.txt rc=0

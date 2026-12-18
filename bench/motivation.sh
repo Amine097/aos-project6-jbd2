@@ -29,7 +29,7 @@ sysctl -w kernel.randomize_va_space=0 >/dev/null 2>&1 || :
 
 run_one() {  # $1 = workload, $2 = rep
     local w=$1 r=$2 base="$OUT/${1}_${tag}_r$2" bt
-    mkfs.ext4 -F -q $([[ $FC == 1 ]] && echo "-O fast_commit") "$RDEV"
+    if [[ $FC == 1 ]]; then mkfs.ext4 -F -q -O fast_commit "$RDEV"; else mkfs.ext4 -F -q "$RDEV"; fi
     mount -t ext4 -o data=ordered "$RDEV" "$MNT"
     # trace to the guest's own /tmp, copied at the end: writing it live to a shared host folder
     # (virtiofs under vng) stalled some fast-commit runs at f=100

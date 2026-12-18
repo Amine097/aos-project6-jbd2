@@ -1,0 +1,23 @@
+##### nomem bs=1024 probability=30 kernel 7.1.0-debug+
+target: failslab range 0xffffffff9f09d320-0xffffffff9f09e770 (do_get_write_access)
+injected failures (times consumed): 2992
+@noslot_cur: 1574
+@noslot_next: 176
+@null: 1758
+@ok: 4231
+operation errors: 0
+live pre-images while running (detector control): 765
+meta==known+new+nopre: OK (6324 = 3940 + 728 + 1656)
+needed_bytes charges full block per nopre: OK (2139283 vs 2139283)
+pre_copies 4151 pre_nomem 1750 nopre 1656 frozen 106 transactions 162 commit_blocks 162
+per-tx blocks vs jbd2_run_stats: 162 vs 162 tx, 0 differ
+umount: OK
+live pre-images after umount: 222
+kmemleak: clean
+fsck rc=0
+Pass 5: Checking group summary information
+/dev/vda: 4070/262144 files (0.1% non-contiguous), 108645/4194304 blocks
+contents after remount: OK (3756 files)
+dmesg: clean
+lockdep: debug_locks: 1
+##### end

@@ -1,0 +1,128 @@
+##### abort method=shutdown bs=4096 capture=1 iter=1 kernel 7.1.0-debug+
+live pre-images after abort, before umount: 0
+abort seen: 2
+      1 [   38.976159] Aborting journal on device dm-0-8.
+meta==known+new+nopre: OK (794 = 677 + 117 + 0)
+needed_bytes charges full block per nopre: OK (27017 vs 27017)
+pre_copies 714 pre_nomem 0 nopre 0 frozen 20 transactions 90 commit_blocks 89
+per-tx blocks vs jbd2_run_stats: 90 vs 90 tx, 1 differ
+90c90
+< 91 1
+---
+> 91 0
+umount rc=0
+live pre-images after umount: 0
+kmemleak: clean
+dmesg: clean
+lockdep: debug_locks: 1
+remount rc=0
+[   52.936747] EXT4-fs (dm-0): recovery complete
+acknowledged fsyncs: 48, missing after replay: 0
+fsck rc=0
+Pass 5: Checking group summary information
+/dev/mapper/tdev: 221/262144 files (0.0% non-contiguous), 37407/1048576 blocks
+##### end
+##### abort method=shutdown_log bs=4096 capture=1 iter=1 kernel 7.1.0-debug+
+live pre-images after abort, before umount: 0
+abort seen: 2
+      1 [   61.053073] Aborting journal on device dm-0-8.
+meta==known+new+nopre: OK (707 = 598 + 109 + 0)
+needed_bytes charges full block per nopre: OK (24323 vs 24323)
+pre_copies 628 pre_nomem 0 nopre 0 frozen 5 transactions 76 commit_blocks 76
+per-tx blocks vs jbd2_run_stats: 76 vs 76 tx, 0 differ
+umount rc=0
+live pre-images after umount: 0
+kmemleak: clean
+dmesg: clean
+lockdep: debug_locks: 1
+remount rc=0
+[   72.859091] EXT4-fs (dm-0): recovery complete
+acknowledged fsyncs: 44, missing after replay: 0
+fsck rc=0
+Pass 5: Checking group summary information
+/dev/mapper/tdev: 213/262144 files (0.0% non-contiguous), 37396/1048576 blocks
+##### end
+##### abort method=dmerror bs=4096 capture=1 iter=1 kernel 7.1.0-debug+
+live pre-images after abort, before umount: 0
+abort seen: 5
+      1 [   80.141747] JBD2: I/O error when updating journal superblock for dm-0-8.
+      1 [   80.141218] EXT4-fs error (device dm-0): ext4_journal_check_start:86: comm mv: Detected aborted journal
+      1 [   80.141153] EXT4-fs error (device dm-0) in ext4_reserve_inode_write:6383: Journal has aborted
+      1 [   80.141039] EXT4-fs error (device dm-0) in add_dirent_to_buf:2130: Journal has aborted
+meta==known+new+nopre: OK (800 = 680 + 120 + 0)
+needed_bytes charges full block per nopre: OK (27216 vs 27216)
+pre_copies 722 pre_nomem 0 nopre 0 frozen 26 transactions 82 commit_blocks 80
+per-tx blocks vs jbd2_run_stats: 82 vs 82 tx, 2 differ
+80,81c80,81
+< 82 14
+< 83 1
+---
+> 82 13
+> 83 0
+umount rc=0
+live pre-images after umount: 0
+kmemleak: clean
+dmesg: clean
+lockdep: debug_locks: 1
+remount rc=0
+[   93.378538] EXT4-fs (dm-0): recovery complete
+acknowledged fsyncs: 47, missing after replay: 1
+fsck rc=0
+Pass 5: Checking group summary information
+/dev/mapper/tdev: 220/262144 files (0.0% non-contiguous), 37405/1048576 blocks
+##### end
+##### abort method=flakey bs=4096 capture=1 iter=1 kernel 7.1.0-debug+
+live pre-images after abort, before umount: 0
+abort seen: 4
+      1 [  101.057188] EXT4-fs error (device dm-0) in ext4_reserve_inode_write:6383: Journal has aborted
+      1 [  101.056871] EXT4-fs error (device dm-0) in ext4_reserve_inode_write:6383: Journal has aborted
+      1 [  101.056383] JBD2: I/O error when updating journal superblock for dm-0-8.
+      1 [  101.055710] Aborting journal on device dm-0-8.
+meta==known+new+nopre: OK (1006 = 860 + 146 + 0)
+needed_bytes charges full block per nopre: OK (32882 vs 32882)
+pre_copies 903 pre_nomem 0 nopre 0 frozen 27 transactions 107 commit_blocks 105
+per-tx blocks vs jbd2_run_stats: 107 vs 107 tx, 2 differ
+9,10c9,10
+< 107 15
+< 108 1
+---
+> 107 14
+> 108 0
+umount rc=0
+live pre-images after umount: 0
+kmemleak: clean
+dmesg: clean
+lockdep: debug_locks: 1
+remount rc=0
+[  113.888572] EXT4-fs (dm-0): recovery complete
+acknowledged fsyncs: 62, missing after replay: 0
+fsck rc=0
+Pass 5: Checking group summary information
+/dev/mapper/tdev: 279/262144 files (0.0% non-contiguous), 37464/1048576 blocks
+##### end
+##### abort method=fserror bs=4096 capture=1 iter=1 kernel 7.1.0-debug+
+live pre-images after abort, before umount: 0
+abort seen: 3
+      1 [  123.027519] EXT4-fs error (device dm-0): ext4_journal_check_start:86: comm mkdir: Detected aborted journal
+      1 [  123.025665] Aborting journal on device dm-0-8.
+meta==known+new+nopre: OK (658 = 514 + 144 + 0)
+needed_bytes charges full block per nopre: OK (27393 vs 27393)
+pre_copies 553 pre_nomem 0 nopre 0 frozen 12 transactions 57 commit_blocks 56
+per-tx blocks vs jbd2_run_stats: 57 vs 57 tx, 1 differ
+53c53
+< 58 1
+---
+> 58 0
+umount rc=0
+live pre-images after umount: 0
+kmemleak: clean
+dmesg: clean
+lockdep: debug_locks: 1
+remount rc=0
+[  134.671277] EXT4-fs (dm-0): warning: mounting fs with errors, running e2fsck is recommended
+[  134.742807] EXT4-fs (dm-0): recovery complete
+acknowledged fsyncs: 30, missing after replay: 0
+fsck rc=0
+Pass 5: Checking group summary information
+/dev/mapper/tdev: 262/262144 files (0.0% non-contiguous), 37448/1048576 blocks
+##### end

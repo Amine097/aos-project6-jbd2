@@ -1,6 +1,11 @@
 # CS-477 Project 6 — ext4 journal write overhead instrumentation
 
-EPFL CS-477 Advanced Operating Systems, autumn 2026. Team of 4.
+EPFL CS-477 Advanced Operating Systems, autumn 2026. Team "Triple Fault": Mohamed Amine Nouira, Haythem Malek, Nils Caspar.
+
+**Final report:** [`report/final/report.pdf`](report/final/report.pdf) (source `report.tex`).
+**Slides:** [`report/presentation/slides.pdf`](report/presentation/slides.pdf).
+**Patch:** [`patches/`](patches/), three commits on Linux v7.1 (`8cd9520d`); apply with
+`scripts/get-linux.sh` (or `git am patches/*.patch` in a v7.1 tree) and enable `CONFIG_JBD2_DELTA_STATS`.
 
 ## Goal
 
@@ -28,8 +33,34 @@ Evaluation: workloads from the
 fsync_bm (1 thread, 3 fsync frequencies), Filebench varmail (`varmail_1.f`, `varmail_10.f`),
 and kernel compilation. Correctness is checked with xfstests (TA answer, 18 Nov).
 
-Deadlines: project sync on **18 Nov** (bring setup, jbd2 understanding, first numbers);
-slides **14 Dec**; presentations **15–16 Dec**; report (6–8 pages) and code **18 Dec**.
+## Using the patch
+
+With the patched kernel and `CONFIG_JBD2_DELTA_STATS=y`:
+
+- `cat /proc/fs/jbd2/<dev>-8/delta`: totals since mount (`logged_bytes`, `needed_bytes`, changed
+  bytes and runs, new blocks, blocks without pre-image, frozen blocks, revoke records...). Writing to
+  the file resets them.
+- `echo 0|1 > /sys/module/jbd2/parameters/delta_stats`: turn capture off/on (all journals).
+- Tracepoints `jbd2:jbd2_delta_commit` (one event per transaction) and `jbd2:jbd2_delta_block`
+  (one per logged block); see `scripts/jbd2-delta.bt` and `bench/trace-commits.sh`.
+
+## Reproducing the report
+
+Every number in the report comes from a file under `results/`; the LaTeX source has comments
+naming the file behind most numbers.
+
+| Report | Data | Produced by |
+|---|---|---|
+| §3 Motivation, Table 1 (unmodified 7.1, with/without fast commit) | `results/motivation/` (`summary.md`, raw `*.trace`/`*.txt`; `incomplete/` = stalled runs set aside, `untraced/` = f=100 fast-commit runs without bpftrace) | `bench/motivation.sh` + `scripts/jbd2-motivation.bt`, summary `scripts/motivation-summary.py` |
+| §4.4 checksum weight | `results/fsync_patched-series_n2000_f1_csum-{on,off}_r*.txt` | `bench/run_fsync.sh` |
+| §6 Table 2 (accounting test) | `results/test-delta_patched-series{,-debug}.txt` | `scripts/test-delta.sh` |
+| §6 xfstests, generic/455 | `results/correctness/xfstests/` (README + logs) | `scripts/run-xfstests.sh`, `scripts/compare-xfstests.py` |
+| §6 failed allocations, journal aborts | `results/correctness/faults/` | `bench/faults/` (guest scripts, fault-injection kernel config `faults.config`) |
+| §7 Table 3, Figure 2 | `results/fsync/` (5 runs per f), `results/varmail{1,10}_patched_2cpu_rep*`, `results/kcompile_patched_8cpu_rep*`, per-commit logs in `results/commits/` | `bench/run_fsync.sh`, `bench/run_varmail.sh`, `bench/run_kcompile.sh`, `bench/trace-commits.sh`; figure and table `report/final/fig/make_eval.py` |
+| §8 Perturbation, Table 5, Figure 3 | `results/perturbation/fsync_patched_vng20cpu_r15_20261213/` (`runs.csv`, `metadata.txt`) | `bench/measure-overhead.sh`, figure `report/final/fig/make_perturbation.py` |
+
+fsync_bm is run with `N = 2000 * f` files, so every frequency issues 4000 fsyncs; varmail uses the
+artifact's `varmail_1.f` and `varmail_10.f`; the kernel build is Linux 5.15.144 `defconfig`, `make -j8`.
 
 ## Repository layout
 
@@ -138,7 +169,7 @@ The kernel tree and the team repo are two separate git repositories.
    commits with kernel-style messages (`jbd2: ...`, `ext4: ...`).
 2. Rebuild with `scripts/build-kernel.sh` (or `make -j$(nproc)` in `linux/`), then boot and measure.
 3. When a change is ready, run `scripts/export-patches.sh`. It rewrites `patches/` from
-   your commits. Commit `patches/` in the team repo on a feature branch and open a PR.
+   your commits. Commit `patches/` in the team repo on the branch of the corresponding issue.
 4. After pulling patch changes from others: `scripts/get-linux.sh -f` resets branch `aos`
    to the base plus the new `patches/`. Rebase your own kernel branch onto it
    (`git -C linux rebase aos <your-branch>`) before exporting again. Otherwise your export
@@ -149,8 +180,9 @@ kernel at the same time, the second one to merge rebases their kernel branch and
 
 ## fsync_bm pitfalls
 
-The artifact's `fsync_bm.c` has two quirks. We keep the binary unchanged so results stay
-comparable with the paper, but take them into account:
+The artifact's `fsync_bm.c` has two quirks. `bench/fsync_bm.c` fixes both, and
+`scripts/setup-bench.sh` builds `bench/bin/fsync_bm` from it; all results in the report use the
+fixed binary, except the checksum experiment (report §4.4), which used the original one:
 
 1. **The loop counter is incremented twice per iteration** (`i++` in the body and in the
    `for`), so `i` takes the values 0, 2, 4, … `num_files=N` creates **N/2 files**. Each
@@ -166,8 +198,9 @@ When choosing the 3 fsync frequencies, use odd values or account for the halving
 
 ## Conventions
 
-- **Branches:** `main` must always build and run. Work on `<name>/<topic>` branches and
-  merge through a PR reviewed by one teammate. Never force-push `main`.
+- **Branches:** `main` must always build and run. Work happens on topic branches linked to the
+  issues (#1 patch, #2 correctness and perturbation, #3 workloads); `main` holds the final state.
+  Never force-push `main`.
 - **CI** (GitHub Actions, `.github/workflows/ci.yml`) runs on every push and every PR: `git am` of `patches/` on
   8cd9520d plus checkpatch, a `-Werror` build of `fs/jbd2/` and `fs/ext4/` with
   `CONFIG_JBD2_DELTA_STATS` on and off, and shellcheck on the scripts. Keep it green. Reproduce
@@ -175,25 +208,20 @@ When choosing the 3 fsync frequencies, use odd values or account for the halving
   `ci-linux/` tree.
 - **Never commit** the kernel tree, disk images, or binaries. The repo holds patches,
   scripts, results, and the report.
-- **Timing and perturbation numbers come from one machine only.** We pick one measurement
-  machine (TBD) and every timing number in the report is measured there, on the same
+- **Timing and perturbation numbers come from one machine only.** The perturbation runs all
+  come from one laptop (i7-13650HX, KVM guest with 20 vCPUs) and every timing number in the report is measured there, on the same
   kernel config and VM sizing. Byte counts barely depend on the machine, so anyone can
   produce them. Results record the kernel version and CPU in their header. Repeat timing
   runs (≥ 5) and report the spread.
 - **Results naming:** `results/<workload>_<kernel>_<params>.txt`, for example
   `fsync_vanilla_n2000_f1.txt` or `varmail1_patched_v2.txt`. `<kernel>` is `vanilla` or
-  `patched` plus a short tag; mention the patch commit in the PR.
+  `patched` plus a short tag; record the patch commit in the run header.
 - **Correctness:** run xfstests `quick` and `generic/455 generic/482` (separate test and
   scratch devices, never the root fs) on vanilla and patched: same failures = no regression.
 - The artifact's prebuilt `bin/` and `kernel-images/` are untrusted. Build from source only.
 
 ## Status
 
-- [x] Dev setup: vng and VM options, portable scripts.
-- [x] Baseline: fsync_bm on vanilla 7.1 (`results/fsync_vanilla_*`).
-- [ ] Motivational experiments: fsync_bm and varmail, jbd2 kprobes with perf/bpftrace.
-- [ ] Filebench build (`fast-commit-atc-2024/benchmarks/filebench`) and varmail runner.
-- [ ] Kernel compilation workload runner.
-- [ ] Instrumentation patch: pre-image, post-image, diff, revoke records, stats interface.
-- [ ] xfstests runs (vanilla and patched).
-- [ ] Report and slides.
+Done: patch (3 commits, CI green with the option on and off), motivation on unmodified 7.1,
+evaluation on the three workloads, xfstests and fault injection, perturbation, slides (16 Dec) and
+final report (18 Dec).

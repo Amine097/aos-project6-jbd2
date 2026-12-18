@@ -14,7 +14,7 @@ PATH=$PATH:/usr/sbin:/sbin   # mkfs/dumpe2fs for non-root users
 MKFS_OPTS=(-F -q -O ^fast_commit -E "lazy_itable_init=0,lazy_journal_init=0")
 
 if [ -b "$T" ]; then
-    if lsblk -nro MOUNTPOINTS "$T" 2>/dev/null | grep -q . || grep -q "^$(readlink -f "$T")[0-9p]* " /proc/mounts; then
+    if grep -q . < <(lsblk -nro MOUNTPOINTS "$T" 2>/dev/null) || grep -q "^$(readlink -f "$T")[0-9p]* " /proc/mounts; then
         die "$T (or one of its partitions) is mounted: refusing"
     fi
     lsblk "$T"

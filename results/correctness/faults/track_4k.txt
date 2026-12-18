@@ -1,0 +1,26 @@
+##### track bs=4096 p=30 iter=1
+umount rc=0 still mounted: 0 jbd2 procs: 0
+page_owner: 0
+@a: 1730
+@f: 1730
+@null: 646
+tracked pre-images never freed: 0
+##### track bs=4096 p=30 iter=2
+umount rc=0 still mounted: 0 jbd2 procs: 0
+page_owner: 0
+@a: 1639
+@f: 1639
+@null: 626
+tracked pre-images never freed: 0
+##### track bs=4096 p=30 iter=3
+umount rc=0 still mounted: 0 jbd2 procs: 0
+page_owner: 0
+@a: 1731
+@f: 1731
+@null: 624
+tracked pre-images never freed: 0
+live pre-images after umount: 0
+kmemleak: clean
+dmesg: clean
+lockdep: debug_locks: 1
+##### end

@@ -1,0 +1,267 @@
+##### abort method=shutdown bs=4096 capture=0 iter=1 kernel 7.1.0-debug+
+live pre-images after abort, before umount: 0
+abort seen: 2
+      1 [   45.036747] Aborting journal on device dm-0-8.
+meta==known+new+nopre: OK (1789 = 0 + 0 + 1789)
+needed_bytes charges full block per nopre: OK (7328368 vs 7328368)
+pre_copies 0 pre_nomem 0 nopre 1789 frozen 34 transactions 188 commit_blocks 187
+per-tx blocks vs jbd2_run_stats: 188 vs 188 tx, 1 differ
+99c99
+< 189 16
+---
+> 189 15
+umount rc=0
+at abort: 0 pre-images in memory, caller godown, errno -108
+pre-images allocated/freed/never freed: //0
+live pre-images after umount: 0
+kmemleak: clean
+dmesg: clean
+lockdep: debug_locks: 1
+remount rc=0
+[   59.536368] EXT4-fs (dm-0): recovery complete
+acknowledged fsyncs: 103, missing after replay: 0
+fsck rc=0
+Pass 5: Checking group summary information
+/dev/mapper/tdev: 443/262144 files (0.0% non-contiguous), 37628/1048576 blocks
+##### end
+##### abort method=shutdown bs=4096 capture=0 iter=2 kernel 7.1.0-debug+
+live pre-images after abort, before umount: 0
+abort seen: 2
+      1 [   72.957081] Aborting journal on device dm-0-8.
+meta==known+new+nopre: OK (1653 = 0 + 0 + 1653)
+needed_bytes charges full block per nopre: OK (6771256 vs 6771256)
+pre_copies 0 pre_nomem 0 nopre 1653 frozen 35 transactions 171 commit_blocks 170
+per-tx blocks vs jbd2_run_stats: 171 vs 171 tx, 1 differ
+81c81
+< 172 14
+---
+> 172 13
+umount rc=0
+at abort: 0 pre-images in memory, caller godown, errno -108
+pre-images allocated/freed/never freed: //0
+live pre-images after umount: 0
+kmemleak: clean
+dmesg: clean
+lockdep: debug_locks: 1
+remount rc=0
+[   87.183703] EXT4-fs (dm-0): recovery complete
+acknowledged fsyncs: 98, missing after replay: 0
+fsck rc=0
+Pass 5: Checking group summary information
+/dev/mapper/tdev: 411/262144 files (0.0% non-contiguous), 37597/1048576 blocks
+##### end
+##### abort method=shutdown_log bs=4096 capture=0 iter=1 kernel 7.1.0-debug+
+live pre-images after abort, before umount: 0
+abort seen: 2
+      1 [   99.948062] Aborting journal on device dm-0-8.
+meta==known+new+nopre: OK (1417 = 0 + 0 + 1417)
+needed_bytes charges full block per nopre: OK (5804512 vs 5804512)
+pre_copies 0 pre_nomem 0 nopre 1417 frozen 57 transactions 148 commit_blocks 148
+per-tx blocks vs jbd2_run_stats: 148 vs 148 tx, 0 differ
+umount rc=0
+at abort: 0 pre-images in memory, caller godown, errno -108
+pre-images allocated/freed/never freed: //0
+live pre-images after umount: 0
+kmemleak: clean
+dmesg: clean
+lockdep: debug_locks: 1
+remount rc=0
+[  114.075967] EXT4-fs (dm-0): recovery complete
+acknowledged fsyncs: 85, missing after replay: 0
+fsck rc=4
+
+/dev/mapper/tdev: 373/262144 files (0.0% non-contiguous), 37558/1048576 blocks
+##### end
+##### abort method=shutdown_log bs=4096 capture=0 iter=2 kernel 7.1.0-debug+
+live pre-images after abort, before umount: 0
+abort seen: 2
+      1 [  126.673815] Aborting journal on device dm-0-8.
+meta==known+new+nopre: OK (1422 = 0 + 0 + 1422)
+needed_bytes charges full block per nopre: OK (5825008 vs 5825008)
+pre_copies 0 pre_nomem 0 nopre 1422 frozen 16 transactions 153 commit_blocks 153
+per-tx blocks vs jbd2_run_stats: 153 vs 153 tx, 0 differ
+umount rc=0
+at abort: 0 pre-images in memory, caller godown, errno -108
+pre-images allocated/freed/never freed: //0
+live pre-images after umount: 0
+kmemleak: clean
+dmesg: clean
+lockdep: debug_locks: 1
+remount rc=0
+[  140.687581] EXT4-fs (dm-0): recovery complete
+acknowledged fsyncs: 86, missing after replay: 0
+fsck rc=0
+Pass 5: Checking group summary information
+/dev/mapper/tdev: 375/262144 files (0.0% non-contiguous), 37558/1048576 blocks
+##### end
+##### abort method=dmerror bs=4096 capture=0 iter=1 kernel 7.1.0-debug+
+live pre-images after abort, before umount: 0
+abort seen: 2
+      1 [  153.100143] JBD2: I/O error when updating journal superblock for dm-0-8.
+      1 [  153.099877] Aborting journal on device dm-0-8.
+meta==known+new+nopre: OK (1388 = 0 + 0 + 1388)
+needed_bytes charges full block per nopre: OK (5685720 vs 5685720)
+pre_copies 0 pre_nomem 0 nopre 1388 frozen 47 transactions 147 commit_blocks 145
+per-tx blocks vs jbd2_run_stats: 147 vs 147 tx, 2 differ
+53,54c53,54
+< 147 11
+< 148 1
+---
+> 147 10
+> 148 0
+umount rc=0
+at abort: 0 pre-images in memory, caller bash, errno -5
+pre-images allocated/freed/never freed: //0
+live pre-images after umount: 0
+kmemleak: clean
+dmesg: clean
+lockdep: debug_locks: 1
+remount rc=0
+[  168.391386] EXT4-fs (dm-0): recovery complete
+acknowledged fsyncs: 82, missing after replay: 0
+fsck rc=0
+Pass 5: Checking group summary information
+/dev/mapper/tdev: 350/262144 files (0.0% non-contiguous), 37533/1048576 blocks
+##### end
+##### abort method=dmerror bs=4096 capture=0 iter=2 kernel 7.1.0-debug+
+live pre-images after abort, before umount: 0
+abort seen: 2
+      1 [  182.557777] JBD2: I/O error when updating journal superblock for dm-0-8.
+      1 [  182.555245] Aborting journal on device dm-0-8.
+meta==known+new+nopre: OK (1710 = 0 + 0 + 1710)
+needed_bytes charges full block per nopre: OK (7004736 vs 7004736)
+pre_copies 0 pre_nomem 0 nopre 1710 frozen 44 transactions 182 commit_blocks 180
+per-tx blocks vs jbd2_run_stats: 182 vs 182 tx, 2 differ
+92,93c92,93
+< 182 15
+< 183 1
+---
+> 182 14
+> 183 0
+umount rc=0
+at abort: 0 pre-images in memory, caller mv, errno -5
+pre-images allocated/freed/never freed: //0
+live pre-images after umount: 0
+kmemleak: clean
+dmesg: clean
+lockdep: debug_locks: 1
+remount rc=0
+[  197.642543] EXT4-fs (dm-0): recovery complete
+acknowledged fsyncs: 98, missing after replay: 0
+fsck rc=0
+Pass 5: Checking group summary information
+/dev/mapper/tdev: 408/262144 files (0.0% non-contiguous), 37593/1048576 blocks
+##### end
+##### abort method=flakey bs=4096 capture=0 iter=1 kernel 7.1.0-debug+
+live pre-images after abort, before umount: 0
+abort seen: 2
+      1 [  209.951840] JBD2: I/O error when updating journal superblock for dm-0-8.
+      1 [  209.951551] Aborting journal on device dm-0-8.
+meta==known+new+nopre: OK (1115 = 0 + 0 + 1115)
+needed_bytes charges full block per nopre: OK (4567416 vs 4567416)
+pre_copies 0 pre_nomem 0 nopre 1115 frozen 25 transactions 122 commit_blocks 120
+per-tx blocks vs jbd2_run_stats: 122 vs 122 tx, 2 differ
+26,27c26,27
+< 122 16
+< 123 1
+---
+> 122 15
+> 123 0
+umount rc=0
+at abort: 0 pre-images in memory, caller rm, errno -5
+pre-images allocated/freed/never freed: //0
+live pre-images after umount: 0
+kmemleak: clean
+dmesg: clean
+lockdep: debug_locks: 1
+remount rc=0
+[  224.890784] EXT4-fs (dm-0): recovery complete
+acknowledged fsyncs: 65, missing after replay: 0
+fsck rc=0
+Pass 5: Checking group summary information
+/dev/mapper/tdev: 281/262144 files (0.0% non-contiguous), 37467/1048576 blocks
+##### end
+##### abort method=flakey bs=4096 capture=0 iter=2 kernel 7.1.0-debug+
+live pre-images after abort, before umount: 0
+abort seen: 2
+      1 [  237.609100] JBD2: I/O error when updating journal superblock for dm-0-8.
+      1 [  237.608625] Aborting journal on device dm-0-8.
+meta==known+new+nopre: OK (1703 = 0 + 0 + 1703)
+needed_bytes charges full block per nopre: OK (6976072 vs 6976072)
+pre_copies 0 pre_nomem 0 nopre 1703 frozen 57 transactions 181 commit_blocks 180
+per-tx blocks vs jbd2_run_stats: 181 vs 181 tx, 1 differ
+92c92
+< 182 1
+---
+> 182 0
+umount rc=0
+at abort: 0 pre-images in memory, caller rm, errno -5
+pre-images allocated/freed/never freed: //0
+live pre-images after umount: 0
+kmemleak: clean
+dmesg: clean
+lockdep: debug_locks: 1
+remount rc=0
+[  252.622379] EXT4-fs (dm-0): recovery complete
+acknowledged fsyncs: 97, missing after replay: 0
+fsck rc=0
+Pass 5: Checking group summary information
+/dev/mapper/tdev: 430/262144 files (0.0% non-contiguous), 37615/1048576 blocks
+##### end
+##### abort method=fserror bs=4096 capture=0 iter=1 kernel 7.1.0-debug+
+live pre-images after abort, before umount: 0
+abort seen: 5
+      1 [  265.494097] EXT4-fs (dm-0): ext4_do_writepages: jbd2_start: 9223372036854775807 pages, ino 131399; err -30
+      1 [  265.484886] EXT4-fs error (device dm-0): ext4_journal_check_start:86: comm mv: Detected aborted journal
+      1 [  265.482848] EXT4-fs error (device dm-0): ext4_journal_check_start:86: comm kworker/u30:3: Detected aborted journal
+      1 [  265.482545] EXT4-fs error (device dm-0): ext4_journal_check_start:86: comm rm: Detected aborted journal
+meta==known+new+nopre: OK (1342 = 0 + 0 + 1342)
+needed_bytes charges full block per nopre: OK (5497328 vs 5497328)
+pre_copies 0 pre_nomem 0 nopre 1342 frozen 25 transactions 132 commit_blocks 131
+per-tx blocks vs jbd2_run_stats: 132 vs 132 tx, 1 differ
+38c38
+< 133 1
+---
+> 133 0
+umount rc=0
+at abort: 0 pre-images in memory, caller bash, errno 0
+pre-images allocated/freed/never freed: //0
+live pre-images after umount: 0
+kmemleak: clean
+dmesg: clean
+lockdep: debug_locks: 1
+remount rc=0
+[  278.928622] EXT4-fs (dm-0): warning: mounting fs with errors, running e2fsck is recommended
+[  278.986737] EXT4-fs (dm-0): recovery complete
+acknowledged fsyncs: 73, missing after replay: 0
+fsck rc=0
+Pass 5: Checking group summary information
+/dev/mapper/tdev: 364/262144 files (0.0% non-contiguous), 37547/1048576 blocks
+##### end
+##### abort method=fserror bs=4096 capture=0 iter=2 kernel 7.1.0-debug+
+live pre-images after abort, before umount: 0
+abort seen: 2
+      1 [  291.179753] Aborting journal on device dm-0-8.
+meta==known+new+nopre: OK (1613 = 0 + 0 + 1613)
+needed_bytes charges full block per nopre: OK (6607464 vs 6607464)
+pre_copies 0 pre_nomem 0 nopre 1613 frozen 44 transactions 154 commit_blocks 153
+per-tx blocks vs jbd2_run_stats: 154 vs 154 tx, 1 differ
+62c62
+< 155 1
+---
+> 155 0
+umount rc=0
+at abort: 0 pre-images in memory, caller bash, errno 0
+pre-images allocated/freed/never freed: //0
+live pre-images after umount: 0
+kmemleak: clean
+dmesg: clean
+lockdep: debug_locks: 1
+remount rc=0
+[  305.270307] EXT4-fs (dm-0): warning: mounting fs with errors, running e2fsck is recommended
+[  305.320695] EXT4-fs (dm-0): recovery complete
+acknowledged fsyncs: 88, missing after replay: 0
+fsck rc=0
+Pass 5: Checking group summary information
+/dev/mapper/tdev: 418/262144 files (0.0% non-contiguous), 37604/1048576 blocks
+##### end

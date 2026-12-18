@@ -18,8 +18,8 @@ fi
 
 mkdir -p /tmp/mnt
 mount /dev/vda /tmp/mnt
-cd /tmp/mnt
+cd /tmp/mnt || exit 1
 time tar -xf "$TARBALL"
-cd $EXPECTED_KERNEL_DIR
+cd "$EXPECTED_KERNEL_DIR" || exit 1
 time make olddefconfig
 time make -j"$(nproc)"

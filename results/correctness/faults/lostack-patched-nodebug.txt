@@ -1,0 +1,10 @@
+Attached 1 probe
+round=1 capture=1 method=fserror acked=873 lost=0 holes=0
+round=1 capture=1 method=dmerror acked=2796 lost=0 holes=0
+round=1 capture=0 method=fserror acked=413 lost=0 holes=0
+round=1 capture=0 method=dmerror acked=1491 lost=0 holes=0
+round=2 capture=1 method=fserror acked=769 lost=0 holes=0
+round=2 capture=1 method=dmerror acked=596 lost=0 holes=0
+round=2 capture=0 method=fserror acked=1026 lost=0 holes=0
+round=2 capture=0 method=dmerror acked=2260 lost=0 holes=0
+round=3 capture=1 method=fserror acked=284 lost=0 holes=0

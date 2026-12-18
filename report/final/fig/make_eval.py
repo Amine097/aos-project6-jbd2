@@ -73,7 +73,7 @@ for label, runs, clog, wbytes in W:
         txn=mean["transactions"], per_commit=commits(clog)))
 
 # ---- figure: three panels side by side (figure*) ----
-plt.rcParams.update({"font.size": 7.5, "axes.spines.top": False, "axes.spines.right": False})
+plt.rcParams.update({"pdf.fonttype": 42, "font.size": 7.5, "axes.spines.top": False, "axes.spines.right": False})
 fig, ax = plt.subplots(1, 3, figsize=(7.0, 2.15), gridspec_kw=dict(width_ratios=[1.15, 1.0, 1.0]))
 y = range(len(rows))[::-1]
 
@@ -120,7 +120,7 @@ c_.set_xlim(0, 100)
 c_.set_xlabel("share of logged bytes (%)")
 c_.set_title("(c) needed / unchanged / framing", fontsize=7.5)
 handles = [plt.Rectangle((0, 0), 1, 1, color=k) for k in ["#c0392b", "#aab7b8", "#34495e"]]
-c_.legend(handles, ["needed", "unchanged bytes", "desc.+commit+revoke"], fontsize=5.6,
+c_.legend(handles, ["needed", "unchanged bytes", "desc.+commit+revoke"], fontsize=6.3,
           frameon=False, loc="upper center", bbox_to_anchor=(0.45, -0.28), ncol=3)
 
 fig.tight_layout(w_pad=0.6)

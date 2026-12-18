@@ -18,6 +18,29 @@ if [ "$(git -C "$ATC_DIR" rev-parse HEAD)" != "$ATC_COMMIT" ]; then
 fi
 echo "artifact: $ATC_DIR @ $(git -C "$ATC_DIR" rev-parse --short HEAD)"
 
+FSYNC_SRC="$ATC_DIR/benchmarks/fsync_bm/fsync_bm.c"
+FSYNC_COPY="$REPO/bench/fsync_bm.c"
+if [[ -f "$FSYNC_COPY" ]] && [[ -d "$(dirname "$FSYNC_SRC")" ]]; then
+    cp -f "$FSYNC_COPY" "$FSYNC_SRC"
+fi
+echo "replaced fsync benchmark"
+
+KCOMPILE_SRC="$ATC_DIR/workloads/kernel-compile/run.sh"
+KCOMPILE_COPY="$REPO/bench/kernel_compile_run.sh"
+if [[ -f "$KCOMPILE_COPY" ]] && [[ -f "$KCOMPILE_SRC" ]]; then
+    cp -f "$KCOMPILE_COPY" "$KCOMPILE_SRC"
+    chmod +x "$KCOMPILE_SRC"
+fi
+echo "replaced kernel-compile run script"
+
+TARBALL="$REPO/disks/linux-5.15.144.tar.xz"
+mkdir -p "$(dirname "$TARBALL")"
+if [ ! -f "$TARBALL" ]; then
+    echo "downloading linux-5.15.144.tar.xz..."
+    wget -q -O "$TARBALL" "https://cdn.kernel.org/pub/linux/kernel/v5.x/linux-5.15.144.tar.xz"
+    echo "download complete"
+fi
+
 mkdir -p "$REPO/bench/bin"
 SRC=$ATC_DIR/benchmarks/fsync_bm/fsync_bm.c
 OUT=$REPO/bench/bin/fsync_bm

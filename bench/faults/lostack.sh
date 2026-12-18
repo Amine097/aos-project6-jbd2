@@ -13,8 +13,8 @@ except OSError as e: out.close()
 PY
 bpftrace -e 'fexit:jbd2_complete_transaction /retval == 0 && (args.journal->j_flags & 2) != 0/ { printf("fsync-hole comm=%s tid=%u committed_seq=%u\n", comm, args.tid, args.journal->j_commit_sequence); }' > /tmp/bt.out 2>&1 &
 for i in $(seq 120); do grep -q Attach /tmp/bt.out && break; sleep .5; done; sleep 2; head -3 /tmp/bt.out
-for r in $(seq 1 $1); do for CAP in 1 0; do for METH in fserror dmerror; do
-echo $CAP > /sys/module/jbd2/parameters/delta_stats
+for r in $(seq 1 $1); do for CAP in ${CAPS:-1 0}; do for METH in fserror dmerror; do
+[ -w /sys/module/jbd2/parameters/delta_stats ] && echo $CAP > /sys/module/jbd2/parameters/delta_stats
 dmsetup create tdev --table "$LIN"; DEV=/dev/mapper/tdev
 mkfs.ext4 -F -q -O ^fast_commit -E lazy_itable_init=0,lazy_journal_init=0 $DEV; mount -t ext4 -o data=ordered,errors=remount-ro $DEV $M; mkdir $M/ack; sync
 rm -f /tmp/acked.*; H0=$(grep -c fsync-hole /tmp/bt.out); PIDS=

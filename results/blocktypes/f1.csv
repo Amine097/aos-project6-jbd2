@@ -1,0 +1,7 @@
+class,blocks,changed_bytes,runs
+inode table,5986,138525,59048
+group descriptors,4000,30011,16012
+directory,2023,96624,19498
+block bitmap,2012,2012,2012
+inode bitmap,2000,2000,2000
+superblock,1,15,2

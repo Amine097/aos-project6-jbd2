@@ -1,0 +1,12 @@
+stdin:1:1-32: ERROR: Could not parse arguments of "jbd2_complete_transaction": BTF data not available
+fexit:jbd2_complete_transaction /retval == 0 && (args.journal->j_flags & 2) != 0/ { printf("fsync-hole comm=%s tid=%u committed_seq=%u\n", comm, args.tid, args.journal->j_commit_sequence); }
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+round=1 capture=0 method=fserror acked=2609 lost=1 holes=0
+round=1 capture=0 method=dmerror acked=2111 lost=1 holes=0
+fexit:jbd2_complete_transaction /retval == 0 && (args.journal->j_flags & 2) != 0/ { printf("fsync-hole comm=%s tid=%u committed_seq=%u\n", comm, args.tid, args.journal->j_commit_sequence); }
+fexit:jbd2_complete_transaction /retval == 0 && (args.journal->j_flags & 2) != 0/ { printf("fsync-hole comm=%s tid=%u committed_seq=%u\n", comm, args.tid, args.journal->j_commit_sequence); }
+fexit:jbd2_complete_transaction /retval == 0 && (args.journal->j_flags & 2) != 0/ { printf("fsync-hole comm=%s tid=%u committed_seq=%u\n", comm, args.tid, args.journal->j_commit_sequence); }
+fexit:jbd2_complete_transaction /retval == 0 && (args.journal->j_flags & 2) != 0/ { printf("fsync-hole comm=%s tid=%u committed_seq=%u\n", comm, args.tid, args.journal->j_commit_sequence); }
+dmesg: clean
+lockdep: debug_locks: 1
+##### end

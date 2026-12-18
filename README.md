@@ -55,11 +55,12 @@ naming the file behind most numbers.
 | §4.4 checksum weight | `results/fsync_patched-series_n2000_f1_csum-{on,off}_r*.txt` | `bench/run_fsync.sh` |
 | §6 Table 4 (accounting test) | `results/test-delta_patched-series{,-debug}.txt` | `scripts/test-delta.sh` |
 | §6 xfstests, generic/455 | `results/correctness/xfstests/` (README + logs) | `scripts/run-xfstests.sh`, `scripts/compare-xfstests.py` |
-| §6 failed allocations, journal aborts, lost fsyncs | `results/correctness/faults/` (`lostack*.txt` for the lost-fsync test) | `bench/faults/` (guest scripts, fault-injection kernel config `faults.config`) |
+| §6 failed allocations, journal aborts, lost fsyncs | `results/correctness/faults/` (`lostack*.txt` and `lostack-vanilla-debug/` for the lost-fsync test; the latter on the unmodified kernel with the debug config, one VM per round) | `bench/faults/` (guest scripts, fault-injection kernel config `faults.config`) |
 | §7 Table 5, Figure 3 | `results/fsync/` (5 runs per f), `results/varmail{1,10}_patched_2cpu_rep*`, `results/kcompile_patched_8cpu_rep*`, per-commit logs in `results/commits/` | `bench/run_fsync.sh`, `bench/run_varmail.sh`, `bench/run_kcompile.sh`, `bench/trace-commits.sh`; figure and table `report/final/fig/make_eval.py` |
 | §7 Table 6 (logged blocks by ext4 structure, f=1) | `results/blocktypes/f1.csv` | `bench/block-types.sh`, `scripts/block-types.py` |
 | §7 kernel build issues no fsync | `results/kcompile_fsynccount.summary.txt` | `bench/count-sync-kcompile-guest.sh` |
-| §8 Perturbation, Table 7, Figure 4 | `results/perturbation/fsync_patched_vng20cpu_r15_20261213/` (`runs.csv`, `metadata.txt`) | `bench/measure-overhead.sh`, figure `report/final/fig/make_perturbation.py` |
+| §8 Perturbation, Table 7 top (capture off vs on) | `results/perturbation/fsync_patched_vng20cpu_r15_20261213/` (`runs.csv`, `metadata.txt`) | `bench/measure-overhead.sh`, `report/final/fig/make_perturbation.py` |
+| §8 unmodified vs patched, Table 7 bottom, Figure 4 | `results/perturbation/*_20261218/`, summary `results/perturbation/vanilla-comparison-20261218.md` | unmodified kernel: `AOS_VANILLA=1 bench/measure-overhead.sh` on v7.1 built from the same config; `scripts/perturbation-vanilla.py`, `report/final/fig/make_perturbation_vanilla.py` |
 
 fsync_bm is run with `N = 2000 * f` files, so every frequency issues 4000 fsyncs; varmail uses the
 artifact's `varmail_1.f` and `varmail_10.f`; the kernel build is Linux 5.15.144 `defconfig`, `make -j8`.

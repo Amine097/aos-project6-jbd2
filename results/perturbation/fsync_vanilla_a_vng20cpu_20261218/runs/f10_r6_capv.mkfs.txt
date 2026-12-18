@@ -1,0 +1,3 @@
+NAME MAJ:MIN RM SIZE RO TYPE MOUNTPOINTS
+vda  253:0    0   4G  0 disk 
+created ext4 on /dev/vda: Filesystem features:      has_journal ext_attr resize_inode dir_index orphan_file filetype extent 64bit flex_bg metadata_csum_seed sparse_super large_file huge_file dir_nlink extra_isize metadata_csum

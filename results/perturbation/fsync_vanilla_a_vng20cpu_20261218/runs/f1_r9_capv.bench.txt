@@ -1,0 +1,33 @@
+== fsync_bm N=2000 size=4096 freq=1  dev=/dev/vda  2026-12-18T21:22:15+01:00
+kernel: Linux version 7.1.0+ (minouch@monstre) (gcc (GCC) 16.2.1 20260810, GNU ld (GNU Binutils) 2.47) #1 SMP PREEMPT_DYNAMIC Fri Dec 18 21:10:04 CET 2026
+cpu:  13th Gen Intel(R) Core(TM) i7-13650HX x20, MemTotal: 2022264 kB
+mount: /dev/vda /tmp/aos-test ext4 rw,relatime,data=ordered 0 0
+Filesystem features:      has_journal ext_attr resize_inode dir_index orphan_file filetype extent 64bit flex_bg metadata_csum_seed sparse_super large_file huge_file dir_nlink extra_isize metadata_csum
+-- jbd2 before
+1 transactions (1 requested), each up to 5461 blocks
+average: 
+  0ms waiting for transaction
+  0ms request delay
+  2ms running transaction
+  0ms transaction was being locked
+  0ms flushing data (in ordered mode)
+  1ms logging transaction
+  1578us average transaction commit time
+  1 handles per transaction
+  7 blocks per transaction
+  9 logged blocks per transaction
+Creating 2000 files of size 4096 each, fsync after 1 files
+4000 fsyncs issued, total time 3.618936 seconds
+-- jbd2 after
+4001 transactions (4001 requested), each up to 5461 blocks
+average: 
+  0ms waiting for transaction
+  0ms request delay
+  0ms running transaction
+  0ms transaction was being locked
+  0ms flushing data (in ordered mode)
+  0ms logging transaction
+  389us average transaction commit time
+  1 handles per transaction
+  4 blocks per transaction
+  6 logged blocks per transaction

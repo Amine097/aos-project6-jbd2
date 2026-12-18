@@ -41,7 +41,13 @@ done
 
 (( EUID == 0 )) || die "must run as root"
 PARAM=/sys/module/jbd2/parameters/delta_stats
-[[ -w $PARAM ]] || die "$PARAM missing: boot the patched kernel (CONFIG_JBD2_DELTA_STATS=y)"
+# AOS_VANILLA=1: unmodified kernel (no delta_stats parameter), one mode recorded as capture=v
+VANILLA=${AOS_VANILLA:-0}
+if (( VANILLA )); then
+    [[ ! -e $PARAM ]] || die "AOS_VANILLA=1 but $PARAM exists: this is the patched kernel"
+else
+    [[ -w $PARAM ]] || die "$PARAM missing: boot the patched kernel (CONFIG_JBD2_DELTA_STATS=y), or set AOS_VANILLA=1"
+fi
 BM=$ROOT/bench/bin/fsync_bm
 [[ -x $BM ]] || die "$BM not found (scripts/setup-bench.sh)"
 [[ -x /usr/bin/time ]] || die "install GNU time (/usr/bin/time)"
@@ -74,13 +80,15 @@ IFS=: read -r major minor <<< "$majmin"
 encoded=$(( (major << 20) | minor ))
 
 T=$TRACEFS/instances/aos-overhead-$$
-orig_param=$(cat "$PARAM")
+orig_param=$( (( VANILLA )) || cat "$PARAM")
 sampler=
 cleanup() {
     local status=$?
     [[ -z $sampler ]] || kill "$sampler" 2>/dev/null || :
     if [[ -d $T ]]; then echo 0 > "$T/tracing_on" || :; rmdir "$T" || status=1; fi
-    if [[ $orig_param == Y ]]; then echo 1 > "$PARAM"; else echo 0 > "$PARAM"; fi
+    if (( ! VANILLA )); then
+        if [[ $orig_param == Y ]]; then echo 1 > "$PARAM"; else echo 0 > "$PARAM"; fi
+    fi
     exit "$status"
 }
 trap cleanup EXIT
@@ -118,8 +126,10 @@ run_one() {   # freq n rep capture
     local freq=$1 n=$2 rep=$3 cap=$4 tag status=0 base
     tag=$OUT/runs/f${freq}_r${rep}_cap${cap}
     AOS_YES=1 "$ROOT/scripts/mkdisk.sh" "$DEV" > "$tag.mkfs.txt" 2>&1
-    echo "$cap" > "$PARAM"
-    [[ $(cat "$PARAM") == "$([[ $cap == 1 ]] && echo Y || echo N)" ]] || die "could not set delta_stats=$cap"
+    if [[ $cap != v ]]; then
+        echo "$cap" > "$PARAM"
+        [[ $(cat "$PARAM") == "$([[ $cap == 1 ]] && echo Y || echo N)" ]] || die "could not set delta_stats=$cap"
+    fi
     sync; echo 3 > /proc/sys/vm/drop_caches
     echo > "$T/trace"
     base=$(used_kib)
@@ -153,9 +163,9 @@ run_one() {   # freq n rep capture
 for freq in "${FREQ_LIST[@]}"; do
     n=${FIXED_N:-$(( 2000 * freq ))}
     for ((rep = 1; rep <= REPEATS; rep++)); do
-        if (( rep % 2 )); then order=(1 0); else order=(0 1); fi
+        if (( VANILLA )); then order=(v); elif (( rep % 2 )); then order=(1 0); else order=(0 1); fi
         for cap in "${order[@]}"; do run_one "$freq" "$n" "$rep" "$cap"; done
     done
 done
 echo "end=$(date -Is)" >> "$OUT/metadata.txt"
-python3 "$ROOT/scripts/perturbation-summary.py" "$CSV" | tee "$OUT/summary.md"
+(( VANILLA )) || python3 "$ROOT/scripts/perturbation-summary.py" "$CSV" | tee "$OUT/summary.md"

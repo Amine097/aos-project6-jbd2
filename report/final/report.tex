@@ -43,7 +43,8 @@ writes 15 to 357 times the bytes that changed (3.9 to 344 times if new blocks ar
 and these bytes are only 0.3 to 6.8\,\% of the journal.
 The patch does not change the log's content or format; xfstests fail the same tests on both kernels
 (plus one rare generic/455 failure on the patched kernel), and
-capture costs about 5\,\% of commit latency when commits are large. Code and data: \url{https://github.com/Amine097/aos-project6-jbd2}.
+against the unmodified kernel the patch costs nothing measurable with capture off and at most 3\,\%
+of run time with it on. Code and data: \url{https://github.com/Amine097/aos-project6-jbd2}.
 \end{abstract}
 
 %======================================================================
@@ -67,7 +68,8 @@ and~\ref{sec:architecture} present a consistent, transaction-scoped capture desi
 Section~\ref{sec:correctness} argues and tests its correctness, and Sections~\ref{sec:evaluation}
 and~\ref{sec:perturbation} evaluate the three workloads and the cost of the measurement.
 The journal writes between 15 and 357 times the bytes that changed: the smaller the commit, the larger
-the waste. Capture costs a few percent of commit latency, and on fsync\_bm the journal makes exactly the same
+the waste. With capture off the patched kernel is as fast as the unmodified one; with capture on it
+is at most 3\,\% slower, and on fsync\_bm the journal makes exactly the same
 4000 commits with capture on and off.
 %======================================================================
 \section{Background: How jbd2 Logs Metadata}
@@ -570,10 +572,10 @@ system error. Each time, every allocated pre-image was freed, unmount and journa
 \texttt{e2fsck} found no error. A third test ran eight \code{fsync} writers until an injected error and checked every acknowledged
 file after replay. On the debug kernel, acknowledged \code{fsync}s were lost in 7/25 rounds with capture
 on and 6/25 with it off (2 and 1/25 with a failing device): \code{jbd2_complete_transaction()} returns
-success for a transaction that is then aborted, so copying and comparing do not cause it. The
-non-debug unmodified kernel lost none in 17 rounds per method, and the non-debug patched kernel none
-in the 3 rounds it ran before stalling in the VM; whether the inert hooks widen the window on a debug
-build is untested. KASAN, lockdep and kmemleak reported nothing in any of these runs.
+success for a transaction that is then aborted. The unmodified kernel built with the same debug
+configuration loses them too, in 12/25 rounds (2/25 with a failing device; one VM per round), so this is jbd2's behaviour, not caused or widened by the patch. Without the debug options,
+the unmodified kernel lost none in 17 rounds per method, and the patched kernel none in 3. KASAN, lockdep and kmemleak reported nothing in any of these runs.
+% lost fsyncs, unmodified debug kernel: results/correctness/faults/lostack-vanilla-debug/round*.txt (bench/faults/lostack-rounds.sh); fserror losses in rounds 2 3 5 6 7 8 9 11 12 15 21 22, dmerror in 2 10; round 24 timed out once and was rerun
 % results/correctness/faults/nomem_{4k,1k}_p{30,100}.txt: pre_nomem 843+2632+1733+5873 = 11081
 % results/correctness/faults/abort_4k_on.txt (15), abort_1k_on.txt (15), abort_4k_dmerror_on.txt (10)
 % lostack.txt (debug kernel, 25 rounds x capture x method), lostack-vanilla-17rounds.txt,
@@ -705,32 +707,37 @@ is in device bytes (flash wear, cloud disks billed by bandwidth~\cite{fastcommit
 \label{sec:perturbation}
 
 \paragraph{Method.}
-We compare the patched kernel with itself, capture switched on and off at run time through
-\code{delta_stats}. With capture off the hooks and the larger \code{journal_head} (136\,B instead of
-112\,B) remain, but no block is copied or compared; this isolates the cost of capture. All runs use one
-machine, a KVM guest with 20 vCPUs and 2\,GiB on an i7-13650HX laptop. The workload is fsync\_bm at
-$f = 1$, 10 and 100 (4000 fsyncs each), 15 runs per mode and frequency, alternating which mode runs
-first. Before every run, the file system is recreated and the caches are dropped. Per run we record
-the wall time of fsync\_bm, its CPU time (GNU \texttt{time}), the number of commits and the mean commit
-latency (\code{jbd2_start_commit} to \code{jbd2_end_commit} in a tracefs instance), the peak growth of
-$\textit{MemTotal}-\textit{MemAvailable}$ (50\,ms samples), and the \code{pre_copies} and
-\code{pre_nomem} counters.
+We first compare the patched kernel with itself, capture switched on and off at run time through
+\code{delta_stats}: with capture off the hooks and the larger \code{journal_head} (136\,B instead of
+112\,B) remain, but no block is copied or compared. All runs use one KVM guest (20 vCPUs, 2\,GiB) on an
+i7-13650HX laptop, fsync\_bm at $f = 1$, 10 and 100 (4000 fsyncs each), 15 runs per mode and frequency in
+alternating order, on a freshly created file system with dropped caches. Per run we record the wall time,
+the number of commits and their mean latency (\code{jbd2_start_commit} to \code{jbd2_end_commit} in a
+tracefs instance), the peak growth of $\textit{MemTotal}-\textit{MemAvailable}$, and the delta counters.
 % bench/measure-overhead.sh; results/perturbation/fsync_patched_vng20cpu_r15_20261213/metadata.txt
 % journal_head layout: results/perturbation/journal-head-layout.txt (two pointers + one flag word)
 
 \paragraph{Time.}
-Table~\ref{tab:perturbation} and Figure~\ref{fig:perturbation} give the change of the medians and a
-two-sided Mann-Whitney U test on the 15 + 15 runs. At $f = 1$ capture on is slightly faster, well within
-the noise. At $f = 10$ the medians rise by about 5\,\%, but single runs deviate by up to 20\,\% and the
-difference is not significant. At $f = 100$, where each commit carries about 54 blocks, the cost becomes
-measurable: +2.7\,\% run time ($p = 0.038$), +1.6\,\% CPU time (system time +2.4\,\%), and +5.1\,\% mean commit
-latency ($p = 0.005$; $p_{99}$ latency +4.5\,\%, $p = 0.001$). The ranges of the two modes still overlap
-at every frequency. These $p$-values are not corrected for multiple tests; among the nine time
-tests, only the two latency differences at $f = 100$ would survive a Bonferroni correction. Only the
-commit start and end tracepoints are enabled during these runs, not the delta tracepoints. We chose fsync\_bm
-because its commit rate is the highest, the worst case for capture. We did not compare against an
-unpatched kernel, so the cost of the remaining hooks and of the larger \code{journal_head} is not
-measured. 
+Table~\ref{tab:perturbation} (top) gives the change of the medians with a two-sided Mann-Whitney U
+test. At $f = 1$ and 10 the differences are within the noise (single runs deviate by up to 20\,\%). At
+$f = 100$, where each commit carries about 54 blocks, capture costs +2.7\,\% run time ($p = 0.038$) and
++5.1\,\% mean commit latency ($p = 0.005$); only the latter survives a Bonferroni correction over the
+nine time tests. The delta tracepoints are off during these runs. fsync\_bm has the highest commit
+rate, the worst case for capture.
+
+\paragraph{Against the unmodified kernel.}
+A second session on the same machine compared the patched kernel with the unmodified v7.1, both built
+from the same configuration and compiler: 30 unmodified runs per frequency (15 before and 15 after the
+patched ones; their medians agree within 1.3\,\%) and 15 per mode on the patched kernel (14 at $f=1$,
+where a guest stalled). With capture off, run time and commit latency stay within 1.3\,\% of the
+unmodified kernel: the hooks and the larger \code{journal_head} cost nothing measurable. With capture
+on, the cost is that of the copies and comparisons, at most 2.8\,\% of run time
+(Table~\ref{tab:perturbation}, bottom, and Figure~\ref{fig:perturbation}), and all three
+configurations make the same 4000 commits.
+% scripts/perturbation-vanilla.py on results/perturbation/fsync_{vanilla_a,vanilla_b,patched_vng20cpu_r15b,patched_vng20cpu_r15c}_*20261218/runs.csv
+% (results/perturbation/vanilla-comparison-20261218.md). Kernels: linux-van (8cd9520d) and linux-pat (patches 1-3), gcc 16.2.1.
+% off vs unmodified: run time -1.2 % (p=0.017), -0.2 % (0.43), -0.5 % (0.91); latency -1.3 % (0.005), 0.0 % (0.75), 0.0 % (0.23).
+
 % make_perturbation.py on runs.csv (r15): CPU = user + sys, median 4.30 -> 4.37 s (p = 0.049);
 % sys 4.11 -> 4.21 s (p = 0.042). 5-run series: results/perturbation/fsync_patched_vng20cpu_20261213/summary.md
 
@@ -746,36 +753,40 @@ measured.
     1   & $-1.9\,\%$ & 0.41  & $-2.4\,\%$ & 0.36 \\
     10  & $+5.7\,\%$ & 0.32  & $+4.9\,\%$ & 0.25 \\
     100 & $+2.7\,\%$ & 0.038 & $+5.1\,\%$ & 0.005 \\
+    \midrule
+     & \multicolumn{4}{c}{second session: unmodified $\to$ capture on} \\
+    1   & $-0.2\,\%$ & 0.64   & $-0.7\,\%$ & 0.099 \\
+    10  & $+1.5\,\%$ & 0.10   & $+1.3\,\%$ & 0.051 \\
+    100 & $+2.8\,\%$ & 0.001  & $+2.6\,\%$ & $10^{-4}$ \\
     \bottomrule
   \end{tabular}
-  \caption{Change of the median with capture on, and two-sided Mann-Whitney U $p$-value, 15 runs per
-    mode. Median with capture off: run time 7.27, 9.02, 13.44\,s; mean commit latency 1.59, 1.57,
-    1.61\,ms.}
+  \caption{Change of the median and two-sided Mann-Whitney U $p$-value. Top: capture off $\to$ on,
+    15 runs per mode (off: 7.27, 9.02, 13.44\,s; 1.59, 1.57, 1.61\,ms). Bottom: second session, 30
+    unmodified runs vs 15 (14 at $f=1$) with capture on (unmodified: 3.50, 4.01, 6.93\,s; 0.80, 0.72,
+    0.94\,ms).}
   \label{tab:perturbation}
 \end{table}
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\columnwidth]{fig/perturbation.pdf}
-  \caption{Run time and mean commit latency of each run, relative to the median with capture off at
-    the same frequency. Bars are medians. 15 runs per mode.}
+  \includegraphics[width=\columnwidth]{fig/perturbation-vanilla.pdf}
+  \caption{Second session: each run relative to the median of the unmodified kernel at the same
+    frequency; bars are medians. 30 unmodified runs, 15 per patched mode (14 at $f=1$).}
   \label{fig:perturbation}
 \end{figure}
 
 \paragraph{Journal behaviour.}
-Every run in both modes made exactly 4000 commits, and median logged blocks differ by under
-0.04\,\% ($p \ge 0.14$; run-to-run spread 0.5\,\%): capture does not change how fsyncs are grouped.
+Median logged blocks differ by under 0.04\,\% between modes ($p \ge 0.14$; run-to-run spread
+0.5\,\%), and every run makes 4000 commits: capture does not change how fsyncs are grouped.
 % commits column = 4000 in all 90 rows. Logged blocks, median off / on: f=1 24016 / 24016 (p = 0.14),
 % f=10 41715 / 41706 (p = 0.72), f=100 224199 / 224121 (p = 0.77).
 
 \paragraph{Memory.}
-Capture makes about 4, 8.4 and 54 pre-image copies per fsync at $f = 1$, 10 and 100 (215\,013 per run at
-$f = 100$), and \code{pre_nomem} was 0 in every run. The peak growth of used memory is higher with capture
-on, by 13.7\,MiB at $f = 1$ and 21.8\,MiB at $f = 100$ (medians, $p < 10^{-4}$), and not significantly at
-$f = 10$. This metric is system-wide and includes the page cache. Live pre-images are bounded by the buffers
-of the running and the committing transaction (two per buffer): about 0.4\,MiB at $f=100$ and 80\,KiB
-at $f=1$, up to 8\,MiB only for the final commit after the loop. The excess is therefore not live
-pre-images; allocator caches holding freed copies are a plausible cause, which we did not verify.
+Capture makes 4, 8.4 and 54 copies per fsync at $f = 1$, 10 and 100, and \code{pre_nomem} stayed 0.
+Peak used memory (system-wide, page cache included) grows 13.7 and 21.8\,MiB more with capture on at
+$f = 1$ and 100 ($p < 10^{-4}$). Live pre-images are bounded by the buffers of the running and the
+committing transaction: about 0.4\,MiB at $f=100$, 8\,MiB for the final commit. The excess is not live
+pre-images; allocator caches holding freed copies are a plausible, unverified cause.
 % pre_copies median: f=1 16005, f=10 33576, f=100 215013 per 4000 fsyncs; transactions ~4000-4002 per run.
 % mem_peak_delta_kib medians off / on: f=1 2400 / 16444 (p = 7e-6), f=10 14796 / 17040 (p = 0.46),
 % f=100 62792 / 85104 (p = 6e-5).

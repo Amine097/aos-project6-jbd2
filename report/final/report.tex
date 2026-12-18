@@ -152,7 +152,7 @@ commits once per \code{fsync} (32\,KiB each); with ten threads, about five \code
 The \code{jbd2_run_stats} tracepoint shows how little a commit batches: 2.0, 15.5 and 151 handles per
 commit at $f=1$, 10 and 100, and 7.1 and 60 for varmail with one and ten threads. In fsync\_bm, a median \code{fsync} and a median commit both take a few milliseconds
 (Figure~\ref{fig:motivation}; our histograms have power-of-two buckets, and at $f=10$ the per-run medians
-are bimodal; with bpftrace attached: 1.6\,ms per commit without it, Section~\ref{sec:perturbation}). These block
+are bimodal; with bpftrace attached; 0.7 to 1.6\,ms per commit without it, Section~\ref{sec:perturbation}). These block
 counts are the ones our patched kernel logs (Section~\ref{sec:evaluation}): 6.0 blocks per commit at
 $f=1$ on both kernels.
 
@@ -729,8 +729,8 @@ rate, the worst case for capture.
 A second session on the same machine compared the patched kernel with the unmodified v7.1, both built
 from the same configuration and compiler: 30 unmodified runs per frequency (15 before and 15 after the
 patched ones; their medians agree within 1.3\,\%) and 15 per mode on the patched kernel (14 at $f=1$,
-where a guest stalled). With capture off, run time and commit latency stay within 1.3\,\% of the
-unmodified kernel: the hooks and the larger \code{journal_head} cost nothing measurable. With capture
+where a guest stalled; absolute times differ from the first session's older builds). With capture off, run time and commit latency stay within 1.3\,\% of the
+unmodified kernel: hooks and larger \code{journal_head} cost nothing measurable. With capture
 on, the cost is that of the copies and comparisons, at most 2.8\,\% of run time
 (Table~\ref{tab:perturbation}, bottom, and Figure~\ref{fig:perturbation}), and all three
 configurations make the same 4000 commits.

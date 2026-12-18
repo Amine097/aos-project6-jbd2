@@ -1,0 +1,26 @@
+== motivation workload=f1 rep=2 fast_commit=0 2026-12-17T14:33:03+01:00
+kernel: 7.1.0-xfs+ | 20 CPUs | 2016464 kB
+Filesystem features:      has_journal ext_attr resize_inode dir_index orphan_file filetype needs_recovery extent 64bit flex_bg metadata_csum_seed sparse_super large_file huge_file dir_nlink extra_isize metadata_csum orphan_present
+Creating 2000 files of size 4096 each, fsync after 1 files
+4000 fsyncs issued, total time 27.641902 seconds
+wall_s=27867e-3
+-- fc_info
+fc stats:
+0 commits
+0 ineligible
+0 numblks
+0us avg_commit_time
+Ineligible reasons:
+"Extended attributes changed":	0
+"Cross rename":	0
+"Journal flag changed":	0
+"Insufficient memory":	0
+"Swap boot":	0
+"Resize":	0
+"Dir renamed":	0
+"Falloc range op":	0
+"Data journalling":	0
+"Encrypted filename":	0
+"Inode format migration":	0
+"fs-verity enable":	0
+"Move extents":	0

@@ -1,0 +1,721 @@
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:28:65-70: WARNING: Expression of type: uint64 being cast to type: int64. This may cause unexpected results. Use an explicit cast to suppress this warning.
+    printf("C tid=%d commit_us=%lu\n", args->transaction, (uint64)(nsecs - @cstart[args->transaction]) / 1000);
+                                                                   ~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:28:73-99: WARNING: Expression of type: uint64 being cast to type: int64. This may cause unexpected results. Use an explicit cast to suppress this warning.
+    printf("C tid=%d commit_us=%lu\n", args->transaction, (uint64)(nsecs - @cstart[args->transaction]) / 1000);
+                                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:46:28-33: WARNING: Expression of type: uint64 being cast to type: int64. This may cause unexpected results. Use an explicit cast to suppress this warning.
+    @fsync_us = hist((uint64)(nsecs - @fs_start[tid]) / 1000);
+                              ~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:44:76-92: WARNING: expanded from
+tracepoint:syscalls:sys_exit_fsync, tracepoint:syscalls:sys_exit_fdatasync /@fs_start[tid]/
+                                                                           ~~~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:46:36-50: WARNING: Expression of type: uint64 being cast to type: int64. This may cause unexpected results. Use an explicit cast to suppress this warning.
+    @fsync_us = hist((uint64)(nsecs - @fs_start[tid]) / 1000);
+                                      ~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:44:76-92: WARNING: expanded from
+tracepoint:syscalls:sys_exit_fsync, tracepoint:syscalls:sys_exit_fdatasync /@fs_start[tid]/
+                                                                           ~~~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:46:28-33: WARNING: Expression of type: uint64 being cast to type: int64. This may cause unexpected results. Use an explicit cast to suppress this warning.
+    @fsync_us = hist((uint64)(nsecs - @fs_start[tid]) / 1000);
+                              ~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:44:76-92: WARNING: expanded from
+tracepoint:syscalls:sys_exit_fsync, tracepoint:syscalls:sys_exit_fdatasync /@fs_start[tid]/
+                                                                           ~~~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:46:36-50: WARNING: Expression of type: uint64 being cast to type: int64. This may cause unexpected results. Use an explicit cast to suppress this warning.
+    @fsync_us = hist((uint64)(nsecs - @fs_start[tid]) / 1000);
+                                      ~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:44:76-92: WARNING: expanded from
+tracepoint:syscalls:sys_exit_fsync, tracepoint:syscalls:sys_exit_fdatasync /@fs_start[tid]/
+                                                                           ~~~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:54:36-41: WARNING: Expression of type: uint64 being cast to type: int64. This may cause unexpected results. Use an explicit cast to suppress this warning.
+    @commit_thread_us = hist((uint64)(nsecs - @kc[tid]) / 1000);
+                                      ~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:54:44-52: WARNING: Expression of type: uint64 being cast to type: int64. This may cause unexpected results. Use an explicit cast to suppress this warning.
+    @commit_thread_us = hist((uint64)(nsecs - @kc[tid]) / 1000);
+                                              ~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:29:2-36: WARNING: Return value discarded.
+    delete(@cstart[args->transaction]);
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:47:2-24: WARNING: Return value discarded.
+    delete(@fs_start[tid]);
+    ~~~~~~~~~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:44:76-92: WARNING: expanded from
+tracepoint:syscalls:sys_exit_fsync, tracepoint:syscalls:sys_exit_fdatasync /@fs_start[tid]/
+                                                                           ~~~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:47:2-24: WARNING: Return value discarded.
+    delete(@fs_start[tid]);
+    ~~~~~~~~~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:44:76-92: WARNING: expanded from
+tracepoint:syscalls:sys_exit_fsync, tracepoint:syscalls:sys_exit_fdatasync /@fs_start[tid]/
+                                                                           ~~~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:56:2-18: WARNING: Return value discarded.
+    delete(@kc[tid]);
+    ~~~~~~~~~~~~~~~~
+Attached 11 probes
+F tid=2 nblks=0 reason=3
+R tid=2 handles=35 blocks=8 logged=10 running_ms=2591 locked_ms=0 flushing_ms=0 logging_ms=5
+C tid=2 commit_us=4547
+F tid=3 nblks=1 reason=0
+F tid=3 nblks=9 reason=0
+F tid=3 nblks=1 reason=0
+F tid=3 nblks=9 reason=0
+F tid=3 nblks=1 reason=0
+F tid=3 nblks=9 reason=0
+F tid=3 nblks=1 reason=0
+F tid=3 nblks=9 reason=0
+F tid=3 nblks=1 reason=0
+F tid=3 nblks=9 reason=0
+F tid=3 nblks=1 reason=0
+F tid=3 nblks=9 reason=0
+F tid=3 nblks=1 reason=0
+F tid=3 nblks=9 reason=0
+F tid=3 nblks=1 reason=0
+F tid=3 nblks=9 reason=0
+F tid=3 nblks=1 reason=0
+F tid=3 nblks=9 reason=0
+F tid=3 nblks=1 reason=0
+F tid=3 nblks=9 reason=0
+F tid=3 nblks=1 reason=0
+F tid=3 nblks=9 reason=0
+F tid=3 nblks=1 reason=0
+F tid=3 nblks=9 reason=0
+F tid=3 nblks=1 reason=0
+F tid=3 nblks=9 reason=0
+F tid=3 nblks=1 reason=0
+F tid=3 nblks=9 reason=0
+F tid=3 nblks=1 reason=0
+F tid=3 nblks=9 reason=0
+F tid=3 nblks=1 reason=0
+F tid=3 nblks=9 reason=0
+F tid=3 nblks=1 reason=0
+F tid=3 nblks=9 reason=0
+F tid=3 nblks=1 reason=0
+F tid=3 nblks=9 reason=0
+F tid=3 nblks=1 reason=0
+F tid=3 nblks=9 reason=0
+F tid=3 nblks=1 reason=0
+F tid=3 nblks=9 reason=0
+F tid=3 nblks=1 reason=0
+F tid=3 nblks=9 reason=0
+F tid=3 nblks=1 reason=0
+F tid=3 nblks=9 reason=0
+F tid=3 nblks=1 reason=0
+F tid=3 nblks=9 reason=0
+F tid=3 nblks=1 reason=0
+F tid=3 nblks=9 reason=0
+F tid=3 nblks=1 reason=0
+F tid=3 nblks=9 reason=0
+F tid=3 nblks=1 reason=0
+R tid=3 handles=2704 blocks=184 logged=186 running_ms=198 locked_ms=0 flushing_ms=0 logging_ms=4
+C tid=3 commit_us=4636
+F tid=3 nblks=0 reason=3
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=9 reason=0
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=9 reason=0
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=9 reason=0
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=9 reason=0
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=9 reason=0
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=9 reason=0
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=9 reason=0
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=9 reason=0
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=9 reason=0
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=9 reason=0
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=9 reason=0
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=9 reason=0
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=9 reason=0
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=9 reason=0
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=9 reason=0
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=9 reason=0
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=9 reason=0
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=9 reason=0
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=9 reason=0
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=9 reason=0
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=9 reason=0
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=9 reason=0
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=9 reason=0
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=9 reason=0
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=9 reason=0
+F tid=4 nblks=1 reason=0
+R tid=4 handles=2680 blocks=202 logged=204 running_ms=86 locked_ms=0 flushing_ms=0 logging_ms=3
+C tid=4 commit_us=2878
+F tid=4 nblks=0 reason=3
+F tid=5 nblks=1 reason=0
+F tid=5 nblks=9 reason=0
+F tid=5 nblks=1 reason=0
+F tid=5 nblks=9 reason=0
+F tid=5 nblks=1 reason=0
+F tid=5 nblks=9 reason=0
+F tid=5 nblks=1 reason=0
+F tid=5 nblks=9 reason=0
+F tid=5 nblks=1 reason=0
+F tid=5 nblks=9 reason=0
+F tid=5 nblks=1 reason=0
+F tid=5 nblks=9 reason=0
+F tid=5 nblks=1 reason=0
+F tid=5 nblks=9 reason=0
+F tid=5 nblks=1 reason=0
+F tid=5 nblks=9 reason=0
+F tid=5 nblks=1 reason=0
+F tid=5 nblks=9 reason=0
+F tid=5 nblks=1 reason=0
+F tid=5 nblks=9 reason=0
+F tid=5 nblks=1 reason=0
+F tid=5 nblks=9 reason=0
+F tid=5 nblks=1 reason=0
+F tid=5 nblks=9 reason=0
+F tid=5 nblks=1 reason=0
+F tid=5 nblks=9 reason=0
+F tid=5 nblks=1 reason=0
+F tid=5 nblks=9 reason=0
+F tid=5 nblks=1 reason=0
+F tid=5 nblks=9 reason=0
+F tid=5 nblks=1 reason=0
+F tid=5 nblks=9 reason=0
+F tid=5 nblks=1 reason=0
+F tid=5 nblks=9 reason=0
+F tid=5 nblks=1 reason=0
+F tid=5 nblks=9 reason=0
+F tid=5 nblks=1 reason=0
+F tid=5 nblks=9 reason=0
+F tid=5 nblks=1 reason=0
+F tid=5 nblks=9 reason=0
+F tid=5 nblks=1 reason=0
+F tid=5 nblks=9 reason=0
+F tid=5 nblks=1 reason=0
+F tid=5 nblks=9 reason=0
+F tid=5 nblks=1 reason=0
+F tid=5 nblks=9 reason=0
+F tid=5 nblks=1 reason=0
+F tid=5 nblks=9 reason=0
+F tid=5 nblks=1 reason=0
+F tid=5 nblks=9 reason=0
+F tid=5 nblks=1 reason=0
+R tid=5 handles=2691 blocks=211 logged=213 running_ms=91 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=5 commit_us=2161
+F tid=5 nblks=0 reason=3
+F tid=6 nblks=1 reason=0
+F tid=6 nblks=9 reason=0
+F tid=6 nblks=1 reason=0
+F tid=6 nblks=9 reason=0
+F tid=6 nblks=1 reason=0
+F tid=6 nblks=9 reason=0
+F tid=6 nblks=1 reason=0
+F tid=6 nblks=9 reason=0
+F tid=6 nblks=1 reason=0
+F tid=6 nblks=9 reason=0
+F tid=6 nblks=1 reason=0
+F tid=6 nblks=9 reason=0
+F tid=6 nblks=1 reason=0
+F tid=6 nblks=9 reason=0
+F tid=6 nblks=1 reason=0
+F tid=6 nblks=9 reason=0
+F tid=6 nblks=1 reason=0
+F tid=6 nblks=9 reason=0
+F tid=6 nblks=1 reason=0
+F tid=6 nblks=9 reason=0
+F tid=6 nblks=1 reason=0
+F tid=6 nblks=9 reason=0
+F tid=6 nblks=1 reason=0
+F tid=6 nblks=9 reason=0
+F tid=6 nblks=1 reason=0
+F tid=6 nblks=9 reason=0
+F tid=6 nblks=1 reason=0
+F tid=6 nblks=9 reason=0
+F tid=6 nblks=1 reason=0
+F tid=6 nblks=9 reason=0
+F tid=6 nblks=1 reason=0
+F tid=6 nblks=9 reason=0
+F tid=6 nblks=1 reason=0
+F tid=6 nblks=9 reason=0
+F tid=6 nblks=1 reason=0
+F tid=6 nblks=9 reason=0
+F tid=6 nblks=1 reason=0
+F tid=6 nblks=9 reason=0
+F tid=6 nblks=1 reason=0
+F tid=6 nblks=9 reason=0
+F tid=6 nblks=1 reason=0
+F tid=6 nblks=9 reason=0
+F tid=6 nblks=1 reason=0
+F tid=6 nblks=9 reason=0
+F tid=6 nblks=1 reason=0
+F tid=6 nblks=9 reason=0
+F tid=6 nblks=1 reason=0
+F tid=6 nblks=9 reason=0
+F tid=6 nblks=1 reason=0
+F tid=6 nblks=9 reason=0
+F tid=6 nblks=1 reason=0
+R tid=6 handles=2686 blocks=234 logged=236 running_ms=79 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=6 commit_us=2742
+F tid=6 nblks=0 reason=3
+F tid=7 nblks=1 reason=0
+F tid=7 nblks=9 reason=0
+F tid=7 nblks=1 reason=0
+F tid=7 nblks=9 reason=0
+F tid=7 nblks=1 reason=0
+F tid=7 nblks=9 reason=0
+F tid=7 nblks=1 reason=0
+F tid=7 nblks=9 reason=0
+F tid=7 nblks=1 reason=0
+F tid=7 nblks=9 reason=0
+F tid=7 nblks=1 reason=0
+F tid=7 nblks=9 reason=0
+F tid=7 nblks=1 reason=0
+F tid=7 nblks=9 reason=0
+F tid=7 nblks=1 reason=0
+F tid=7 nblks=9 reason=0
+F tid=7 nblks=1 reason=0
+F tid=7 nblks=9 reason=0
+F tid=7 nblks=1 reason=0
+F tid=7 nblks=9 reason=0
+F tid=7 nblks=1 reason=0
+F tid=7 nblks=9 reason=0
+F tid=7 nblks=1 reason=0
+F tid=7 nblks=9 reason=0
+F tid=7 nblks=1 reason=0
+F tid=7 nblks=9 reason=0
+F tid=7 nblks=1 reason=0
+F tid=7 nblks=9 reason=0
+F tid=7 nblks=1 reason=0
+F tid=7 nblks=9 reason=0
+F tid=7 nblks=1 reason=0
+F tid=7 nblks=9 reason=0
+F tid=7 nblks=1 reason=0
+F tid=7 nblks=9 reason=0
+F tid=7 nblks=1 reason=0
+F tid=7 nblks=9 reason=0
+F tid=7 nblks=1 reason=0
+F tid=7 nblks=9 reason=0
+F tid=7 nblks=1 reason=0
+F tid=7 nblks=9 reason=0
+F tid=7 nblks=1 reason=0
+F tid=7 nblks=9 reason=0
+F tid=7 nblks=1 reason=0
+F tid=7 nblks=9 reason=0
+F tid=7 nblks=1 reason=0
+F tid=7 nblks=9 reason=0
+F tid=7 nblks=1 reason=0
+F tid=7 nblks=9 reason=0
+F tid=7 nblks=1 reason=0
+F tid=7 nblks=9 reason=0
+F tid=7 nblks=1 reason=0
+R tid=7 handles=2683 blocks=233 logged=235 running_ms=82 locked_ms=0 flushing_ms=0 logging_ms=4
+C tid=7 commit_us=3506
+F tid=7 nblks=0 reason=3
+F tid=8 nblks=1 reason=0
+F tid=8 nblks=9 reason=0
+F tid=8 nblks=1 reason=0
+F tid=8 nblks=9 reason=0
+F tid=8 nblks=1 reason=0
+F tid=8 nblks=9 reason=0
+F tid=8 nblks=1 reason=0
+F tid=8 nblks=9 reason=0
+F tid=8 nblks=1 reason=0
+F tid=8 nblks=9 reason=0
+F tid=8 nblks=1 reason=0
+F tid=8 nblks=9 reason=0
+F tid=8 nblks=1 reason=0
+F tid=8 nblks=9 reason=0
+F tid=8 nblks=1 reason=0
+F tid=8 nblks=9 reason=0
+F tid=8 nblks=1 reason=0
+F tid=8 nblks=9 reason=0
+F tid=8 nblks=1 reason=0
+F tid=8 nblks=9 reason=0
+F tid=8 nblks=1 reason=0
+F tid=8 nblks=9 reason=0
+F tid=8 nblks=1 reason=0
+F tid=8 nblks=9 reason=0
+F tid=8 nblks=1 reason=0
+F tid=8 nblks=9 reason=0
+F tid=8 nblks=1 reason=0
+F tid=8 nblks=9 reason=0
+F tid=8 nblks=1 reason=0
+F tid=8 nblks=9 reason=0
+F tid=8 nblks=1 reason=0
+F tid=8 nblks=9 reason=0
+F tid=8 nblks=1 reason=0
+F tid=8 nblks=9 reason=0
+F tid=8 nblks=1 reason=0
+F tid=8 nblks=9 reason=0
+F tid=8 nblks=1 reason=0
+F tid=8 nblks=9 reason=0
+F tid=8 nblks=1 reason=0
+F tid=8 nblks=9 reason=0
+F tid=8 nblks=1 reason=0
+F tid=8 nblks=9 reason=0
+F tid=8 nblks=1 reason=0
+F tid=8 nblks=9 reason=0
+F tid=8 nblks=1 reason=0
+F tid=8 nblks=9 reason=0
+F tid=8 nblks=1 reason=0
+F tid=8 nblks=9 reason=0
+F tid=8 nblks=1 reason=0
+F tid=8 nblks=9 reason=0
+F tid=8 nblks=1 reason=0
+R tid=8 handles=2694 blocks=251 logged=253 running_ms=99 locked_ms=0 flushing_ms=0 logging_ms=3
+C tid=8 commit_us=3092
+F tid=8 nblks=0 reason=3
+F tid=9 nblks=1 reason=0
+F tid=9 nblks=9 reason=0
+F tid=9 nblks=1 reason=0
+F tid=9 nblks=9 reason=0
+F tid=9 nblks=1 reason=0
+F tid=9 nblks=9 reason=0
+F tid=9 nblks=1 reason=0
+F tid=9 nblks=9 reason=0
+F tid=9 nblks=1 reason=0
+F tid=9 nblks=9 reason=0
+F tid=9 nblks=1 reason=0
+F tid=9 nblks=9 reason=0
+F tid=9 nblks=1 reason=0
+F tid=9 nblks=9 reason=0
+F tid=9 nblks=1 reason=0
+F tid=9 nblks=9 reason=0
+F tid=9 nblks=1 reason=0
+F tid=9 nblks=9 reason=0
+F tid=9 nblks=1 reason=0
+F tid=9 nblks=9 reason=0
+F tid=9 nblks=1 reason=0
+F tid=9 nblks=9 reason=0
+F tid=9 nblks=1 reason=0
+F tid=9 nblks=9 reason=0
+F tid=9 nblks=1 reason=0
+F tid=9 nblks=9 reason=0
+F tid=9 nblks=1 reason=0
+F tid=9 nblks=9 reason=0
+F tid=9 nblks=1 reason=0
+F tid=9 nblks=9 reason=0
+F tid=9 nblks=1 reason=0
+F tid=9 nblks=9 reason=0
+F tid=9 nblks=1 reason=0
+F tid=9 nblks=9 reason=0
+F tid=9 nblks=1 reason=0
+F tid=9 nblks=9 reason=0
+F tid=9 nblks=1 reason=0
+F tid=9 nblks=9 reason=0
+F tid=9 nblks=1 reason=0
+F tid=9 nblks=9 reason=0
+F tid=9 nblks=1 reason=0
+F tid=9 nblks=9 reason=0
+F tid=9 nblks=1 reason=0
+F tid=9 nblks=9 reason=0
+F tid=9 nblks=1 reason=0
+F tid=9 nblks=9 reason=0
+F tid=9 nblks=1 reason=0
+F tid=9 nblks=9 reason=0
+F tid=9 nblks=1 reason=0
+F tid=9 nblks=9 reason=0
+F tid=9 nblks=1 reason=0
+R tid=9 handles=2697 blocks=288 logged=291 running_ms=96 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=9 commit_us=2340
+F tid=9 nblks=0 reason=3
+F tid=10 nblks=1 reason=0
+F tid=10 nblks=9 reason=0
+F tid=10 nblks=1 reason=0
+F tid=10 nblks=9 reason=0
+F tid=10 nblks=1 reason=0
+F tid=10 nblks=9 reason=0
+F tid=10 nblks=1 reason=0
+F tid=10 nblks=9 reason=0
+F tid=10 nblks=1 reason=0
+F tid=10 nblks=9 reason=0
+F tid=10 nblks=1 reason=0
+F tid=10 nblks=9 reason=0
+F tid=10 nblks=1 reason=0
+F tid=10 nblks=9 reason=0
+F tid=10 nblks=1 reason=0
+F tid=10 nblks=9 reason=0
+F tid=10 nblks=1 reason=0
+F tid=10 nblks=9 reason=0
+F tid=10 nblks=1 reason=0
+F tid=10 nblks=9 reason=0
+F tid=10 nblks=1 reason=0
+F tid=10 nblks=9 reason=0
+F tid=10 nblks=1 reason=0
+F tid=10 nblks=9 reason=0
+F tid=10 nblks=1 reason=0
+F tid=10 nblks=9 reason=0
+F tid=10 nblks=1 reason=0
+F tid=10 nblks=9 reason=0
+F tid=10 nblks=1 reason=0
+F tid=10 nblks=9 reason=0
+F tid=10 nblks=1 reason=0
+F tid=10 nblks=9 reason=0
+F tid=10 nblks=1 reason=0
+F tid=10 nblks=9 reason=0
+F tid=10 nblks=1 reason=0
+F tid=10 nblks=9 reason=0
+F tid=10 nblks=1 reason=0
+F tid=10 nblks=9 reason=0
+F tid=10 nblks=1 reason=0
+F tid=10 nblks=9 reason=0
+F tid=10 nblks=1 reason=0
+F tid=10 nblks=9 reason=0
+F tid=10 nblks=1 reason=0
+F tid=10 nblks=9 reason=0
+F tid=10 nblks=1 reason=0
+F tid=10 nblks=9 reason=0
+F tid=10 nblks=1 reason=0
+F tid=10 nblks=9 reason=0
+F tid=10 nblks=1 reason=0
+F tid=10 nblks=9 reason=0
+F tid=10 nblks=1 reason=0
+R tid=10 handles=2680 blocks=295 logged=298 running_ms=70 locked_ms=0 flushing_ms=0 logging_ms=4
+C tid=10 commit_us=3180
+F tid=10 nblks=0 reason=3
+F tid=11 nblks=1 reason=0
+F tid=11 nblks=9 reason=0
+F tid=11 nblks=1 reason=0
+F tid=11 nblks=9 reason=0
+F tid=11 nblks=1 reason=0
+F tid=11 nblks=9 reason=0
+F tid=11 nblks=1 reason=0
+F tid=11 nblks=9 reason=0
+F tid=11 nblks=1 reason=0
+F tid=11 nblks=9 reason=0
+F tid=11 nblks=1 reason=0
+F tid=11 nblks=9 reason=0
+F tid=11 nblks=1 reason=0
+F tid=11 nblks=9 reason=0
+F tid=11 nblks=1 reason=0
+F tid=11 nblks=9 reason=0
+F tid=11 nblks=1 reason=0
+F tid=11 nblks=9 reason=0
+F tid=11 nblks=1 reason=0
+F tid=11 nblks=9 reason=0
+F tid=11 nblks=1 reason=0
+F tid=11 nblks=9 reason=0
+F tid=11 nblks=1 reason=0
+F tid=11 nblks=9 reason=0
+F tid=11 nblks=1 reason=0
+F tid=11 nblks=9 reason=0
+F tid=11 nblks=1 reason=0
+F tid=11 nblks=9 reason=0
+F tid=11 nblks=1 reason=0
+F tid=11 nblks=9 reason=0
+F tid=11 nblks=1 reason=0
+F tid=11 nblks=9 reason=0
+F tid=11 nblks=1 reason=0
+F tid=11 nblks=9 reason=0
+F tid=11 nblks=1 reason=0
+F tid=11 nblks=9 reason=0
+F tid=11 nblks=1 reason=0
+F tid=11 nblks=9 reason=0
+F tid=11 nblks=1 reason=0
+F tid=11 nblks=9 reason=0
+F tid=11 nblks=1 reason=0
+F tid=11 nblks=9 reason=0
+F tid=11 nblks=1 reason=0
+F tid=11 nblks=9 reason=0
+F tid=11 nblks=1 reason=0
+F tid=11 nblks=9 reason=0
+F tid=11 nblks=1 reason=0
+F tid=11 nblks=9 reason=0
+F tid=11 nblks=1 reason=0
+F tid=11 nblks=9 reason=0
+F tid=11 nblks=1 reason=0
+R tid=11 handles=2700 blocks=296 logged=299 running_ms=194 locked_ms=0 flushing_ms=0 logging_ms=6
+C tid=11 commit_us=5523
+F tid=11 nblks=0 reason=3
+F tid=12 nblks=1 reason=0
+F tid=12 nblks=9 reason=0
+F tid=12 nblks=1 reason=0
+F tid=12 nblks=9 reason=0
+F tid=12 nblks=1 reason=0
+F tid=12 nblks=9 reason=0
+F tid=12 nblks=1 reason=0
+F tid=12 nblks=9 reason=0
+F tid=12 nblks=1 reason=0
+F tid=12 nblks=9 reason=0
+F tid=12 nblks=1 reason=0
+F tid=12 nblks=9 reason=0
+F tid=12 nblks=1 reason=0
+F tid=12 nblks=9 reason=0
+F tid=12 nblks=1 reason=0
+F tid=12 nblks=9 reason=0
+F tid=12 nblks=1 reason=0
+F tid=12 nblks=9 reason=0
+F tid=12 nblks=1 reason=0
+F tid=12 nblks=9 reason=0
+F tid=12 nblks=1 reason=0
+F tid=12 nblks=9 reason=0
+F tid=12 nblks=1 reason=0
+F tid=12 nblks=9 reason=0
+F tid=12 nblks=1 reason=0
+F tid=12 nblks=9 reason=0
+F tid=12 nblks=1 reason=0
+F tid=12 nblks=9 reason=0
+F tid=12 nblks=1 reason=0
+F tid=12 nblks=9 reason=0
+F tid=12 nblks=1 reason=0
+F tid=12 nblks=9 reason=0
+F tid=12 nblks=1 reason=0
+F tid=12 nblks=9 reason=0
+F tid=12 nblks=1 reason=0
+F tid=12 nblks=9 reason=0
+F tid=12 nblks=1 reason=0
+F tid=12 nblks=9 reason=0
+F tid=12 nblks=1 reason=0
+F tid=12 nblks=9 reason=0
+F tid=12 nblks=1 reason=0
+F tid=12 nblks=9 reason=0
+F tid=12 nblks=1 reason=0
+F tid=12 nblks=9 reason=0
+F tid=12 nblks=1 reason=0
+F tid=12 nblks=9 reason=0
+F tid=12 nblks=1 reason=0
+F tid=12 nblks=9 reason=0
+F tid=12 nblks=1 reason=0
+F tid=12 nblks=9 reason=0
+F tid=12 nblks=1 reason=0
+R tid=12 handles=2706 blocks=306 logged=309 running_ms=139 locked_ms=0 flushing_ms=0 logging_ms=4
+C tid=12 commit_us=4126
+F tid=12 nblks=0 reason=3
+F tid=13 nblks=1 reason=0
+F tid=13 nblks=9 reason=0
+F tid=13 nblks=1 reason=0
+F tid=13 nblks=9 reason=0
+F tid=13 nblks=1 reason=0
+F tid=13 nblks=9 reason=0
+F tid=13 nblks=1 reason=0
+F tid=13 nblks=9 reason=0
+F tid=13 nblks=1 reason=0
+F tid=13 nblks=9 reason=0
+F tid=13 nblks=1 reason=0
+F tid=13 nblks=9 reason=0
+F tid=13 nblks=1 reason=0
+F tid=13 nblks=9 reason=0
+F tid=13 nblks=1 reason=0
+F tid=13 nblks=9 reason=0
+F tid=13 nblks=1 reason=0
+F tid=13 nblks=9 reason=0
+F tid=13 nblks=1 reason=0
+F tid=13 nblks=9 reason=0
+F tid=13 nblks=1 reason=0
+F tid=13 nblks=9 reason=0
+F tid=13 nblks=1 reason=0
+F tid=13 nblks=9 reason=0
+F tid=13 nblks=1 reason=0
+F tid=13 nblks=9 reason=0
+F tid=13 nblks=1 reason=0
+F tid=13 nblks=9 reason=0
+F tid=13 nblks=1 reason=0
+F tid=13 nblks=9 reason=0
+F tid=13 nblks=1 reason=0
+F tid=13 nblks=9 reason=0
+F tid=13 nblks=1 reason=0
+F tid=13 nblks=9 reason=0
+F tid=13 nblks=1 reason=0
+F tid=13 nblks=9 reason=0
+F tid=13 nblks=1 reason=0
+F tid=13 nblks=9 reason=0
+F tid=13 nblks=1 reason=0
+F tid=13 nblks=9 reason=0
+F tid=13 nblks=1 reason=0
+F tid=13 nblks=9 reason=0
+F tid=13 nblks=1 reason=0
+F tid=13 nblks=9 reason=0
+F tid=13 nblks=1 reason=0
+F tid=13 nblks=9 reason=0
+F tid=13 nblks=1 reason=0
+F tid=13 nblks=9 reason=0
+F tid=13 nblks=1 reason=0
+F tid=13 nblks=9 reason=0
+F tid=13 nblks=1 reason=0
+R tid=13 handles=2689 blocks=314 logged=317 running_ms=80 locked_ms=0 flushing_ms=0 logging_ms=4
+C tid=13 commit_us=3551
+F tid=13 nblks=0 reason=3
+F tid=14 nblks=1 reason=0
+F tid=14 nblks=9 reason=0
+F tid=14 nblks=1 reason=0
+F tid=14 nblks=9 reason=0
+F tid=14 nblks=1 reason=0
+F tid=14 nblks=9 reason=0
+F tid=14 nblks=1 reason=0
+F tid=14 nblks=9 reason=0
+F tid=14 nblks=1 reason=0
+F tid=14 nblks=9 reason=0
+F tid=14 nblks=1 reason=0
+F tid=14 nblks=9 reason=0
+F tid=14 nblks=1 reason=0
+F tid=14 nblks=9 reason=0
+F tid=14 nblks=1 reason=0
+F tid=14 nblks=9 reason=0
+F tid=14 nblks=1 reason=0
+F tid=14 nblks=9 reason=0
+F tid=14 nblks=1 reason=0
+F tid=14 nblks=9 reason=0
+F tid=14 nblks=1 reason=0
+F tid=14 nblks=9 reason=0
+F tid=14 nblks=1 reason=0
+F tid=14 nblks=9 reason=0
+F tid=14 nblks=1 reason=0
+F tid=14 nblks=9 reason=0
+F tid=14 nblks=1 reason=0
+F tid=14 nblks=9 reason=0
+F tid=14 nblks=1 reason=0
+F tid=14 nblks=9 reason=0
+F tid=14 nblks=1 reason=0
+F tid=14 nblks=9 reason=0
+F tid=14 nblks=1 reason=0
+F tid=14 nblks=9 reason=0
+F tid=14 nblks=1 reason=0
+F tid=14 nblks=9 reason=0
+F tid=14 nblks=1 reason=0
+F tid=14 nblks=9 reason=0
+F tid=14 nblks=1 reason=0
+F tid=14 nblks=9 reason=0
+F tid=14 nblks=1 reason=0
+F tid=14 nblks=9 reason=0
+F tid=14 nblks=1 reason=0
+F tid=14 nblks=9 reason=0
+F tid=14 nblks=1 reason=0
+F tid=14 nblks=9 reason=0
+F tid=14 nblks=1 reason=0
+F tid=14 nblks=9 reason=0
+F tid=14 nblks=1 reason=0
+F tid=14 nblks=9 reason=0
+F tid=14 nblks=1 reason=0
+R tid=14 handles=2691 blocks=338 logged=341 running_ms=79 locked_ms=0 flushing_ms=0 logging_ms=3
+C tid=14 commit_us=3321
+F tid=14 nblks=0 reason=3
+F tid=15 nblks=1 reason=0
+F tid=15 nblks=9 reason=0
+F tid=15 nblks=1 reason=0
+F tid=15 nblks=9 reason=0
+F tid=15 nblks=1 reason=0
+F tid=15 nblks=9 reason=0
+F tid=15 nblks=1 reason=0
+F tid=15 nblks=9 reason=0
+F tid=15 nblks=1 reason=0
+F tid=15 nblks=9 reason=0
+F tid=15 nblks=1 reason=0
+F tid=15 nblks=9 reason=0
+F tid=15 nblks=1 reason=0
+F tid=15 nblks=9 reason=0
+F tid=15 nblks=1 reason=0

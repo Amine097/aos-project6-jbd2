@@ -1,0 +1,614 @@
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:28:65-70: WARNING: Expression of type: uint64 being cast to type: int64. This may cause unexpected results. Use an explicit cast to suppress this warning.
+    printf("C tid=%d commit_us=%lu\n", args->transaction, (uint64)(nsecs - @cstart[args->transaction]) / 1000);
+                                                                   ~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:28:73-99: WARNING: Expression of type: uint64 being cast to type: int64. This may cause unexpected results. Use an explicit cast to suppress this warning.
+    printf("C tid=%d commit_us=%lu\n", args->transaction, (uint64)(nsecs - @cstart[args->transaction]) / 1000);
+                                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:46:28-33: WARNING: Expression of type: uint64 being cast to type: int64. This may cause unexpected results. Use an explicit cast to suppress this warning.
+    @fsync_us = hist((uint64)(nsecs - @fs_start[tid]) / 1000);
+                              ~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:44:76-92: WARNING: expanded from
+tracepoint:syscalls:sys_exit_fsync, tracepoint:syscalls:sys_exit_fdatasync /@fs_start[tid]/
+                                                                           ~~~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:46:36-50: WARNING: Expression of type: uint64 being cast to type: int64. This may cause unexpected results. Use an explicit cast to suppress this warning.
+    @fsync_us = hist((uint64)(nsecs - @fs_start[tid]) / 1000);
+                                      ~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:44:76-92: WARNING: expanded from
+tracepoint:syscalls:sys_exit_fsync, tracepoint:syscalls:sys_exit_fdatasync /@fs_start[tid]/
+                                                                           ~~~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:46:28-33: WARNING: Expression of type: uint64 being cast to type: int64. This may cause unexpected results. Use an explicit cast to suppress this warning.
+    @fsync_us = hist((uint64)(nsecs - @fs_start[tid]) / 1000);
+                              ~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:44:76-92: WARNING: expanded from
+tracepoint:syscalls:sys_exit_fsync, tracepoint:syscalls:sys_exit_fdatasync /@fs_start[tid]/
+                                                                           ~~~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:46:36-50: WARNING: Expression of type: uint64 being cast to type: int64. This may cause unexpected results. Use an explicit cast to suppress this warning.
+    @fsync_us = hist((uint64)(nsecs - @fs_start[tid]) / 1000);
+                                      ~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:44:76-92: WARNING: expanded from
+tracepoint:syscalls:sys_exit_fsync, tracepoint:syscalls:sys_exit_fdatasync /@fs_start[tid]/
+                                                                           ~~~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:54:36-41: WARNING: Expression of type: uint64 being cast to type: int64. This may cause unexpected results. Use an explicit cast to suppress this warning.
+    @commit_thread_us = hist((uint64)(nsecs - @kc[tid]) / 1000);
+                                      ~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:54:44-52: WARNING: Expression of type: uint64 being cast to type: int64. This may cause unexpected results. Use an explicit cast to suppress this warning.
+    @commit_thread_us = hist((uint64)(nsecs - @kc[tid]) / 1000);
+                                              ~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:29:2-36: WARNING: Return value discarded.
+    delete(@cstart[args->transaction]);
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:47:2-24: WARNING: Return value discarded.
+    delete(@fs_start[tid]);
+    ~~~~~~~~~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:44:76-92: WARNING: expanded from
+tracepoint:syscalls:sys_exit_fsync, tracepoint:syscalls:sys_exit_fdatasync /@fs_start[tid]/
+                                                                           ~~~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:47:2-24: WARNING: Return value discarded.
+    delete(@fs_start[tid]);
+    ~~~~~~~~~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:44:76-92: WARNING: expanded from
+tracepoint:syscalls:sys_exit_fsync, tracepoint:syscalls:sys_exit_fdatasync /@fs_start[tid]/
+                                                                           ~~~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:56:2-18: WARNING: Return value discarded.
+    delete(@kc[tid]);
+    ~~~~~~~~~~~~~~~~
+Attached 11 probes
+R tid=2 handles=8064 blocks=558 logged=562 running_ms=2164 locked_ms=0 flushing_ms=0 logging_ms=7
+C tid=2 commit_us=7013
+R tid=3 handles=44 blocks=24 logged=26 running_ms=6 locked_ms=0 flushing_ms=0 logging_ms=3
+C tid=3 commit_us=2355
+R tid=4 handles=4 blocks=3 logged=5 running_ms=3 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=4 commit_us=2044
+R tid=5 handles=36 blocks=11 logged=13 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=5 commit_us=2025
+R tid=6 handles=7 blocks=9 logged=11 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=6 commit_us=1696
+R tid=7 handles=62 blocks=37 logged=39 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=7 commit_us=1367
+R tid=8 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=8 commit_us=1330
+R tid=9 handles=36 blocks=11 logged=13 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=9 commit_us=1409
+R tid=10 handles=7 blocks=9 logged=11 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=10 commit_us=1192
+R tid=11 handles=61 blocks=37 logged=39 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=11 commit_us=1165
+R tid=12 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=12 commit_us=1527
+R tid=13 handles=36 blocks=11 logged=13 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=13 commit_us=1146
+R tid=14 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=14 commit_us=1572
+R tid=15 handles=62 blocks=38 logged=40 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=15 commit_us=1260
+R tid=16 handles=4 blocks=3 logged=5 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=16 commit_us=1366
+R tid=17 handles=36 blocks=11 logged=13 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=17 commit_us=1144
+R tid=18 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=18 commit_us=2311
+R tid=19 handles=62 blocks=37 logged=39 running_ms=3 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=19 commit_us=1942
+R tid=20 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=20 commit_us=1691
+R tid=21 handles=36 blocks=11 logged=13 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=21 commit_us=1430
+R tid=22 handles=7 blocks=9 logged=11 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=22 commit_us=1905
+R tid=23 handles=60 blocks=37 logged=39 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=23 commit_us=2002
+R tid=24 handles=4 blocks=3 logged=5 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=24 commit_us=1686
+R tid=25 handles=36 blocks=10 logged=12 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=25 commit_us=1334
+R tid=26 handles=7 blocks=9 logged=11 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=26 commit_us=1100
+R tid=27 handles=62 blocks=39 logged=41 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=27 commit_us=1408
+R tid=28 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=28 commit_us=1306
+R tid=29 handles=36 blocks=11 logged=13 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=29 commit_us=1125
+R tid=30 handles=6 blocks=9 logged=11 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=30 commit_us=1603
+R tid=31 handles=64 blocks=39 logged=41 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=31 commit_us=1578
+R tid=32 handles=4 blocks=3 logged=5 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=32 commit_us=1260
+R tid=33 handles=36 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=33 commit_us=1580
+R tid=34 handles=7 blocks=9 logged=11 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=34 commit_us=1484
+R tid=35 handles=62 blocks=36 logged=38 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=35 commit_us=1330
+R tid=36 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=36 commit_us=1189
+R tid=37 handles=36 blocks=12 logged=14 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=37 commit_us=1278
+R tid=38 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=38 commit_us=1045
+R tid=39 handles=61 blocks=36 logged=38 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=39 commit_us=1359
+R tid=40 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=40 commit_us=1042
+R tid=41 handles=36 blocks=11 logged=13 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=41 commit_us=1075
+R tid=42 handles=7 blocks=9 logged=11 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=42 commit_us=1024
+R tid=43 handles=63 blocks=39 logged=41 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=43 commit_us=1056
+R tid=44 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=44 commit_us=927
+R tid=45 handles=36 blocks=10 logged=12 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=45 commit_us=1174
+R tid=46 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=46 commit_us=1327
+R tid=47 handles=63 blocks=38 logged=40 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=47 commit_us=1073
+R tid=48 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=48 commit_us=814
+R tid=49 handles=36 blocks=11 logged=13 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=49 commit_us=1076
+R tid=50 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=50 commit_us=957
+R tid=51 handles=62 blocks=37 logged=39 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=51 commit_us=1234
+R tid=52 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=52 commit_us=1248
+R tid=53 handles=36 blocks=11 logged=13 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=53 commit_us=1062
+R tid=54 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=54 commit_us=1512
+R tid=55 handles=63 blocks=40 logged=42 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=55 commit_us=1255
+R tid=56 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=56 commit_us=958
+R tid=57 handles=36 blocks=11 logged=13 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=57 commit_us=1192
+R tid=58 handles=6 blocks=9 logged=11 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=58 commit_us=1021
+R tid=59 handles=63 blocks=37 logged=39 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=59 commit_us=1204
+R tid=60 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=60 commit_us=1178
+R tid=61 handles=36 blocks=12 logged=14 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=61 commit_us=1525
+R tid=62 handles=7 blocks=9 logged=11 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=62 commit_us=1172
+R tid=63 handles=63 blocks=39 logged=41 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=63 commit_us=1057
+R tid=64 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=64 commit_us=1165
+R tid=65 handles=36 blocks=11 logged=13 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=65 commit_us=1085
+R tid=66 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=66 commit_us=1061
+R tid=67 handles=62 blocks=39 logged=41 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=67 commit_us=1135
+R tid=68 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=68 commit_us=1256
+R tid=69 handles=36 blocks=11 logged=13 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=69 commit_us=1360
+R tid=70 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=70 commit_us=1052
+R tid=71 handles=63 blocks=36 logged=38 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=71 commit_us=1281
+R tid=72 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=72 commit_us=1126
+R tid=73 handles=36 blocks=11 logged=13 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=73 commit_us=1119
+R tid=74 handles=7 blocks=9 logged=11 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=74 commit_us=1157
+R tid=75 handles=63 blocks=39 logged=41 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=75 commit_us=1292
+R tid=76 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=76 commit_us=1289
+R tid=77 handles=36 blocks=11 logged=13 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=77 commit_us=1096
+R tid=78 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=78 commit_us=1035
+R tid=79 handles=64 blocks=36 logged=38 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=79 commit_us=1191
+R tid=80 handles=1 blocks=1 logged=3 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=80 commit_us=1048
+R tid=81 handles=36 blocks=11 logged=13 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=81 commit_us=1120
+R tid=82 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=82 commit_us=1002
+R tid=83 handles=61 blocks=40 logged=42 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=83 commit_us=1128
+R tid=84 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=84 commit_us=1269
+R tid=85 handles=36 blocks=11 logged=13 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=85 commit_us=1067
+R tid=86 handles=6 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=86 commit_us=1142
+R tid=87 handles=61 blocks=37 logged=39 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=87 commit_us=1242
+R tid=88 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=88 commit_us=1063
+R tid=89 handles=36 blocks=11 logged=13 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=89 commit_us=1087
+R tid=90 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=90 commit_us=839
+R tid=91 handles=61 blocks=40 logged=42 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=91 commit_us=1080
+R tid=92 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=92 commit_us=1074
+R tid=93 handles=36 blocks=11 logged=13 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=93 commit_us=1104
+R tid=94 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=94 commit_us=1047
+R tid=95 handles=62 blocks=41 logged=43 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=95 commit_us=1386
+R tid=96 handles=4 blocks=3 logged=5 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=96 commit_us=1056
+R tid=97 handles=36 blocks=11 logged=13 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=97 commit_us=899
+R tid=98 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=98 commit_us=971
+R tid=99 handles=62 blocks=39 logged=41 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=0
+C tid=99 commit_us=912
+R tid=100 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=0
+C tid=100 commit_us=865
+R tid=101 handles=36 blocks=11 logged=13 running_ms=0 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=101 commit_us=1002
+R tid=102 handles=6 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=102 commit_us=1085
+R tid=103 handles=64 blocks=39 logged=41 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=103 commit_us=1012
+R tid=104 handles=1 blocks=1 logged=3 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=104 commit_us=963
+R tid=105 handles=36 blocks=11 logged=13 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=105 commit_us=941
+R tid=106 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=106 commit_us=1196
+R tid=107 handles=61 blocks=40 logged=42 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=107 commit_us=1261
+R tid=108 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=108 commit_us=1836
+R tid=109 handles=36 blocks=12 logged=14 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=109 commit_us=1591
+R tid=110 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=110 commit_us=1184
+R tid=111 handles=60 blocks=39 logged=41 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=111 commit_us=2157
+R tid=112 handles=5 blocks=3 logged=5 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=112 commit_us=1285
+R tid=113 handles=36 blocks=11 logged=13 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=113 commit_us=961
+R tid=114 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=114 commit_us=1730
+R tid=115 handles=61 blocks=38 logged=40 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=115 commit_us=1485
+R tid=116 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=116 commit_us=1472
+R tid=117 handles=36 blocks=11 logged=13 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=117 commit_us=1615
+R tid=118 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=118 commit_us=1339
+R tid=119 handles=61 blocks=39 logged=41 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=119 commit_us=1285
+R tid=120 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=120 commit_us=1539
+R tid=121 handles=36 blocks=11 logged=13 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=121 commit_us=987
+R tid=122 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=122 commit_us=1115
+R tid=123 handles=60 blocks=39 logged=41 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=123 commit_us=1227
+R tid=124 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=124 commit_us=1092
+R tid=125 handles=36 blocks=10 logged=12 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=125 commit_us=1151
+R tid=126 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=126 commit_us=1250
+R tid=127 handles=61 blocks=39 logged=41 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=127 commit_us=1289
+R tid=128 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=128 commit_us=1251
+R tid=129 handles=36 blocks=11 logged=13 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=129 commit_us=1049
+R tid=130 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=130 commit_us=1254
+R tid=131 handles=62 blocks=40 logged=42 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=131 commit_us=1229
+R tid=132 handles=4 blocks=3 logged=5 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=132 commit_us=1141
+R tid=133 handles=36 blocks=12 logged=14 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=133 commit_us=1102
+R tid=134 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=134 commit_us=1339
+R tid=135 handles=61 blocks=41 logged=43 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=135 commit_us=1229
+R tid=136 handles=4 blocks=3 logged=5 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=136 commit_us=996
+R tid=137 handles=36 blocks=11 logged=13 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=0
+C tid=137 commit_us=940
+R tid=138 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=138 commit_us=1020
+R tid=139 handles=62 blocks=39 logged=41 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=139 commit_us=1019
+R tid=140 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=140 commit_us=1146
+R tid=141 handles=36 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=141 commit_us=1048
+R tid=142 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=142 commit_us=1004
+R tid=143 handles=60 blocks=39 logged=41 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=143 commit_us=1188
+R tid=144 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=144 commit_us=1035
+R tid=145 handles=36 blocks=11 logged=13 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=145 commit_us=979
+R tid=146 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=146 commit_us=1023
+R tid=147 handles=62 blocks=40 logged=42 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=147 commit_us=1020
+R tid=148 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=148 commit_us=1031
+R tid=149 handles=36 blocks=11 logged=13 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=149 commit_us=858
+R tid=150 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=150 commit_us=874
+R tid=151 handles=61 blocks=40 logged=42 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=151 commit_us=1121
+R tid=152 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=152 commit_us=1199
+R tid=153 handles=36 blocks=11 logged=13 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=153 commit_us=1090
+R tid=154 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=154 commit_us=1200
+R tid=155 handles=61 blocks=37 logged=39 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=155 commit_us=1230
+R tid=156 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=156 commit_us=1246
+R tid=157 handles=36 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=157 commit_us=1150
+R tid=158 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=158 commit_us=1156
+R tid=159 handles=61 blocks=38 logged=40 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=159 commit_us=1219
+R tid=160 handles=4 blocks=3 logged=5 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=160 commit_us=1273
+R tid=161 handles=36 blocks=11 logged=13 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=161 commit_us=1084
+R tid=162 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=162 commit_us=1303
+R tid=163 handles=60 blocks=40 logged=42 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=163 commit_us=1201
+R tid=164 handles=4 blocks=3 logged=5 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=164 commit_us=1207
+R tid=165 handles=36 blocks=10 logged=12 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=165 commit_us=1003
+R tid=166 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=166 commit_us=1382
+R tid=167 handles=62 blocks=39 logged=41 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=167 commit_us=1205
+R tid=168 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=168 commit_us=1166
+R tid=169 handles=36 blocks=11 logged=13 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=169 commit_us=1008
+R tid=170 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=170 commit_us=954
+R tid=171 handles=61 blocks=37 logged=39 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=171 commit_us=1060
+R tid=172 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=172 commit_us=1158
+R tid=173 handles=36 blocks=11 logged=13 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=173 commit_us=1027
+R tid=174 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=174 commit_us=1166
+R tid=175 handles=61 blocks=40 logged=42 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=175 commit_us=1153
+R tid=176 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=176 commit_us=1404
+R tid=177 handles=36 blocks=11 logged=13 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=177 commit_us=1000
+R tid=178 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=178 commit_us=1066
+R tid=179 handles=61 blocks=39 logged=41 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=179 commit_us=1317
+R tid=180 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=180 commit_us=1168
+R tid=181 handles=36 blocks=11 logged=13 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=181 commit_us=984
+R tid=182 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=182 commit_us=1164
+R tid=183 handles=61 blocks=38 logged=40 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=183 commit_us=1227
+R tid=184 handles=4 blocks=3 logged=5 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=184 commit_us=1435
+R tid=185 handles=36 blocks=10 logged=12 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=185 commit_us=1044
+R tid=186 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=186 commit_us=1490
+R tid=187 handles=61 blocks=40 logged=42 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=187 commit_us=1064
+R tid=188 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=188 commit_us=1210
+R tid=189 handles=36 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=189 commit_us=1330
+R tid=190 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=190 commit_us=1122
+R tid=191 handles=60 blocks=40 logged=42 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=191 commit_us=1817
+R tid=192 handles=4 blocks=3 logged=5 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=192 commit_us=1220
+R tid=193 handles=37 blocks=11 logged=13 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=193 commit_us=991
+R tid=194 handles=6 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=194 commit_us=1339
+R tid=195 handles=61 blocks=40 logged=42 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=195 commit_us=1226
+R tid=196 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=196 commit_us=1424
+R tid=197 handles=36 blocks=12 logged=14 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=197 commit_us=1074
+R tid=198 handles=6 blocks=9 logged=11 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=198 commit_us=1553
+R tid=199 handles=61 blocks=39 logged=41 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=199 commit_us=1246
+R tid=200 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=200 commit_us=1304
+R tid=201 handles=36 blocks=12 logged=14 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=201 commit_us=1062
+R tid=202 handles=7 blocks=8 logged=10 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=202 commit_us=1044
+R tid=203 handles=61 blocks=34 logged=36 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=203 commit_us=1242
+R tid=204 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=204 commit_us=1104
+R tid=205 handles=36 blocks=11 logged=13 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=205 commit_us=1092
+R tid=206 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=206 commit_us=1007
+R tid=207 handles=62 blocks=38 logged=40 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=207 commit_us=1147
+R tid=208 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=208 commit_us=1209
+R tid=209 handles=36 blocks=12 logged=14 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=209 commit_us=870
+R tid=210 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=0
+C tid=210 commit_us=950
+R tid=211 handles=62 blocks=40 logged=42 running_ms=0 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=211 commit_us=1094
+R tid=212 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=212 commit_us=937
+R tid=213 handles=36 blocks=12 logged=14 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=0
+C tid=213 commit_us=834
+R tid=214 handles=7 blocks=9 logged=11 running_ms=0 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=214 commit_us=943
+R tid=215 handles=61 blocks=42 logged=44 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=215 commit_us=1029
+R tid=216 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=216 commit_us=791
+R tid=217 handles=36 blocks=13 logged=15 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=217 commit_us=988
+R tid=218 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=218 commit_us=1142
+R tid=219 handles=63 blocks=39 logged=41 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=219 commit_us=1275
+R tid=220 handles=4 blocks=3 logged=5 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=220 commit_us=989
+R tid=221 handles=36 blocks=12 logged=14 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=221 commit_us=1091
+R tid=222 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=222 commit_us=1125
+R tid=223 handles=62 blocks=42 logged=44 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=223 commit_us=1205
+R tid=224 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=224 commit_us=1191
+R tid=225 handles=36 blocks=12 logged=14 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=225 commit_us=1287
+R tid=226 handles=7 blocks=9 logged=11 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=226 commit_us=1211
+R tid=227 handles=63 blocks=39 logged=41 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=227 commit_us=1274
+R tid=228 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=228 commit_us=1104
+R tid=229 handles=36 blocks=11 logged=13 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=229 commit_us=1140
+R tid=230 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=230 commit_us=1255
+R tid=231 handles=62 blocks=42 logged=44 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=231 commit_us=1450
+R tid=232 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=232 commit_us=1116
+R tid=233 handles=36 blocks=12 logged=14 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=233 commit_us=1128
+R tid=234 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=234 commit_us=954
+R tid=235 handles=61 blocks=41 logged=43 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=235 commit_us=1144
+R tid=236 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=236 commit_us=1007
+R tid=237 handles=36 blocks=12 logged=14 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=237 commit_us=1044
+R tid=238 handles=19 blocks=21 logged=23 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=238 commit_us=1407
+R tid=239 handles=49 blocks=31 logged=33 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=239 commit_us=1103
+R tid=240 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=240 commit_us=1100
+R tid=241 handles=36 blocks=12 logged=14 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=241 commit_us=1134
+R tid=242 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=242 commit_us=1159
+R tid=243 handles=62 blocks=35 logged=37 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=243 commit_us=1164
+R tid=244 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=244 commit_us=992
+R tid=245 handles=36 blocks=13 logged=15 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=245 commit_us=1077
+R tid=246 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=246 commit_us=1134
+R tid=247 handles=62 blocks=38 logged=40 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=247 commit_us=1124
+R tid=248 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=248 commit_us=1030
+R tid=249 handles=36 blocks=10 logged=12 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=2
+C tid=249 commit_us=1878
+R tid=250 handles=7 blocks=9 logged=11 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=250 commit_us=1042
+R tid=251 handles=60 blocks=40 logged=42 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=251 commit_us=1014
+R tid=252 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=252 commit_us=1089
+R tid=253 handles=36 blocks=13 logged=15 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=253 commit_us=1289
+R tid=254 handles=7 blocks=9 logged=11 running_ms=2 locked_ms=0 flushing_ms=0 logging_ms=0
+C tid=254 commit_us=991
+R tid=255 handles=62 blocks=38 logged=40 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=255 commit_us=1302
+R tid=256 handles=4 blocks=3 logged=5 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=256 commit_us=1006
+R tid=257 handles=36 blocks=12 logged=14 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=1
+C tid=257 commit_us=929
+R tid=258 handles=7 blocks=9 logged=11 running_ms=1 locked_ms=0 flushing_ms=0 logging_ms=59648
+C tid=258 commit_us=59648183
+R tid=259 handles=748 blocks=72 logged=74 running_ms=59648 locked_ms=0 flushing_ms=0 logging_ms=7
+C tid=259 commit_us=6951
+R tid=260 handles=12697 blocks=484 logged=487 running_ms=1023 locked_ms=0 flushing_ms=0 logging_ms=29
+C tid=260 commit_us=28706
+
+
+@commit_thread_us:
+[512, 1K)             44 |@@@@@@@@@@@                                         |
+[1K, 2K)             207 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)               4 |@                                                   |
+[4K, 8K)               1 |                                                    |
+[8K, 16K)              1 |                                                    |
+[16K, 32K)             1 |                                                    |
+[32K, 64K)             0 |                                                    |
+[64K, 128K)            0 |                                                    |
+[128K, 256K)           0 |                                                    |
+[256K, 512K)           0 |                                                    |
+[512K, 1M)             0 |                                                    |
+[1M, 2M)               0 |                                                    |
+[2M, 4M)               0 |                                                    |
+[4M, 8M)               0 |                                                    |
+[8M, 16M)              0 |                                                    |
+[16M, 32M)             0 |                                                    |
+[32M, 64M)             1 |                                                    |
+
+@commits_kprobe: 259
+@fsync_us:
+[1K, 2K)             352 |@@@@@@@@@@@@@@@@@@@@                                |
+[2K, 4K)             914 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[4K, 8K)              12 |                                                    |
+[8K, 16K)              3 |                                                    |
+[16K, 32K)             0 |                                                    |
+[32K, 64K)             0 |                                                    |
+[64K, 128K)            0 |                                                    |
+[128K, 256K)           0 |                                                    |
+[256K, 512K)           0 |                                                    |
+[512K, 1M)             0 |                                                    |
+[1M, 2M)               0 |                                                    |
+[2M, 4M)               0 |                                                    |
+[4M, 8M)               0 |                                                    |
+[8M, 16M)              0 |                                                    |
+[16M, 32M)             0 |                                                    |
+[32M, 64M)            10 |                                                    |
+
+@fsyncs: 1291

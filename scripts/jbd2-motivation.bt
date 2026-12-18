@@ -1,0 +1,64 @@
+#!/usr/bin/env bpftrace
+/*
+ * Motivation tracing for an unmodified kernel: one line per jbd2 transaction, per fast commit,
+ * plus fsync latency and the commit thread time through kprobes.
+ *
+ * Usage: bpftrace scripts/jbd2-motivation.bt <encoded-dev>
+ *   encoded-dev = (major << 20) | minor of the test device (lsblk -dnr -o MAJ:MIN).
+ *
+ * Output lines:
+ *   R tid= handles= blocks= logged= running_ms= locked_ms= flushing_ms= logging_ms=   (jbd2_run_stats)
+ *   C tid= commit_us=                         (jbd2_start_commit -> jbd2_end_commit)
+ *   F tid= nblks= reason=                     (ext4_fc_commit_stop, fast commit only)
+ * and at exit: fsync count, fsync latency histogram (us), kprobe commit-thread time histogram (us).
+ * Times of R lines are jiffies converted with HZ=1000 (CONFIG_HZ of the test kernels).
+ */
+
+tracepoint:jbd2:jbd2_run_stats /args->dev == $1/
+{
+	printf("R tid=%u handles=%u blocks=%u logged=%u running_ms=%lu locked_ms=%lu flushing_ms=%lu logging_ms=%lu\n",
+	       args->tid, args->handle_count, args->blocks, args->blocks_logged,
+	       args->running, args->locked, args->flushing, args->logging);
+}
+
+tracepoint:jbd2:jbd2_start_commit /args->dev == $1/ { @cstart[args->transaction] = nsecs; }
+
+tracepoint:jbd2:jbd2_end_commit /args->dev == $1 && @cstart[args->transaction]/
+{
+	printf("C tid=%d commit_us=%lu\n", args->transaction, (uint64)(nsecs - @cstart[args->transaction]) / 1000);
+	delete(@cstart[args->transaction]);
+}
+
+tracepoint:ext4:ext4_fc_commit_stop /args->dev == $1/
+{
+	printf("F tid=%u nblks=%d reason=%d\n", args->tid, args->nblks, args->reason);
+}
+
+/* fsync / fdatasync issued by the workload, and how long each waits */
+tracepoint:syscalls:sys_enter_fsync, tracepoint:syscalls:sys_enter_fdatasync
+{
+	@fsyncs = count();
+	@fs_start[tid] = nsecs;
+}
+
+tracepoint:syscalls:sys_exit_fsync, tracepoint:syscalls:sys_exit_fdatasync /@fs_start[tid]/
+{
+	@fsync_us = hist((uint64)(nsecs - @fs_start[tid]) / 1000);
+	delete(@fs_start[tid]);
+}
+
+/* kprobes on jbd2: time the commit thread spends in one commit */
+kprobe:jbd2_journal_commit_transaction { @kc[tid] = nsecs; }
+kretprobe:jbd2_journal_commit_transaction /@kc[tid]/
+{
+	@commit_thread_us = hist((uint64)(nsecs - @kc[tid]) / 1000);
+	@commits_kprobe = count();
+	delete(@kc[tid]);
+}
+
+END
+{
+	clear(@cstart);
+	clear(@fs_start);
+	clear(@kc);
+}

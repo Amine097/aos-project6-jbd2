@@ -37,7 +37,7 @@ and kernel compilation. Correctness is checked with xfstests (TA answer, 18 Nov)
 
 With the patched kernel and `CONFIG_JBD2_DELTA_STATS=y`:
 
-- `cat /proc/fs/jbd2/<dev>-8/delta`: totals since mount (`logged_bytes`, `needed_bytes`, changed
+- `cat /proc/fs/jbd2/<dev>/delta` (`<dev>` as in `/proc/fs/jbd2/`, e.g. `vda-8`): totals since mount (`logged_bytes`, `needed_bytes`, changed
   bytes and runs, new blocks, blocks without pre-image, frozen blocks, revoke records...). Writing to
   the file resets them.
 - `echo 0|1 > /sys/module/jbd2/parameters/delta_stats`: turn capture off/on (all journals).
@@ -51,13 +51,15 @@ naming the file behind most numbers.
 
 | Report | Data | Produced by |
 |---|---|---|
-| §3 Motivation, Table 1 (unmodified 7.1, with/without fast commit) | `results/motivation/` (`summary.md`, raw `*.trace`/`*.txt`; `incomplete/` = stalled runs set aside, `untraced/` = f=100 fast-commit runs without bpftrace) | `bench/motivation.sh` + `scripts/jbd2-motivation.bt`, summary `scripts/motivation-summary.py` |
+| §3 Motivation, Figure 1 and Table 1 (unmodified 7.1, with/without fast commit) | `results/motivation/` (`summary.md`, raw `*.trace`/`*.txt`; `incomplete/` = stalled runs set aside, `untraced/` = f=100 fast-commit runs without bpftrace) | `bench/motivation.sh` + `scripts/jbd2-motivation.bt`, summary `scripts/motivation-summary.py`, figure `report/final/fig/make_motivation.py` |
 | §4.4 checksum weight | `results/fsync_patched-series_n2000_f1_csum-{on,off}_r*.txt` | `bench/run_fsync.sh` |
-| §6 Table 2 (accounting test) | `results/test-delta_patched-series{,-debug}.txt` | `scripts/test-delta.sh` |
+| §6 Table 4 (accounting test) | `results/test-delta_patched-series{,-debug}.txt` | `scripts/test-delta.sh` |
 | §6 xfstests, generic/455 | `results/correctness/xfstests/` (README + logs) | `scripts/run-xfstests.sh`, `scripts/compare-xfstests.py` |
-| §6 failed allocations, journal aborts | `results/correctness/faults/` | `bench/faults/` (guest scripts, fault-injection kernel config `faults.config`) |
-| §7 Table 3, Figure 2 | `results/fsync/` (5 runs per f), `results/varmail{1,10}_patched_2cpu_rep*`, `results/kcompile_patched_8cpu_rep*`, per-commit logs in `results/commits/` | `bench/run_fsync.sh`, `bench/run_varmail.sh`, `bench/run_kcompile.sh`, `bench/trace-commits.sh`; figure and table `report/final/fig/make_eval.py` |
-| §8 Perturbation, Table 5, Figure 3 | `results/perturbation/fsync_patched_vng20cpu_r15_20261213/` (`runs.csv`, `metadata.txt`) | `bench/measure-overhead.sh`, figure `report/final/fig/make_perturbation.py` |
+| §6 failed allocations, journal aborts, lost fsyncs | `results/correctness/faults/` (`lostack*.txt` for the lost-fsync test) | `bench/faults/` (guest scripts, fault-injection kernel config `faults.config`) |
+| §7 Table 5, Figure 3 | `results/fsync/` (5 runs per f), `results/varmail{1,10}_patched_2cpu_rep*`, `results/kcompile_patched_8cpu_rep*`, per-commit logs in `results/commits/` | `bench/run_fsync.sh`, `bench/run_varmail.sh`, `bench/run_kcompile.sh`, `bench/trace-commits.sh`; figure and table `report/final/fig/make_eval.py` |
+| §7 Table 6 (logged blocks by ext4 structure, f=1) | `results/blocktypes/f1.csv` | `bench/block-types.sh`, `scripts/block-types.py` |
+| §7 kernel build issues no fsync | `results/kcompile_fsynccount.summary.txt` | `bench/count-sync-kcompile-guest.sh` |
+| §8 Perturbation, Table 7, Figure 4 | `results/perturbation/fsync_patched_vng20cpu_r15_20261213/` (`runs.csv`, `metadata.txt`) | `bench/measure-overhead.sh`, figure `report/final/fig/make_perturbation.py` |
 
 fsync_bm is run with `N = 2000 * f` files, so every frequency issues 4000 fsyncs; varmail uses the
 artifact's `varmail_1.f` and `varmail_10.f`; the kernel build is Linux 5.15.144 `defconfig`, `make -j8`.

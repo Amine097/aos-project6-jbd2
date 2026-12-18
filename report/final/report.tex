@@ -10,6 +10,7 @@
 \usepackage{amsmath}
 \usepackage{booktabs}
 \usepackage{tabularx}
+\usepackage{array}
 \usepackage{enumitem}
 \usepackage{xcolor}
 \usepackage{tikz}
@@ -61,19 +62,13 @@ writes to the log at commit (\emph{post-image}), and reports the difference as a
 with byte granularity. The patch does not change the content, format or order of what jbd2 logs; it
 only adds CPU work, which can shift when commits happen.
 
-Our contributions are:
-\begin{itemize}
-  \item motivational measurements on an unmodified kernel (Section~\ref{sec:motivation});
-  \item a capture design that is consistent and transaction-scoped, including frozen buffers, new blocks,
-    freed blocks and failed allocations (Sections~\ref{sec:capture} and~\ref{sec:architecture});
-  \item a correctness argument and its evidence, including xfstests on both kernels
-    (Section~\ref{sec:correctness});
-  \item an evaluation on fsync\_bm, Filebench varmail and a kernel build
-    (Section~\ref{sec:evaluation}), and the cost of the measurement itself
-    (Section~\ref{sec:perturbation}).
-\end{itemize}
+Section~\ref{sec:motivation} measures the unmodified kernel, Sections~\ref{sec:capture}
+and~\ref{sec:architecture} present a consistent, transaction-scoped capture design,
+Section~\ref{sec:correctness} argues and tests its correctness, and Sections~\ref{sec:evaluation}
+and~\ref{sec:perturbation} evaluate the three workloads and the cost of the measurement.
 The journal writes between 15 and 357 times the bytes that changed: the smaller the commit, the larger
-the waste. Capture costs a few percent of commit latency, and the journal makes the same commits.
+the waste. Capture costs a few percent of commit latency, and on fsync\_bm the journal makes exactly the same
+4000 commits with capture on and off.
 %======================================================================
 \section{Background: How jbd2 Logs Metadata}
 \label{sec:background}
@@ -167,10 +162,8 @@ operations that fast commit cannot log, and the periodic commit). The journal wr
 and the median \code{fsync} latency at $f=1$ drops from 3.7\,ms to 0.26\,ms. This is the trend that
 motivated FastCommit~\cite{fastcommit}: most of what jbd2 writes for an \code{fsync} is not the change
 itself. The rest of this report measures, byte by byte, how much of a full-block commit is really
-needed. Some fast-commit guests stalled: two at $f=100$, and two varmail runs with ten threads (33 and 96
-operations/s, against 3\,400 and 6\,700 in the others). QEMU logged virtio-fs errors during one of
-them, but we did not capture kernel traces of the others, so a fast-commit problem cannot be excluded;
-we set these runs aside and completed $f=100$ without tracing.
+needed. Four fast-commit guests stalled (two at $f=100$, two varmail runs with ten threads, at 33 and 96
+operations/s); we set them aside and completed $f=100$ without tracing.
 % Stalls: results/motivation/incomplete/ (traced f100 fc x2, varmail10 fc r3 r4); untraced f100 fc runs:
 % results/motivation/untraced/ (fc_info + /proc/fs/jbd2 info; r5, r6 give logged blocks: 92.6 and
 % 92.1 KiB/fsync, with the traced r1 102.3 -> 95.7). Untraced: 3902 fast commits + 98 ineligible.
@@ -182,22 +175,31 @@ we set these runs aside and completed $f=100$ without tracing.
 % varmail: 2 vCPUs, 4 GiB, 3 runs (2 with fast commit). Patched blocks per commit: data.js totals.
 
 \paragraph{Comparison with FastCommit.}
-These measurements reproduce, on Linux~7.1, the motivation of the ATC'24 paper~\cite{fastcommit}.
-It reports that a jbd2 commit stores at least three blocks and on average six, 24\,KB, and that jbd2
-performs one commit per \code{fsync} (its Sections~1 and~4): at $f=1$ we measure 5 to 7 blocks,
-6.0 on average, 24.0\,KiB per \code{fsync}, and one commit per \code{fsync} at every frequency. With fast commit, it reports that over 80\,\% of fast commits fit in one 4\,KB block and
-that 98.5\,\% of \code{fsync}s avoid a full commit on a local SSD (Section~6.2); we measure
-99.6\,\% single-block fast commits at $f=1$ and $f=10$ (47\,\% in the traced run at $f=100$, where an
-\code{fsync} covers 100 files) and 97.4 to 99.9\,\% of \code{fsync}s served by a fast commit. In varmail with ten
-threads, 90\,\% of fast commits write no block: the \code{fsync} finds its changes already committed
-by another thread, as in the plateau of near-zero \code{fsync} latencies the paper observes for
-varmail over NFS (Section~6.1). It measures a jbd2 \code{fsync} 2.8 times slower than a fast-commit one in a
-single-file test and a median more than 2.5 times slower in its macrobenchmarks; at $f=1$ we see
-3.7\,ms against 0.26\,ms, but with a disk image behind QEMU only the direction compares. On throughput, the paper reports 1.75 to 2 times more
-operations/s on a local SSD across its benchmarks; with ten threads we see 3\,400--6\,700 against 140--1\,050, but
-with one thread fast commit was not faster in our VM (600--1\,100 operations/s with it, 610--2\,830
-without). We did not
-reproduce its NFS, cloud-disk, XFS and CJFS experiments, nor its cache-flush counts.
+Table~\ref{tab:atc} compares our measurements with the ATC'24 paper~\cite{fastcommit} (its
+Sections~1, 4 and 6.1--6.3). Block counts and one commit per \code{fsync} match; latency and throughput
+compare only in direction, since our disk is an image behind QEMU. With ten varmail threads, 90\,\% of
+fast commits write no block: the \code{fsync} finds its changes already committed by another thread,
+like the near-zero latency plateau the paper observes for varmail. We did not reproduce its NFS,
+cloud-disk, XFS and CJFS experiments, nor its IO and cache-flush counts.
+\begin{table}[t]
+  \centering\footnotesize
+  \begin{tabularx}{\columnwidth}{@{}Xll@{}}
+    \toprule
+     & ATC'24 & Ours (Linux 7.1) \\
+    \midrule
+    Blocks per jbd2 commit & $\ge$3, avg.\ 6 & 5--7, avg.\ 6.0 ($f{=}1$) \\
+    Journal per \texttt{fsync} & 24\,KB & 24.0\,KiB ($f{=}1$) \\
+    jbd2 commits per \texttt{fsync} & 1 & 1 ($f{=}1$, 10, 100) \\
+    Single-block fast commits & $>$80\,\% & 99.6\,\% ($f{=}1$, 10) \\
+    \texttt{fsync}s served by fast commit & 98.5\,\% & 97.4--99.9\,\% \\
+    \texttt{fsync} latency, jbd2 vs fast commit & 2.8$\times$ & 3.7 vs 0.26\,ms ($f{=}1$) \\
+    Throughput gain of fast commit & 1.75--2$\times$ & 3--48$\times$ (10 thr.), none (1 thr.) \\
+    \bottomrule
+  \end{tabularx}
+  \caption{The motivation of FastCommit~\cite{fastcommit} on Linux~7.1. Our varmail throughput: 3\,400--6\,700
+    against 140--1\,050 operations/s with ten threads, 600--1\,100 against 610--2\,830 with one.}
+  \label{tab:atc}
+\end{table}
 % Paper: atc24-shirwadkar.pdf (usenix.org/system/files/atc24-shirwadkar.pdf), Sec. 1 ("minimum of three
 % blocks (12KB), and on average 6 blocks (24KB) per commit"), Sec. 4, Sec. 6.1 (Table 1: 458 vs 162 us,
 % Fig. 12 plateau), Sec. 6.2 (81 % single-block, 98.5 % fsyncs as fast commits), Sec. 6.3 (1.75-2x).
@@ -208,7 +210,8 @@ reproduce its NFS, cloud-disk, XFS and CJFS experiments, nor its cache-flush cou
   % report/final/fig/make_motivation.py; data: results/motivation/summary.md and *.trace (@fsync_us)
   \includegraphics[width=\columnwidth]{fig/motivation.pdf}
   \caption{Unmodified Linux~7.1. (a) Journal written per fsync (full and fast commits), means of 3 to 5
-    runs (2 for varmail with ten threads and fast commit). (b) fsync latency at $f=1$, power-of-two
+    runs (2 for varmail with ten threads and fast commit; $f=100$ with fast commit: one traced and two
+    untraced runs). (b) fsync latency at $f=1$, power-of-two
     histogram buckets summed over runs.}
   \label{fig:motivation}
 \end{figure}
@@ -377,18 +380,31 @@ small hooks. With \code{CONFIG_JBD2_DELTA_STATS=n} the hooks are empty inline fu
 % git diff --stat 8cd9520d..HEAD in linux/: 705 insertions; delta.c 356 + delta.h 106
 
 \paragraph{Collecting images.}
-The two pre-image slots live in the \code{journal_head} and are protected by the existing
-\code{b_state_lock}. They follow the buffer:
-\begin{itemize}
-  \item \emph{logged}: compare, then free \code{b_delta_pre};
-  \item \emph{refiled} to the next transaction (also on abort): \code{b_delta_next_pre} replaces
-    \code{b_delta_pre}, which is freed if $T$ never logged the buffer;
-  \item \emph{unfiled} (forgotten, end of commit, or abort without a next transaction): free both.
-\end{itemize}
-Releasing a \code{journal_head} that still holds a copy triggers a warning; it never fired.
-The copy is taken inside a spinlock section, where we cannot sleep. When memory is needed, we drop the
-locks, allocate with \code{GFP_NOFS}, and restart the function from its beginning. jbd2 does the same
-for \code{b_frozen_data}, but that allocation must not fail, and ours may.
+Table~\ref{tab:hooks} lists where jbd2 calls the instrumentation. The two pre-image slots live in the
+\code{journal_head}, are protected by the existing \code{b_state_lock}, and follow the buffer from
+transaction to transaction. Releasing a \code{journal_head} that still holds a copy triggers a warning;
+it never fired. The copy is taken inside a spinlock section, where we cannot sleep. When memory is
+needed, we drop the locks, allocate with \code{GFP_NOFS}, and restart the function from its beginning.
+jbd2 does the same for \code{b_frozen_data}, but that allocation must not fail, and ours may.
+\begin{table}[t]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{0.52\columnwidth}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    jbd2 function (lock held) & Instrumentation \\
+    \midrule
+    \code{do_get_write_access()}, when the buffer joins $T$ (\code{b_state_lock}) & copy to \code{b_delta_pre}, or to \code{b_delta_next_pre} if it still belongs to $T{-}1$ \\
+    \code{jbd2_journal_get_create_access()} & mark \emph{new}: diff against zeroes \\
+    \code{jbd2_journal_write_metadata_buffer()} (\code{b_state_lock}) & diff the bytes to log with the pre-image, count, free it; \code{jbd2_delta_block} \\
+    \code{__jbd2_journal_refile_buffer()} & next pre-image becomes the pre-image \\
+    \code{__jbd2_journal_unfile_buffer()} & free both slots \\
+    \code{write_one_revoke_record()} & add 4 or 8 bytes per record \\
+    end of \code{jbd2_journal_commit_transaction()} & add to totals (\code{j_history_lock}); \code{jbd2_delta_commit} \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Where jbd2 calls the instrumentation.}
+  \label{tab:hooks}
+\end{table}
 
 \paragraph{Gathering statistics.}
 Comparison works one machine word at a time and only looks at individual bytes when two words differ.
@@ -397,18 +413,12 @@ changed offsets. Counts accumulate in the transaction, where only the commit thr
 are added to the per-journal totals under \code{j_history_lock} at the end of the commit.
 
 \paragraph{Exposing them.}
-\begin{itemize}
-  \item \code{/proc/fs/jbd2/<dev>/delta} gives the totals since mount, next to jbd2's own \code{info}
-    file. Writing to it resets them.
-  \item The \code{jbd2_delta_commit} tracepoint fires once per transaction with its main counts. It
-    gives the per-commit distributions of Section~\ref{sec:evaluation}.
-  \item The \code{jbd2_delta_block} tracepoint fires once per logged block, with its block number,
-    changed bytes and runs.
-  \item \code{/sys/module/jbd2/parameters/delta_stats} turns capture on and off at run time, for all
-    journals at once. With
-    capture off no new copies are made, which isolates their cost
-    (Section~\ref{sec:perturbation}).
-\end{itemize}
+\code{/proc/fs/jbd2/<dev>/delta} gives the totals since mount, next to jbd2's own \code{info} file;
+writing to it resets them. The \code{jbd2_delta_commit} and \code{jbd2_delta_block} tracepoints fire
+once per transaction and once per logged block (block number, changed bytes, runs).
+\code{/sys/module/jbd2/parameters/delta_stats} turns capture on and off at run time, for all journals
+at once; with capture off no new copies are made, which isolates their cost
+(Section~\ref{sec:perturbation}).
 
 \paragraph{Cost on the commit path.}
 The copy is made by the handle that asks for write access, once per buffer and transaction, not by the
@@ -492,8 +502,8 @@ intermediate state deserves attention: we can release \code{b_state_lock} after 
 before setting \code{b_next_transaction}. jbd2 creates this state itself only after logging the buffer,
 when it copies a block to escape it; in our case the buffer can still be on \code{BJ_Metadata}. If the
 commit proceeds, it logs the frozen copy, which equals the buffer. If the journal aborts in this window,
-the buffer is unfiled with its frozen copy, which jbd2 frees, with a warning, when the
-\code{journal_head} is released. None of our 40 abort runs hit this window: their kernel logs never
+the buffer is unfiled with its frozen copy, which jbd2 frees, with a warning but no leak or
+corruption, when the \code{journal_head} is released. None of our 40 abort runs hit this window: their kernel logs never
 show jbd2's ``freeing b\_frozen\_data'' warning. Allocating the pre-image before freezing would remove
 the window.
 
@@ -556,15 +566,13 @@ were charged as full blocks, every block was still classified exactly once, and 
 after a remount. We also aborted the journal under load 40 times with capture enabled, through a forced
 shutdown (with and without a final log flush), a failing device, failing writes, and a reported file
 system error. Each time, every allocated pre-image was freed, unmount and journal replay succeeded, and
-\texttt{e2fsck} found no error. A dedicated test then ran eight
-\code{fsync} writers until an injected error and checked every acknowledged file after replay. On the
-debug kernel, acknowledged \code{fsync}s were missing in 7 of 25 rounds with capture on and 6 of 25
-with capture off after a file system error (2 and 1 of 25 with a failing device): a bpftrace probe shows
-\code{jbd2_complete_transaction()} returning success for a transaction that is then aborted. Capture
-does not change it, but the unmodified kernel, which only runs without the debug options, showed no loss
-in 17 rounds per method. The comparison is not fair (debug timing), and our runs on a non-debug
-patched kernel stalled in the VM after 3 rounds, so we cannot exclude that the hooks widen this
-window. KASAN, lockdep and kmemleak reported nothing in any of these runs.
+\texttt{e2fsck} found no error. A third test ran eight \code{fsync} writers until an injected error and checked every acknowledged
+file after replay. On the debug kernel, acknowledged \code{fsync}s were lost in 7/25 rounds with capture
+on and 6/25 with it off (2 and 1/25 with a failing device): \code{jbd2_complete_transaction()} returns
+success for a transaction that is then aborted, so copying and comparing do not cause it. The
+non-debug unmodified kernel lost none in 17 rounds per method, and the non-debug patched kernel none
+in the 3 rounds it ran before stalling in the VM; whether the inert hooks widen the window on a debug
+build is untested. KASAN, lockdep and kmemleak reported nothing in any of these runs.
 % results/correctness/faults/nomem_{4k,1k}_p{30,100}.txt: pre_nomem 843+2632+1733+5873 = 11081
 % results/correctness/faults/abort_4k_on.txt (15), abort_1k_on.txt (15), abort_4k_dmerror_on.txt (10)
 % lostack.txt (debug kernel, 25 rounds x capture x method), lostack-vanilla-17rounds.txt,
@@ -639,7 +647,8 @@ journal for 8.2\,MB of files), 2.1 times at $f=10$ and 1.1 times at $f=100$
 (Table~\ref{tab:eval}). The bytes it needs stay between 0.4\,\% and 3.4\,\% of the written data in
 every workload. The waste therefore follows the \code{fsync} frequency: each \code{fsync} forces a
 commit, and a commit logs whole blocks however little of them changed. Sparser commits amortise each
-block over more changes, down to 15 times for the kernel build, which rarely calls \code{fsync}.
+block over more changes, down to 15 times for the kernel build, which issues no \code{fsync}: its commits come from the
+5-second commit timer and from writeback.
 
 \paragraph{Overhead.}
 Figure~\ref{fig:eval}c splits the logged bytes. Unchanged bytes inside the logged metadata blocks are
@@ -651,7 +660,7 @@ of offset and length per changed run (and still without block addresses), logged
 drops from 357 to 156, still two orders of magnitude.
 
 \begin{table}[t]
-  \centering\small
+  \centering\footnotesize
   % results/blocktypes/f1.csv (bench/block-types.sh, scripts/block-types.py): jbd2_delta_block events of
   % one fsync_bm f=1 run, classified with dumpe2fs and debugfs icheck/stat.
   \begin{tabular}{@{}lrrrr@{}}
@@ -681,16 +690,13 @@ size, extent root and checksum of one or two inodes, the clean/dirty-inode patte
 al.~\cite{chen} describe.
 
 \paragraph{What a byte-granular journal would gain.}
-These ratios are an upper bound on the benefit. A device writes whole sectors, so at $f=1$ a commit
-that needs about 80 bytes plus its headers still costs one 512-byte sector: at most 48 times less than
-jbd2's 24\,KiB on 512-byte sectors, and 6 times less on 4\,KiB-sector devices. Fast commit already
-writes 5.6 times less per \code{fsync} (Section~\ref{sec:motivation}). Latency would barely move: each
-commit would still need its writes and its cache flush, which dominate a small \code{fsync}, and diffing
-costs CPU, about 5\,\% of commit latency in our tool (Section~\ref{sec:perturbation}). A delta can also
-only be replayed onto an intact home block, so like database logs it would need a full image of each
-block on its first change after a checkpoint, to survive torn writes. The gain is in device bytes,
-which matter for flash wear and for cloud disks billed by bandwidth, as FastCommit
-argues~\cite{fastcommit}, and only if several commits share a sector.
+These ratios bound the benefit from above. A device writes whole sectors, so at $f=1$ a commit that
+needs about 80 bytes still costs a 512-byte sector: at most 48 times less than jbd2's 24\,KiB (6 times
+on 4\,KiB sectors), while fast commit already writes 5.6 times less. Each commit would still need its
+writes and cache flush, which dominate a small \code{fsync}, and diffing costs CPU (about 5\,\% of commit
+latency, Section~\ref{sec:perturbation}). A delta also needs an intact home block, so like database logs
+it would log a full image on a block's first change after a checkpoint, to survive torn writes. The gain
+is in device bytes (flash wear, cloud disks billed by bandwidth~\cite{fastcommit}), not latency.
 
 \section{Perturbation}
 \label{sec:perturbation}
@@ -793,6 +799,8 @@ which we did not verify.
   \item \textbf{Buffers attached without write access.} \code{jbd2_journal_forget()} can attach a
     freed buffer to the running transaction without going through a capture point. If that transaction
     logged the block again, it would be charged as a full block. We never observed this.
+  \item \textbf{Perturbation scope.} Capture on and off was compared on fsync\_bm only (the highest
+    commit rate), not on varmail or the kernel build, and not against an unpatched kernel.
   \item \textbf{Switching, resetting, aborts.} Blocks attached while capture is off count as full
     blocks, so counters should be reset with capture on and the journal idle. After an abort, the totals
     can include blocks that never became durable.

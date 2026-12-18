@@ -144,7 +144,7 @@ repository. KB and MB are decimal, KiB and MiB binary.
 We first traced Linux~7.1 without our patch, with and without fast commit, using \code{bpftrace}
 on the \code{jbd2_run_stats}, \code{jbd2_start_commit}/\code{jbd2_end_commit} and
 \code{ext4_fc_commit_stop} tracepoints, a kprobe on \code{jbd2_journal_commit_transaction()}, and every
-\code{fsync} system call (Table~\ref{tab:vanilla}).
+\code{fsync} system call (Figure~\ref{fig:motivation}).
 
 Without fast commit, every \code{fsync} of fsync\_bm forces one full jbd2 commit (4000 commits for
 4000 \code{fsync}s; one traced run missed its first 183 events). Each commit writes a descriptor block,
@@ -154,7 +154,7 @@ average at $f=1$, 41.7\,KiB at $f=10$ and 224\,KiB at $f=100$. The commits alter
 commits once per \code{fsync} (32\,KiB each); with ten threads, about five \code{fsync}s share a commit.
 The \code{jbd2_run_stats} tracepoint shows how little a commit batches: 2.0, 15.5 and 151 handles per
 commit at $f=1$, 10 and 100, and 7.1 and 60 for varmail with one and ten threads. In fsync\_bm, a median \code{fsync} and a median commit both take a few milliseconds
-(Table~\ref{tab:vanilla}; our histograms have power-of-two buckets, and at $f=10$ the per-run medians
+(Figure~\ref{fig:motivation}; our histograms have power-of-two buckets, and at $f=10$ the per-run medians
 are bimodal). These block
 counts are the ones our patched kernel logs (Section~\ref{sec:evaluation}): 6.0 blocks per commit at
 $f=1$ on both kernels.
@@ -203,31 +203,15 @@ reproduce its NFS, cloud-disk, XFS and CJFS experiments, nor its cache-flush cou
 % Fig. 12 plateau), Sec. 6.2 (81 % single-block, 98.5 % fsyncs as fast commits), Sec. 6.3 (1.75-2x).
 % Ours: results/motivation/*.trace, F lines (nblks) and R lines; summary.md.
 
-\begin{table}[t]
-  \centering\small
-  % results/motivation/summary.md: means over runs
-  \resizebox{\columnwidth}{!}{%
-  \begin{tabular}{@{}lrrrrr@{}}
-    \toprule
-     & \multicolumn{3}{c}{No fast commit} & \multicolumn{2}{c}{Fast commit} \\
-    \cmidrule(lr){2-4}\cmidrule(l){5-6}
-     & fsyncs per & KiB per & fsync & KiB per & fsync \\
-    Workload & commit & fsync & p50 & fsync & p50 \\
-    \midrule
-    fsync\_bm, $f=1$   & 1.0 & 24.0  & 3.7\,ms & 4.3   & 0.26\,ms \\
-    fsync\_bm, $f=10$  & 1.0 & 41.7  & 2.7\,ms & 7.6   & 0.26\,ms \\
-    fsync\_bm, $f=100$ & 1.0 & 223.6 & 3.1\,ms & 95.7  & 0.51\,ms \\
-    varmail, 1 thread  & 1.0 & 32.5  & 0.5\,ms & 9.6   & 0.5\,ms \\
-    varmail, 10 threads & 5.0 & 16.0 & 1.7\,ms & 1.7   & -- \\
-    \bottomrule
-  \end{tabular}}
-  \caption{Unmodified Linux~7.1: fsyncs per jbd2 commit, journal bytes written per fsync (full and
-    fast commits), and median fsync latency (power-of-two histogram
-    buckets), means over runs. 3 to 5 runs (2 for varmail with ten threads and fast commit); at $f=100$
-    with fast commit, the latency comes from the one traced run. --: most fsyncs of varmail with ten
-    threads and fast commit return without a commit, so no meaningful median.}
-  \label{tab:vanilla}
-\end{table}
+\begin{figure}[t]
+  \centering
+  % report/final/fig/make_motivation.py; data: results/motivation/summary.md and *.trace (@fsync_us)
+  \includegraphics[width=\columnwidth]{fig/motivation.pdf}
+  \caption{Unmodified Linux~7.1. (a) Journal written per fsync (full and fast commits), means of 3 to 5
+    runs (2 for varmail with ten threads and fast commit). (b) fsync latency at $f=1$, power-of-two
+    histogram buckets summed over runs.}
+  \label{fig:motivation}
+\end{figure}
 
 %======================================================================
 \section{Capturing Pre- and Post-Images}

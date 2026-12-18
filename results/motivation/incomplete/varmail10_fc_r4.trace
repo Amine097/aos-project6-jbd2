@@ -1,0 +1,415 @@
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:28:65-70: WARNING: Expression of type: uint64 being cast to type: int64. This may cause unexpected results. Use an explicit cast to suppress this warning.
+    printf("C tid=%d commit_us=%lu\n", args->transaction, (uint64)(nsecs - @cstart[args->transaction]) / 1000);
+                                                                   ~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:28:73-99: WARNING: Expression of type: uint64 being cast to type: int64. This may cause unexpected results. Use an explicit cast to suppress this warning.
+    printf("C tid=%d commit_us=%lu\n", args->transaction, (uint64)(nsecs - @cstart[args->transaction]) / 1000);
+                                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:46:28-33: WARNING: Expression of type: uint64 being cast to type: int64. This may cause unexpected results. Use an explicit cast to suppress this warning.
+    @fsync_us = hist((uint64)(nsecs - @fs_start[tid]) / 1000);
+                              ~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:44:76-92: WARNING: expanded from
+tracepoint:syscalls:sys_exit_fsync, tracepoint:syscalls:sys_exit_fdatasync /@fs_start[tid]/
+                                                                           ~~~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:46:36-50: WARNING: Expression of type: uint64 being cast to type: int64. This may cause unexpected results. Use an explicit cast to suppress this warning.
+    @fsync_us = hist((uint64)(nsecs - @fs_start[tid]) / 1000);
+                                      ~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:44:76-92: WARNING: expanded from
+tracepoint:syscalls:sys_exit_fsync, tracepoint:syscalls:sys_exit_fdatasync /@fs_start[tid]/
+                                                                           ~~~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:46:28-33: WARNING: Expression of type: uint64 being cast to type: int64. This may cause unexpected results. Use an explicit cast to suppress this warning.
+    @fsync_us = hist((uint64)(nsecs - @fs_start[tid]) / 1000);
+                              ~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:44:76-92: WARNING: expanded from
+tracepoint:syscalls:sys_exit_fsync, tracepoint:syscalls:sys_exit_fdatasync /@fs_start[tid]/
+                                                                           ~~~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:46:36-50: WARNING: Expression of type: uint64 being cast to type: int64. This may cause unexpected results. Use an explicit cast to suppress this warning.
+    @fsync_us = hist((uint64)(nsecs - @fs_start[tid]) / 1000);
+                                      ~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:44:76-92: WARNING: expanded from
+tracepoint:syscalls:sys_exit_fsync, tracepoint:syscalls:sys_exit_fdatasync /@fs_start[tid]/
+                                                                           ~~~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:54:36-41: WARNING: Expression of type: uint64 being cast to type: int64. This may cause unexpected results. Use an explicit cast to suppress this warning.
+    @commit_thread_us = hist((uint64)(nsecs - @kc[tid]) / 1000);
+                                      ~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:54:44-52: WARNING: Expression of type: uint64 being cast to type: int64. This may cause unexpected results. Use an explicit cast to suppress this warning.
+    @commit_thread_us = hist((uint64)(nsecs - @kc[tid]) / 1000);
+                                              ~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:29:2-36: WARNING: Return value discarded.
+    delete(@cstart[args->transaction]);
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:47:2-24: WARNING: Return value discarded.
+    delete(@fs_start[tid]);
+    ~~~~~~~~~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:44:76-92: WARNING: expanded from
+tracepoint:syscalls:sys_exit_fsync, tracepoint:syscalls:sys_exit_fdatasync /@fs_start[tid]/
+                                                                           ~~~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:47:2-24: WARNING: Return value discarded.
+    delete(@fs_start[tid]);
+    ~~~~~~~~~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:44:76-92: WARNING: expanded from
+tracepoint:syscalls:sys_exit_fsync, tracepoint:syscalls:sys_exit_fdatasync /@fs_start[tid]/
+                                                                           ~~~~~~~~~~~~~~~~
+/home/minouch/Projects/WSL/ubuntu26/aos/aos-project/scripts/jbd2-motivation.bt:56:2-18: WARNING: Return value discarded.
+    delete(@kc[tid]);
+    ~~~~~~~~~~~~~~~~
+Attached 11 probes
+F tid=2 nblks=0 reason=3
+F tid=2 nblks=0 reason=3
+F tid=2 nblks=0 reason=3
+F tid=2 nblks=0 reason=3
+F tid=2 nblks=0 reason=3
+F tid=3 nblks=0 reason=3
+F tid=3 nblks=0 reason=3
+F tid=3 nblks=0 reason=3
+F tid=3 nblks=0 reason=3
+F tid=3 nblks=0 reason=3
+R tid=2 handles=8085 blocks=555 logged=559 running_ms=3066 locked_ms=0 flushing_ms=0 logging_ms=9
+C tid=2 commit_us=9492
+R tid=3 handles=30 blocks=18 logged=20 running_ms=8 locked_ms=0 flushing_ms=0 logging_ms=3
+C tid=3 commit_us=2834
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=2 reason=0
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=2 reason=0
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=2 reason=0
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=2 reason=0
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=2 reason=0
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=2 reason=0
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=2 reason=0
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=2 reason=0
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=2 reason=0
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=2 reason=0
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=2 reason=0
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=2 reason=0
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=2 reason=0
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=2 reason=0
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=1 reason=0
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+F tid=4 nblks=0 reason=2
+R tid=4 handles=1623 blocks=354 logged=357 running_ms=59961 locked_ms=0 flushing_ms=0 logging_ms=8
+C tid=4 commit_us=8214
+F tid=5 nblks=1 reason=0
+R tid=5 handles=15165 blocks=502 logged=505 running_ms=1079 locked_ms=0 flushing_ms=0 logging_ms=34
+C tid=5 commit_us=35418
+R tid=6 handles=172 blocks=13 logged=15 running_ms=35 locked_ms=0 flushing_ms=0 logging_ms=3
+C tid=6 commit_us=2764
+
+
+@commit_thread_us:
+[2K, 4K)               2 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[4K, 8K)               0 |                                                    |
+[8K, 16K)              1 |@@@@@@@@@@@@@@@@@@@@@@@@@@                          |
+[16K, 32K)             0 |                                                    |
+[32K, 64K)             1 |@@@@@@@@@@@@@@@@@@@@@@@@@@                          |
+[64K, 128K)            0 |                                                    |
+[128K, 256K)           0 |                                                    |
+[256K, 512K)           0 |                                                    |
+[512K, 1M)             0 |                                                    |
+[1M, 2M)               0 |                                                    |
+[2M, 4M)               0 |                                                    |
+[4M, 8M)               0 |                                                    |
+[8M, 16M)              0 |                                                    |
+[16M, 32M)             0 |                                                    |
+[32M, 64M)             1 |@@@@@@@@@@@@@@@@@@@@@@@@@@                          |
+
+@commits_kprobe: 5
+@fsync_us:
+[512, 1K)             30 |@@@@@@                                              |
+[1K, 2K)             245 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              17 |@@@                                                 |
+[4K, 8K)               0 |                                                    |
+[8K, 16K)             10 |@@                                                  |
+[16K, 32K)             0 |                                                    |
+[32K, 64K)             0 |                                                    |
+[64K, 128K)            0 |                                                    |
+[128K, 256K)           0 |                                                    |
+[256K, 512K)           0 |                                                    |
+[512K, 1M)             0 |                                                    |
+[1M, 2M)               0 |                                                    |
+[2M, 4M)               0 |                                                    |
+[4M, 8M)               0 |                                                    |
+[8M, 16M)              0 |                                                    |
+[16M, 32M)             0 |                                                    |
+[32M, 64M)             9 |@                                                   |
+
+@fsyncs: 311

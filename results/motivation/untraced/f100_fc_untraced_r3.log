@@ -1,0 +1,25 @@
+Creating 200000 files of size 4096 each, fsync after 100 files
+4000 fsyncs issued, total time 11.007086 seconds
+rc=0 elapsed=11s files=200000
+fc stats:
+3894 commits
+106 ineligible
+25901 numblks
+681us avg_commit_time
+Ineligible reasons:
+"Extended attributes changed":	0
+"Cross rename":	0
+"Journal flag changed":	0
+"Insufficient memory":	0
+"Swap boot":	0
+"Resize":	0
+"Dir renamed":	0
+"Falloc range op":	0
+"Data journalling":	0
+"Encrypted filename":	0
+"Inode format migration":	0
+"fs-verity enable":	0
+"Move extents":	0
+106 transactions (106 requested), each up to 5461 blocks
+average: 
+  0ms waiting for transaction

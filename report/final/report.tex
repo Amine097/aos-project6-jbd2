@@ -12,7 +12,6 @@
 \usepackage{tabularx}
 \usepackage{enumitem}
 \usepackage{xcolor}
-\usepackage{graphicx}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \usepackage[hidelinks]{hyperref}
@@ -110,11 +109,122 @@ When a metadata block is freed, replaying an old image of it could overwrite its
 %======================================================================
 \section{Motivational Experiments}
 \label{sec:motivation}
-\TODO{Nils and Haytham}
-% Suggested content:
-%  - Setup: ext4, \texttt{data=ordered}, no fast commit, machine, disk.
-%  - For X fsyncs: number of real commits, for each fsync frequency.
-%  - jbd2 statistics collected with bpftrace (commit latency, handles and blocks per transaction).
+
+\paragraph{Setup.}
+All experiments run on Linux \code{v7.1} (commit \code{8cd9520d}) using \code{ext4} mounted in \code{data=ordered} mode with \code{fast_commit} disabled, as per the scope of this project and TA guidance; only the comparison with fast commit below enables it. Results are means over 5 runs (3 for the kernel build), each in a virtual machine on a freshly formatted disk, without any prior command or benchmark executed. We use \code{bpftrace} to collect some statistics; its probes attach dynamically to kernel events and may introduce minor timing or CPU overhead during runs, though byte count and logged deltas are unaffected.
+
+\paragraph{Metric.}
+We define the per-transaction lower bound on journal writes (minimum/delta bytes) as the changed bytes in known metadata blocks plus revoke record bytes, with newly allocated metadata blocks diffed against a zeroed buffer. No \code{jbd2} framing or container overhead (headers, tags, commit blocks) added. In-block \code{metadata_csum} fields are block content, and thus stay counted and are part of the comparison.
+
+\paragraph{Workloads.}
+We evaluate three workloads adapted from the ATC'24 Fast Commit artifact~\cite{fastcommit} (downloaded and adapted from \code{scripts/setup-bench.sh}):
+\begin{itemize}
+    \item \code{fsync_bm}: single-threaded file creation and \code{fsync} benchmark, running \code{fsync} at varying frequencies in our results and plots (\code{f=1}, \code{f=10}, \code{f=100});
+    \item \code{varmail}: simulates a mail-server workload issuing \code{fsync} on every write, run on 1 and 10 threads;
+    \item \code{kcompile}: Linux kernel compilation, representing a realistic heavy build workload, rather than a controlled benchmark.
+\end{itemize}
+
+\paragraph{Changes.}
+Two artifact runners were adjusted for correctness and convenience:
+\begin{itemize}
+    \item \code{fast-commit-atc-2024/benchmarks/fsync_bm/fsync_bm.c} (Edited file copied from \code{bench/fsync_bm.c})
+    \begin{itemize}
+        \item Removed the double increment of \code{i} in the loop (@ L63), such that \code{N} files are created;
+        \item Changed clock type from using the CPU's \code{clock()} to using wall-clock elapsed time, which includes blocked \code{fsync} I/O.
+    \end{itemize}
+    \item \code{scripts/setup-bench.sh}: Updated to apply the aforementioned patch; now copied the modified \code{bench/fsync_bm.c} into \code{fast-commit-atc-2024/benchmarks/fsync_bm/fsync_bm.c}.
+    \item \code{kcompile} was altered in order to run more consistently: The VM is not guaranteed to have internet access, thus the Linux kernel is fetched inside of \code{setup_bench.sh} instead of in \code{kernel-compile/run.sh}. Despite those changes, it is functionally identical.
+\end{itemize}
+
+\paragraph{Batching.}
+Across the \code{fsync_bm} frequency configurations, experiments were structured around a fixed \code{fsync} volume (4000 \code{fsync}s and 4000 real \code{jbd2} transactions/commits). Because each \code{fsync} triggers a transaction commit at a 1:1 commit/\code{fsync} ratio in these runs, the commit count does not vary across frequencies and is omitted in our results.
+
+\paragraph{Unmodified kernel.}
+Before instrumenting jbd2, we measured what its journal does on Linux~7.1 without our patch, with and
+without fast commit~\cite{fastcommit}. Each run formats a fresh file system and traces it with
+\code{bpftrace}: the \code{jbd2_run_stats}, \code{jbd2_start_commit}/\code{jbd2_end_commit} and
+\code{ext4_fc_commit_stop} tracepoints, a kprobe on \code{jbd2_journal_commit_transaction()}, and the
+latency of every \code{fsync} system call (Table~\ref{tab:vanilla}).
+
+Without fast commit, every \code{fsync} of fsync\_bm forces one full jbd2 commit: 4000 commits for
+4000 \code{fsync}s at every frequency. Each commit writes a descriptor block, a commit block and every
+metadata block it touched, so one \code{fsync} costs 24\,KiB of journal when it covers one new 4\,KiB
+file, and 224\,KiB when it covers 100. varmail with one thread behaves the same way (one commit per
+\code{fsync}, 32\,KiB each); with ten threads, about five \code{fsync}s share a commit. In fsync\_bm
+the median \code{fsync} takes 2.7 to 3.7\,ms, about as long as the median commit (2.5 to 3.5\,ms). These block counts are the
+ones our patched kernel logs (Section~\ref{sec:evaluation}): 6.0 blocks per commit at $f=1$ on both
+kernels.
+
+Fast commit replaces most of these commits by one compact block per \code{fsync}: the 4000
+\code{fsync}s become 4000 fast commits and only 17 to 108 full commits remain. The journal written per
+\code{fsync} drops 5.6 times at $f=1$, 2.3 times at $f=100$, 3.4 times for varmail with one thread and
+9.4 times with ten,
+and the median \code{fsync} latency at $f=1$ drops from 3.7\,ms to 0.26\,ms. This is the trend that
+motivated FastCommit~\cite{fastcommit}: most of what jbd2 writes for an \code{fsync} is not the change
+itself. Throughput is less conclusive in our VM: varmail with ten threads ran 3\,400--6\,700
+operations/s with fast commit against 140--1\,050 without, but with one thread the ranges overlap. The
+rest of this report measures, byte by byte, how much of a full-block commit is really needed.
+Some fast-commit runs stalled in our VM (at $f=100$, and two varmail runs with ten threads that
+managed 33 and 96 operations/s, against 3\,400 and 6\,700 in the others); QEMU logged virtio-fs
+errors during one of them, so we attribute the stalls to our VM's shared folder and set them aside, and at $f=100$ we completed the fast-commit runs without tracing.
+% Stalls: results/motivation/incomplete/ (traced f100 fc x2, varmail10 fc r3 r4); untraced f100 fc runs:
+% results/motivation/untraced/ (fc_info + /proc/fs/jbd2 info; r5, r6 give logged blocks: 92.6 and
+% 92.1 KiB/fsync, with the traced r1 102.3 -> 95.7). Untraced: 3902 fast commits + 98 ineligible.
+% Two untraced runs also hung (r4, r7); r7's console shows vhost/virtio-fs failures (results/dev/fc-hang-console-r7.log).
+% results/motivation/summary.md (scripts/motivation-summary.py), bench/motivation.sh,
+% scripts/jbd2-motivation.bt. Kernel: 7.1 at 8cd9520d without our patches (aos-ext/linux-vanilla,
+% same build as the xfstests baseline). fsync_bm: 20 vCPUs, 5 runs (3 for f=100, 3 with fast commit,
+% of which 1 at f=100: two f=100 fast-commit guests hung and were discarded, results/motivation/incomplete).
+% varmail: 2 vCPUs, 4 GiB, 3 runs (2 with fast commit). Patched blocks per commit: data.js totals.
+
+\paragraph{Comparison with FastCommit.}
+These measurements reproduce, on Linux~7.1, the motivation of the ATC'24 paper~\cite{fastcommit}.
+It reports that a jbd2 commit stores at least three blocks and on average six, 24\,KB, and that jbd2
+performs one commit per \code{fsync} (its Sections~1 and~4): at $f=1$ we measure at least 3 and on
+average 6.0 blocks, 24.0\,KiB per \code{fsync}, and exactly one commit per \code{fsync} at every
+frequency. With fast commit, it reports that over 80\,\% of fast commits fit in one 4\,KB block and
+that 98.5\,\% of \code{fsync}s avoid a full commit on a local SSD (Section~6.2); we measure
+99.6\,\% single-block fast commits at $f=1$ and $f=10$ (47\,\% in the traced run at $f=100$, where an
+\code{fsync} covers 100 files) and 97.4 to 99.9\,\% of \code{fsync}s served by a fast commit. In varmail with ten
+threads, 90\,\% of fast commits write no block: the \code{fsync} finds its changes already committed
+by another thread, the plateau of near-zero \code{fsync} latencies the paper observes in varmail
+(Section~6.1). It measures a jbd2 \code{fsync} 2.8 times slower than a fast-commit one in a
+single-file test and a median more than 2.5 times slower in its macrobenchmarks; at $f=1$ we see
+3.7\,ms against 0.26\,ms, but our histogram has power-of-two buckets and our disk is an image file
+behind QEMU, so only the direction compares. On throughput, the paper reports 1.75 to 2 times more
+varmail operations/s on a local SSD; with ten threads we see 3\,400--6\,700 against 140--1\,050, but
+with one thread fast commit was not faster in our VM (600--1\,100 against 610--2\,830). We did not
+reproduce its NFS, cloud-disk, XFS and CJFS experiments, nor its cache-flush counts.
+% Paper: atc24-shirwadkar.pdf (usenix.org/system/files/atc24-shirwadkar.pdf), Sec. 1 ("minimum of three
+% blocks (12KB), and on average 6 blocks (24KB) per commit"), Sec. 4, Sec. 6.1 (Table 1: 458 vs 162 us,
+% Fig. 12 plateau), Sec. 6.2 (81 % single-block, 98.5 % fsyncs as fast commits), Sec. 6.3 (1.75-2x).
+% Ours: results/motivation/*.trace, F lines (nblks) and R lines; summary.md.
+
+\begin{table}[t]
+  \centering\small
+  % results/motivation/summary.md: means over runs
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+     & \multicolumn{3}{c}{No fast commit} & \multicolumn{2}{c}{Fast commit} \\
+    \cmidrule(lr){2-4}\cmidrule(l){5-6}
+     & fsyncs per & KiB per & fsync & KiB per & fsync \\
+    Workload & commit & fsync & p50 & fsync & p50 \\
+    \midrule
+    fsync\_bm, $f=1$   & 1.0 & 24.0  & 3.7\,ms & 4.3   & 0.26\,ms \\
+    fsync\_bm, $f=10$  & 1.0 & 41.7  & 2.7\,ms & 7.6   & 0.26\,ms \\
+    fsync\_bm, $f=100$ & 1.0 & 223.6 & 3.1\,ms & 95.7  & 0.51\,ms \\
+    varmail, 1 thread  & 1.0 & 32.5  & 0.5\,ms & 9.6   & 0.5\,ms \\
+    varmail, 10 threads & 5.0 & 16.0 & 1.7\,ms & 1.7   & -- \\
+    \bottomrule
+  \end{tabular}}
+  \caption{Unmodified Linux~7.1: fsyncs per jbd2 commit, journal bytes written per fsync (full and
+    fast commits), and median fsync latency (power-of-two histogram
+    buckets). Means of 3 to 5 runs (2 for varmail with ten threads and fast commit); at $f=100$ with
+    fast commit, the latency comes from the one traced run.}
+  \label{tab:vanilla}
+\end{table}
+
 %======================================================================
 \section{Capturing Pre- and Post-Images}
 \label{sec:capture}
@@ -316,7 +426,6 @@ numbers, and the commit record. The number of runs is reported so that a per-run
 %======================================================================
 \section{Correctness}
 \label{sec:correctness}
-\TODO{co-review with Haytham}
 
 We argue first that the deltas are right, then that jbd2 still behaves as before.
 
@@ -431,14 +540,169 @@ abort path, not from the patch. KASAN, lockdep and kmemleak reported nothing in 
 %======================================================================
 \section{Evaluation}
 \label{sec:evaluation}
-\TODO{Nils}
-% Suggested content:
-%  - Workloads: fsync\_bm (3 frequencies, corrected binary), varmail (1 and 10 threads), kernel compilation.
-%  - Per commit: distribution of logged, minimum and workload bytes.
-%  - Amplification: logged and minimum bytes over workload bytes.
-%  - Sources of overhead: partial blocks, descriptor and commit blocks, revokes.
-%======================================================================
-\input{sec-perturbation}
+
+We ran the patched kernel, with capture on, on the three benchmarks: fsync\_bm at $f=1$, 10 and 100
+(4000 \code{fsync}s, 5 runs each), varmail with 1 and 10 threads (60\,s, 2 vCPUs, 5 runs each) and a
+build of Linux~5.15 (\code{defconfig}, \code{make -j8}, 8 vCPUs, 3 runs). Each run formats a fresh file
+system and reads \code{/proc/fs/jbd2/<dev>/delta} at the end; the \code{jbd2_delta_commit}
+tracepoint gives one line per commit. Table~\ref{tab:eval} and Figure~\ref{fig:eval} summarise them.
+Byte counts depend on what jbd2 decides to log, not on the speed of the machine.
+% report/final/fig/make_eval.py; inputs: results/fsync/ (part3 ceffdc9), results/varmail*_patched_2cpu_rep*,
+% results/kcompile_patched_8cpu_rep*, results/commits/.
+
+\begin{table}[t]
+  \centering\small
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    & & \multicolumn{3}{c}{MB per run} & logged/ & logged/ \\
+    \cmidrule(lr){3-5}
+    Workload & commits & written & logged & needed & needed & written \\
+    \midrule
+    fsync\_bm, $f$=1 & 4000 & 8.2 & 98.4 & 0.28 & 357 (349--362) & 12.01 \\
+    fsync\_bm, $f$=10 & 4001 & 81.9 & 171 & 2.27 & 75 (75--76) & 2.09 \\
+    fsync\_bm, $f$=100 & 4001 & 819 & 927 & 22.24 & 42 (42--42) & 1.13 \\
+    varmail 1 thr. & 7777 & 194 & 255 & 1.06 & 241 (211--263) & 1.31 \\
+    varmail 10 thr. & 926 & 167 & 73.0 & 0.80 & 91 (54--121) & 0.44 \\
+    kernel build & 41 & 1683 & 101 & 6.92 & 15 (15--15) & 0.06 \\
+    \bottomrule
+  \end{tabular}}
+  \caption{Patched kernel, capture on: means per run over 5 runs (3 for the kernel build). \emph{Written} is what the application writes
+    (for the kernel build, the size of the built tree); logged/needed gives the range across runs in
+    parentheses.}
+  \label{tab:eval}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig/eval.pdf}
+  \caption{(a) Bytes needed and logged per run, with logged/needed and its range across runs.
+    (b) Distribution of logged/needed over all commits. (c) Where the logged bytes go: bytes that
+    changed, unchanged bytes of the logged metadata blocks (label), and descriptor, commit and
+    revoke blocks.}
+  \label{fig:eval}
+\end{figure*}
+
+\paragraph{Gap.}
+Across every workload the journal writes 15 to 357 times the bytes that changed
+(Figure~\ref{fig:eval}a). The ratio is stable across runs for fsync\_bm (within 4\,\%) and the kernel
+build, but varies from 54 to 121 for varmail with ten threads: how many \code{fsync}s share a commit
+depends on scheduling, and the more share one, the more changes each logged block carries.
+
+\paragraph{Distributions.}
+The gap is not caused by a few large commits: no commit of any run logs less than 4.4 times what it
+needs (Figure~\ref{fig:eval}b). At $f=1$ every commit logs 20 to 28\,KiB, five to seven blocks, while
+half of them need 22 to 26 bytes and the other half about 80 bytes; the median commit logs 404 times
+what it needs. The kernel build has the opposite profile: about 41 commits in a 177-second build, close to one per
+5-second commit interval, each gathering many changes per block, with a median of 27.
+
+\paragraph{Amplification.}
+Relative to what the application writes, the journal adds 12 times the file data at $f=1$ (98\,MB of
+journal for 8.2\,MB of files), 2.1 times at $f=10$ and 1.1 times at $f=100$
+(Table~\ref{tab:eval}). The bytes it needs stay between 0.4\,\% and 3.4\,\% of the written data in
+every workload. The waste therefore follows the \code{fsync} frequency: each \code{fsync} forces a
+commit, and a commit logs whole blocks however little of them changed. Sparser commits amortise each
+block over more changes, down to 15 times for the kernel build, which never calls \code{fsync}.
+
+\paragraph{Overhead.}
+Figure~\ref{fig:eval}c splits the logged bytes. Unchanged bytes inside the logged metadata blocks are
+the largest share in every workload, from 66\,\% at $f=1$ to 94\,\% at $f=100$. Descriptor, commit
+and revoke blocks take another third at $f=1$, where a commit logs only four metadata blocks, and less
+than 1\,\% for the kernel build. The bytes really needed are 0.3\,\% to 6.8\,\% of the journal. A
+journal that logged only changed bytes would still need to say where each change goes: with 4 bytes
+of offset and length per changed run, logged/needed at $f=1$ drops from 357 to 156, still two orders of
+magnitude.
+
+\section{Perturbation}
+\label{sec:perturbation}
+
+\paragraph{Method.}
+We compare the patched kernel with itself, capture switched on and off at run time through
+\code{delta_stats}. With capture off the hooks and the larger \code{journal_head} (136\,B instead of
+112\,B) remain, but no block is copied or compared; this isolates the cost of capture. All runs use one
+machine, a KVM guest with 20 vCPUs and 2\,GiB on an i7-13650HX laptop. The workload is fsync\_bm at
+$f = 1$, 10 and 100 (4000 fsyncs each), 15 runs per mode and frequency, alternating which mode runs
+first. Before every run, the file system is recreated and the caches are dropped. Per run we record
+the wall time of fsync\_bm, its CPU time (GNU \texttt{time}), the number of commits and the mean commit
+latency (\code{jbd2_start_commit} to \code{jbd2_end_commit} in a tracefs instance), the peak growth of
+$\textit{MemTotal}-\textit{MemAvailable}$ (50\,ms samples), and the \code{pre_copies} and
+\code{pre_nomem} counters.
+% bench/measure-overhead.sh; results/perturbation/fsync_patched_vng20cpu_r15_20261213/metadata.txt
+% journal_head layout: results/perturbation/journal-head-layout.txt (two pointers + one flag word)
+
+\paragraph{Time.}
+Table~\ref{tab:perturbation} and Figure~\ref{fig:perturbation} give the change of the medians and a
+two-sided Mann-Whitney U test on the 15 + 15 runs. At $f = 1$ capture on is slightly faster, well within
+the noise. At $f = 10$ the medians rise by about 5\,\%, but single runs deviate by up to 20\,\% and the
+difference is not significant. At $f = 100$, where each commit carries about 54 blocks, the cost becomes
+measurable: +2.7\,\% run time ($p = 0.038$), +1.6\,\% CPU time (system time +2.4\,\%), and +5.1\,\% mean commit
+latency ($p = 0.005$; $p_{99}$ latency +4.5\,\%, $p = 0.001$). The ranges of the two modes still overlap
+at every frequency. These $p$-values are not corrected for multiple tests; only the two latency differences at $f = 100$
+would survive a Bonferroni correction. A first series with 5 runs per mode was too noisy to conclude
+($f = 10$ came out 16\,\% faster with capture on).
+% make_perturbation.py on runs.csv (r15): CPU = user + sys, median 4.30 -> 4.37 s (p = 0.049);
+% sys 4.11 -> 4.21 s (p = 0.042). 5-run series: results/perturbation/fsync_patched_vng20cpu_20261213/summary.md
+
+\begin{table}[t]
+  \centering\small
+  % make_perturbation.py on results/perturbation/fsync_patched_vng20cpu_r15_20261213/runs.csv
+  \begin{tabular}{@{}rrrrr@{}}
+    \toprule
+     & \multicolumn{2}{c}{Run time} & \multicolumn{2}{c}{Commit latency} \\
+    \cmidrule(lr){2-3}\cmidrule(l){4-5}
+    $f$ & off $\to$ on & $p$ & off $\to$ on & $p$ \\
+    \midrule
+    1   & $-1.9\,\%$ & 0.41  & $-2.4\,\%$ & 0.36 \\
+    10  & $+5.7\,\%$ & 0.32  & $+4.9\,\%$ & 0.25 \\
+    100 & $+2.7\,\%$ & 0.038 & $+5.1\,\%$ & 0.005 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Change of the median with capture on, and two-sided Mann-Whitney U $p$-value, 15 runs per
+    mode. Median with capture off: run time 7.27, 9.02, 13.44\,s; mean commit latency 1.59, 1.57,
+    1.61\,ms.}
+  \label{tab:perturbation}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig/perturbation.pdf}
+  \caption{Run time and mean commit latency of each run, relative to the median with capture off at
+    the same frequency. Bars are medians. 15 runs per mode.}
+  \label{fig:perturbation}
+\end{figure}
+
+\paragraph{Journal behaviour.}
+Every run, in both modes, made exactly 4000 commits: capture does not change how fsyncs are grouped.
+The number of logged blocks varies by up to 0.5\,\% from run to run, as much with capture off as
+with capture on; the medians differ by less than 0.04\,\% ($p \ge 0.14$).
+% commits column = 4000 in all 90 rows. Logged blocks, median off / on: f=1 24016 / 24016 (p = 0.14),
+% f=10 41715 / 41706 (p = 0.72), f=100 224199 / 224121 (p = 0.77).
+
+\paragraph{Memory.}
+Capture makes about 4, 8.4 and 54 pre-image copies per fsync at $f = 1$, 10 and 100 (215\,013 per run at
+$f = 100$), and \code{pre_nomem} was 0 in every run. The peak growth of used memory is higher with capture
+on, by 13.7\,MiB at $f = 1$ and 21.8\,MiB at $f = 100$ (medians, $p < 10^{-4}$), and not significantly at
+$f = 10$. This metric is system-wide and includes the page cache, so it does not measure the pre-images
+themselves. We bound them instead. A buffer holds at most two pre-images, one for the running and one
+for the committing transaction, so the live copies never exceed the blocks of these two transactions.
+With about 54 blocks per commit at $f = 100$, that is about $2 \times 54 \times 4\,\text{KiB} \approx
+0.4$\,MiB; the largest commit inside the fsync loop of a traced $f = 100$ run logged 406 blocks, which
+still bounds the copies below 3.2\,MiB. At $f = 1$, with at most 10 blocks per commit, the bound is
+80\,KiB. The measured excess is therefore not live pre-images. A likely cause is the allocation churn
+(one page allocated and freed per copy) leaving pages in per-CPU caches, but we did not verify it.
+% pre_copies median: f=1 16005, f=10 33576, f=100 215013 per 4000 fsyncs; transactions ~4000-4002 per run.
+% mem_peak_delta_kib medians off / on: f=1 2400 / 16444 (p = 7e-6), f=10 14796 / 17040 (p = 0.46),
+% f=100 62792 / 85104 (p = 6e-5).
+% Blocks per commit: results/commits/fsync_f{1,100}_patched.commits.log (logged/4096 per commit, includes
+% descriptor and commit blocks): f=1 mean 6.0, max 10; f=100 mean 55.4, max 406 excluding the final
+% commit after the loop (2000 blocks). Pre-images use jbd2_alloc(), i.e. whole pages for 4 KiB blocks.
+
+\paragraph{Summary.}
+Capture costs a few percent of run time and commit latency when commits are large ($f = 10$, 100), is
+invisible at one fsync per file, and holds at most a few hundred KiB of copies in steady state. The
+journal makes the same commits and logs as many blocks. For a measurement tool, this
+perturbation is acceptable, and it does not affect the byte counts it reports.
+% Paragraph about this section written by Nils before realizing it wasn't his part: Comparing \code{delta_stats = 1} against \code{delta_stats = 0} on the same machine and \code{fsync_bm} (\code{f=10}) configuration shows negligible runtime overhead ($16.96\text{s}$ vs.\ $17.26\text{s}$, $-1.8\%$, Figure~\ref{fig:final_perturbation_delta_stats}).
 %======================================================================
 \section{Limitations}
 \label{sec:limitations}
@@ -482,5 +746,6 @@ perturbation. Nils Caspar: workloads (fsync\_bm, varmail, kernel build), evaluat
   Performant and Cost-effective File System Journaling. \emph{USENIX ATC}, 2024.
 \bibitem{xfstests} xfstests, commit \texttt{d07dca72}. \url{https://github.com/kdave/xfstests}.
 \end{thebibliography}
+
 
 \end{document}

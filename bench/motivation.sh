@@ -31,7 +31,9 @@ run_one() {  # $1 = workload, $2 = rep
     local w=$1 r=$2 base="$OUT/${1}_${tag}_r$2" bt
     mkfs.ext4 -F -q $([[ $FC == 1 ]] && echo "-O fast_commit") "$RDEV"
     mount -t ext4 -o data=ordered "$RDEV" "$MNT"
-    bpftrace "$ROOT/scripts/jbd2-motivation.bt" "$ENC" > "$base.trace" 2>&1 & bt=$!
+    # trace to the guest's own /tmp, copied at the end: writing it live to a shared host folder
+    # (virtiofs under vng) stalled some fast-commit runs at f=100
+    bpftrace "${BT:-$ROOT/scripts/jbd2-motivation.bt}" "$ENC" > /tmp/aos-motiv.trace 2>&1 & bt=$!
     sleep 3   # let bpftrace attach
     local t0 t1; t0=$(date +%s%N)
     {
@@ -50,6 +52,7 @@ run_one() {  # $1 = workload, $2 = rep
     echo "wall_s=$(( (t1 - t0) / 1000000 ))e-3" >> "$base.txt"
     [[ -r /proc/fs/ext4/$(basename "$RDEV")/fc_info ]] && { echo "-- fc_info"; cat "/proc/fs/ext4/$(basename "$RDEV")/fc_info"; } >> "$base.txt"
     kill -INT "$bt"; wait "$bt" || :
+    cp /tmp/aos-motiv.trace "$base.trace"
     umount "$MNT"
     echo "done $w r$r: $(grep -c '^R ' "$base.trace") jbd2 commits, $(grep -c '^F ' "$base.trace") fast commits"
 }

@@ -1,0 +1,53 @@
+== motivation workload=varmail10 rep=1 fast_commit=1 2026-12-18T13:32:06+01:00
+kernel: 7.1.0-xfs+ | 2 CPUs | 4015500 kB
+Filesystem features:      has_journal ext_attr resize_inode dir_index fast_commit orphan_file filetype needs_recovery extent 64bit flex_bg metadata_csum_seed sparse_super large_file huge_file dir_nlink extra_isize metadata_csum orphan_present
+Filebench Version 1.5-alpha3
+0.000: Allocated 177MB of shared memory
+0.005: Varmail Version 3.0 personality successfully loaded
+0.005: Populating and pre-allocating filesets
+0.009: bigfileset populated: 10000 files, avg. dir. width = 1000000, avg. dir. depth = 0.7, 0 leafdirs, 154.084MB total size
+0.009: Removing bigfileset tree (if exists)
+0.013: Pre-allocating directories in bigfileset tree
+0.014: Pre-allocating files in bigfileset tree
+0.233: Waiting for pre-allocation to finish (in case of a parallel pre-allocation)
+0.233: Population and pre-allocation of filesets completed
+0.234: Starting 1 filereader instances
+1.260: Running...
+61.273: Run took 60 seconds...
+61.275: Per-Operation Breakdown
+closefile4           148ops        2ops/s   0.0mb/s    0.000ms/op [0.000ms - 0.003ms]
+readfile4            148ops        2ops/s   0.0mb/s    0.013ms/op [0.002ms - 0.186ms]
+openfile4            148ops        2ops/s   0.0mb/s    0.004ms/op [0.001ms - 0.063ms]
+closefile3           148ops        2ops/s   0.0mb/s    0.001ms/op [0.000ms - 0.057ms]
+fsyncfile3           148ops        2ops/s   0.0mb/s    1.431ms/op [0.638ms - 3.471ms]
+appendfilerand3      152ops        3ops/s   0.0mb/s    0.008ms/op [0.001ms - 0.051ms]
+readfile3            152ops        3ops/s   0.0mb/s    0.013ms/op [0.002ms - 0.131ms]
+openfile3            153ops        3ops/s   0.0mb/s    0.004ms/op [0.001ms - 0.040ms]
+closefile2           153ops        3ops/s   0.0mb/s    0.001ms/op [0.000ms - 0.011ms]
+fsyncfile2           153ops        3ops/s   0.0mb/s    2.168ms/op [0.867ms - 16.076ms]
+appendfilerand2      158ops        3ops/s   0.0mb/s    0.017ms/op [0.002ms - 1.133ms]
+createfile2          158ops        3ops/s   0.0mb/s    0.017ms/op [0.005ms - 0.211ms]
+deletefile1          158ops        3ops/s   0.0mb/s    0.034ms/op [0.007ms - 1.254ms]
+61.275: IO Summary:  1977 ops 32.943 ops/s 5/5 rd/wr   0.1mb/s 0.284ms/op
+61.275: Shutting down processes
+wall_s=62481e-3
+-- fc_info
+fc stats:
+32 commits
+10 ineligible
+46 numblks
+11236912us avg_commit_time
+Ineligible reasons:
+"Extended attributes changed":	0
+"Cross rename":	0
+"Journal flag changed":	0
+"Insufficient memory":	0
+"Swap boot":	0
+"Resize":	0
+"Dir renamed":	0
+"Falloc range op":	0
+"Data journalling":	0
+"Encrypted filename":	0
+"Inode format migration":	0
+"fs-verity enable":	0
+"Move extents":	0

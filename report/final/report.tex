@@ -150,7 +150,7 @@ commits once per \code{fsync} (32\,KiB each); with ten threads, about five \code
 The \code{jbd2_run_stats} tracepoint shows how little a commit batches: 2.0, 15.5 and 151 handles per
 commit at $f=1$, 10 and 100, and 7.1 and 60 for varmail with one and ten threads. In fsync\_bm, a median \code{fsync} and a median commit both take a few milliseconds
 (Figure~\ref{fig:motivation}; our histograms have power-of-two buckets, and at $f=10$ the per-run medians
-are bimodal). These block
+are bimodal; with bpftrace attached: 1.6\,ms per commit without it, Section~\ref{sec:perturbation}). These block
 counts are the ones our patched kernel logs (Section~\ref{sec:evaluation}): 6.0 blocks per commit at
 $f=1$ on both kernels.
 
@@ -176,14 +176,15 @@ operations/s); we set them aside and completed $f=100$ without tracing.
 
 \paragraph{Comparison with FastCommit.}
 Table~\ref{tab:atc} compares our measurements with the ATC'24 paper~\cite{fastcommit} (its
-Sections~1, 4 and 6.1--6.3). Block counts and one commit per \code{fsync} match; latency and throughput
-compare only in direction, since our disk is an image behind QEMU. With ten varmail threads, 90\,\% of
+Sections~1, 4 and 6.1--6.3). Block counts and commits per \code{fsync} match; latency and ten-thread throughput agree in direction
+only (our disk is an image behind QEMU); one-thread throughput varies over 4$\times$ between runs, so we
+draw no conclusion from it. With ten varmail threads, 90\,\% of
 fast commits write no block: the \code{fsync} finds its changes already committed by another thread,
 like the near-zero latency plateau the paper observes for varmail. We did not reproduce its NFS,
 cloud-disk, XFS and CJFS experiments, nor its IO and cache-flush counts.
 \begin{table}[t]
   \centering\footnotesize
-  \begin{tabularx}{\columnwidth}{@{}Xll@{}}
+  \begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xll@{}}
     \toprule
      & ATC'24 & Ours (Linux 7.1) \\
     \midrule
@@ -192,12 +193,12 @@ cloud-disk, XFS and CJFS experiments, nor its IO and cache-flush counts.
     jbd2 commits per \texttt{fsync} & 1 & 1 ($f{=}1$, 10, 100) \\
     Single-block fast commits & $>$80\,\% & 99.6\,\% ($f{=}1$, 10) \\
     \texttt{fsync}s served by fast commit & 98.5\,\% & 97.4--99.9\,\% \\
-    \texttt{fsync} latency, jbd2 vs fast commit & 2.8$\times$ & 3.7 vs 0.26\,ms ($f{=}1$) \\
-    Throughput gain of fast commit & 1.75--2$\times$ & 3--48$\times$ (10 thr.), none (1 thr.) \\
+    \texttt{fsync} latency, jbd2 vs fast commit & 2.8$\times$ & 14$\times$ (3.7 vs 0.26\,ms, $f{=}1$) \\
+    Throughput gain of fast commit & 1.75--2$\times$ & 7.8$\times$ (10 thr., means), none (1 thr.) \\
     \bottomrule
   \end{tabularx}
-  \caption{The motivation of FastCommit~\cite{fastcommit} on Linux~7.1. Our varmail throughput: 3\,400--6\,700
-    against 140--1\,050 operations/s with ten threads, 600--1\,100 against 610--2\,830 with one.}
+  \caption{The motivation of FastCommit~\cite{fastcommit} on Linux~7.1. Our varmail throughput, fast commit vs jbd2 only:
+    3\,400--6\,700 vs 140--1\,050 operations/s with ten threads, 600--1\,100 vs 610--2\,830 with one.}
   \label{tab:atc}
 \end{table}
 % Paper: atc24-shirwadkar.pdf (usenix.org/system/files/atc24-shirwadkar.pdf), Sec. 1 ("minimum of three
@@ -583,7 +584,7 @@ build is untested. KASAN, lockdep and kmemleak reported nothing in any of these 
 
 We ran the patched kernel, with capture on, on the three benchmarks: fsync\_bm at $f=1$, 10 and 100
 (4000 \code{fsync}s, 5 runs each), varmail with 1 and 10 threads (2 vCPUs, 5 runs each; the counters
-cover Filebench's creation of its 10\,000-file set and the 60\,s run, and so does \emph{written}) and a
+cover Filebench's creation of its 10\,000-file set and the 60\,s run, as does \emph{written}) and a
 build of Linux~5.15 (\code{defconfig}, \code{make -j8}, 8 vCPUs, 3 runs). Each run reads \code{/proc/fs/jbd2/<dev>/delta} at the end, and the
 \code{jbd2_delta_commit} tracepoint gives one line per commit (Table~\ref{tab:eval},
 Figure~\ref{fig:eval}).
@@ -613,7 +614,8 @@ per-commit distributions come from one traced run per frequency.
   \end{tabular}}
   \caption{Patched kernel, capture on: means per run over 5 runs (3 for the kernel build). \emph{Written} is what the application writes
     (for the kernel build, the size of the built tree, so its logged/written is not comparable);
-    logged/needed gives the range across runs in parentheses.}
+    logged/needed gives the range across runs in parentheses. \emph{Commits} counts jbd2 transactions
+    since mount, so it can include one commit outside the \texttt{fsync} loop.}
   \label{tab:eval}
 \end{table}
 
@@ -622,7 +624,7 @@ per-commit distributions come from one traced run per frequency.
   \includegraphics[width=\textwidth]{fig/eval.pdf}
   \caption{(a) Bytes needed and logged per commit, over all commits of all runs: median (marker) and
     10th--90th percentiles (bar); the label is the per-run logged/needed and its range across runs.
-    (b) Distribution of logged/needed over all commits (colours as in a). (c) Where the logged bytes go:
+    (b) Distribution of logged/needed over all commits (colours as in (a)). (c) Where the logged bytes go:
     needed bytes (share printed), unchanged bytes of the logged metadata blocks, and descriptor,
     commit and revoke blocks; rows as in (a).}
   \label{fig:eval}
@@ -640,7 +642,7 @@ needs (Figure~\ref{fig:eval}b). At $f=1$, all but 11 of the 4000 commits log 20 
 seven blocks. They alternate between the two \code{fsync}s of each file: the one after creating it logs 5
 blocks and needs 22 to 26 bytes, the one after writing it logs 7 and needs about 80 bytes. The median commit logs 404 times what it needs.
 The kernel build has the opposite profile: about 41 commits in a 177-second build, close to one per
-5-second commit interval, each gathering many changes per block, with a median of 27.
+5-second commit interval, each gathering many changes per block, with a median logged/needed of 27.
 
 \paragraph{Amplification.}
 Relative to what the application writes, the journal adds 12 times the file data at $f=1$ (98\,MB of
@@ -761,9 +763,8 @@ measured.
 \end{figure}
 
 \paragraph{Journal behaviour.}
-Every run, in both modes, made exactly 4000 commits: capture does not change how fsyncs are grouped.
-The number of logged blocks varies by up to 0.5\,\% from run to run, as much with capture off as
-with capture on; the medians differ by less than 0.04\,\% ($p \ge 0.14$).
+Every run in both modes made exactly 4000 commits, and median logged blocks differ by under
+0.04\,\% ($p \ge 0.14$; run-to-run spread 0.5\,\%): capture does not change how fsyncs are grouped.
 % commits column = 4000 in all 90 rows. Logged blocks, median off / on: f=1 24016 / 24016 (p = 0.14),
 % f=10 41715 / 41706 (p = 0.72), f=100 224199 / 224121 (p = 0.77).
 
@@ -771,13 +772,10 @@ with capture on; the medians differ by less than 0.04\,\% ($p \ge 0.14$).
 Capture makes about 4, 8.4 and 54 pre-image copies per fsync at $f = 1$, 10 and 100 (215\,013 per run at
 $f = 100$), and \code{pre_nomem} was 0 in every run. The peak growth of used memory is higher with capture
 on, by 13.7\,MiB at $f = 1$ and 21.8\,MiB at $f = 100$ (medians, $p < 10^{-4}$), and not significantly at
-$f = 10$. This metric is system-wide and includes the page cache, so it does not measure the pre-images. A
-buffer holds at most two pre-images, one per transaction using it, so live copies are bounded by the
-buffers of the running and the committing transaction: about $2 \times 54 \times 4\,\text{KiB} \approx
-0.4$\,MiB at $f=100$, below 3.2\,MiB for the largest commit in the loop (406 blocks), and 80\,KiB at
-$f=1$; only the final commit after the loop (about 2000 blocks) briefly needs up to 8\,MiB. The excess
-is therefore not live pre-images; page allocator caches holding the freed copies are a plausible cause,
-which we did not verify.
+$f = 10$. This metric is system-wide and includes the page cache. Live pre-images are bounded by the buffers
+of the running and the committing transaction (two per buffer): about 0.4\,MiB at $f=100$ and 80\,KiB
+at $f=1$, up to 8\,MiB only for the final commit after the loop. The excess is therefore not live
+pre-images; allocator caches holding freed copies are a plausible cause, which we did not verify.
 % pre_copies median: f=1 16005, f=10 33576, f=100 215013 per 4000 fsyncs; transactions ~4000-4002 per run.
 % mem_peak_delta_kib medians off / on: f=1 2400 / 16444 (p = 7e-6), f=10 14796 / 17040 (p = 0.46),
 % f=100 62792 / 85104 (p = 6e-5).
@@ -790,37 +788,27 @@ which we did not verify.
 \label{sec:limitations}
 
 \begin{itemize}
-  \item \textbf{Scope.} We validated ext4 in \texttt{data=ordered} mode. In \texttt{data=journal}, data
-    blocks go through the same hooks and would be counted as metadata.
-  \item \textbf{Log writes only.} \emph{Logged} does not include the later checkpoint writes to the
-    blocks' home locations, nor updates of the journal superblock. Fast commit is not instrumented.
-  \item \textbf{Logical pre-images.} ext4 sometimes initialises a block in memory instead of reading
-    it: the bitmaps of an uninitialised group, or an inode-table block in which all other inodes are
-    free. Our pre-image is then the initialised block, not the bytes on disk.
+  \item \textbf{Scope.} Only \texttt{data=ordered} is validated (in \texttt{data=journal}, data blocks
+    would count as metadata). \emph{Logged} excludes checkpoint writes and journal superblock updates;
+    fast commit is not instrumented.
+  \item \textbf{Logical pre-images.} When ext4 initialises a block in memory instead of reading it
+    (uninitialised group bitmaps, free inode-table blocks), our pre-image is that block, not the disk.
   \item \textbf{Buffers attached without write access.} \code{jbd2_journal_forget()} can attach a
-    freed buffer to the running transaction without going through a capture point. If that transaction
-    logged the block again, it would be charged as a full block. We never observed this.
-  \item \textbf{Perturbation scope.} Capture on and off was compared on fsync\_bm only (the highest
-    commit rate), not on varmail or the kernel build, and not against an unpatched kernel.
-  \item \textbf{Switching, resetting, aborts.} Blocks attached while capture is off count as full
-    blocks, so counters should be reset with capture on and the journal idle. After an abort, the totals
-    can include blocks that never became durable.
+    freed buffer to the running transaction without going through a capture point. Re-logged, the block would count as full; never observed.
+  \item \textbf{Switching, resetting, aborts.} Blocks attached with capture off count as full;
+    after an abort, totals can include blocks that never became durable.
 \end{itemize}
 %======================================================================
 \section{Related Work}
-Mohan et al.~\cite{mohan} measured IO amplification in Linux file systems, including the ext4 journal;
-we isolate the share of that journal made of unchanged bytes. Chen et al.~\cite{chen} observed that most
-inodes in a journaled inode-table block are clean and journal metadata at a finer granularity on NVM;
-our byte-level bound is the limit of that idea for ext4. FastCommit~\cite{fastcommit} replaces most
-full commits by logical records; we measure how far the physical log is from the changed bytes.
+Mohan et al.~\cite{mohan} measured IO amplification including the ext4 journal; we isolate its
+unchanged bytes. Chen et al.~\cite{chen} journal metadata below block granularity on NVM; our bound is
+the limit of that idea for ext4. FastCommit~\cite{fastcommit} logs logical records instead.
 %======================================================================
 \section{Conclusion}
 \label{sec:conclusion}
 jbd2 logs between 15 times (kernel build) and 357 times (one \code{fsync} per file) the bytes that a
-byte-granular redo log would need. The ratio is driven by commit size rather than by the amount of
-change: small commits pay for whole blocks in which a few dozen bytes changed, and for a descriptor and a
-commit block each. Even with offsets and lengths, a delta log would write far fewer bytes, but sector
-granularity, cache flushes and torn-write protection limit what it would gain in practice. Our
+byte-granular redo log would need. Small commits pay for whole blocks in which a few dozen bytes changed, plus a descriptor
+and a commit block. Sector granularity, cache flushes and torn-write protection limit what a delta log would gain. Our
 instrumentation measures this without changing what the journal logs, at a cost of a few percent of
 commit latency.
 
@@ -829,11 +817,11 @@ Mohamed Amine Nouira: jbd2 investigation, capture design and the patch, its test
 Haythem Malek: correctness (xfstests on both kernels, failure injection), motivational experiments and
 perturbation. Nils Caspar: workloads (fsync\_bm, varmail, kernel build), evaluation and analysis.
 %======================================================================
-{\footnotesize\setlength{\itemsep}{0pt}
+{\scriptsize\setlength{\itemsep}{0pt}
 \begin{thebibliography}{9}
-\setlength{\itemsep}{1pt}
+\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
 \bibitem{ostep} R.~H.~Arpaci-Dusseau and A.~C.~Arpaci-Dusseau. \emph{Operating Systems: Three Easy
-  Pieces}, chapter ``Crash Consistency: FSCK and Journaling''. Arpaci-Dusseau Books, v1.00, 2018.
+  Pieces}, chapter ``Crash Consistency: FSCK and Journaling''. 2018.
 \bibitem{fastcommit} H.~Shirwadkar, S.~Kadekodi, and T.~Ts'o. FastCommit: Resource-Efficient,
   Performant and Cost-Effective File System Journaling. In \emph{USENIX ATC '24}, 2024.
 \bibitem{atcartifact} FastCommit artifact, commit \texttt{09ef4943}.
@@ -845,8 +833,7 @@ perturbation. Nils Caspar: workloads (fsync\_bm, varmail, kernel build), evaluat
   In \emph{MSST '16}, 2016.
 \bibitem{crashmonkey} J.~Mohan, A.~Martinez, S.~Ponnapalli, P.~Raju, and V.~Chidambaram. Finding
   Crash-Consistency Bugs with Bounded Black-Box Crash Testing. In \emph{OSDI '18}, 2018.
-  \url{https://github.com/utsaslab/crashmonkey}.
-\bibitem{xfstests} xfstests, commit \texttt{d07dca72}. \url{https://git.kernel.org/pub/scm/fs/xfs/xfstests-dev.git}.
+\bibitem{xfstests} xfstests, commit \texttt{d07dca72}. \texttt{git.kernel.org}.
 \end{thebibliography}}
 
 

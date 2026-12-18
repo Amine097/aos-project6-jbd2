@@ -620,9 +620,10 @@ per-commit distributions come from one traced run per frequency.
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{fig/eval.pdf}
-  \caption{(a) Bytes needed and logged per run, with logged/needed and its range across runs.
-    (b) Distribution of logged/needed over all commits. (c) Where the logged bytes go: bytes that
-    changed, unchanged bytes of the logged metadata blocks (percentage printed), and descriptor,
+  \caption{(a) Bytes needed and logged per commit, over all commits of all runs: median (marker) and
+    10th--90th percentiles (bar); the label is the per-run logged/needed and its range across runs.
+    (b) Distribution of logged/needed over all commits (colours as in a). (c) Where the logged bytes go:
+    needed bytes (share printed), unchanged bytes of the logged metadata blocks, and descriptor,
     commit and revoke blocks; rows as in (a).}
   \label{fig:eval}
 \end{figure*}

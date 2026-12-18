@@ -47,6 +47,20 @@ def delta(path):
     return d
 
 
+def commits_raw(pattern):
+    out = []
+    for p in sorted(glob.glob(os.path.join(R, pattern))):
+        for m in re.finditer(r"tid=\d+ logged=(\d+) needed=(\d+)", open(p).read()):
+            if int(m[2]) > 0:
+                out.append((int(m[1]), int(m[2])))
+    return out
+
+
+def pct(xs, q):
+    xs = sorted(xs)
+    return xs[min(len(xs) - 1, int(q * len(xs)))]
+
+
 def commits(pattern):
     out = []
     for p in sorted(glob.glob(os.path.join(R, pattern))):
@@ -70,28 +84,30 @@ for label, runs, clog, wbytes in W:
         logged=mean["logged_bytes"], needed=mean["needed_bytes"],
         ratio=mean["logged_bytes"] / mean["needed_bytes"], rmin=min(ratio), rmax=max(ratio),
         frame=frame, unchanged=mean["logged_bytes"] - frame - mean["needed_bytes"],
-        txn=mean["transactions"], per_commit=commits(clog)))
+        txn=mean["transactions"], per_commit=commits(clog), raw=commits_raw(clog)))
 
 # ---- figure: three panels side by side (figure*) ----
 plt.rcParams.update({"pdf.fonttype": 42, "font.size": 7.5, "axes.spines.top": False, "axes.spines.right": False})
 fig, ax = plt.subplots(1, 3, figsize=(7.0, 2.15), gridspec_kw=dict(width_ratios=[1.15, 1.0, 1.0]))
 y = range(len(rows))[::-1]
 
-# (a) logged vs needed, log scale, with ratio and run spread
+# (a) per commit: needed and logged bytes (median, p10-p90), with the per-run ratio
 a = ax[0]
 for yi, r, c in zip(y, rows, COLORS):
-    a.plot([r["needed"], r["logged"]], [yi, yi], color="#bbbbbb", lw=2, zorder=1)
-    a.scatter(r["needed"], yi, color=c, marker="o", s=18, zorder=2)
-    a.scatter(r["logged"], yi, color=c, marker="s", s=18, zorder=2)
-    a.text(r["logged"] * 1.6, yi, f"{r['ratio']:.0f}$\\times$ ({r['rmin']:.0f}–{r['rmax']:.0f})",
-           va="center", fontsize=6.5)
+    lg = [x[0] for x in r["raw"]]; nd = [x[1] for x in r["raw"]]
+    for vals, mk, dy in ((nd, "o", 0.13), (lg, "s", -0.13)):
+        lo, md, hi = pct(vals, 0.1), pct(vals, 0.5), pct(vals, 0.9)
+        a.plot([lo, hi], [yi + dy, yi + dy], color=c, lw=1, alpha=0.6, zorder=1)
+        a.scatter(md, yi + dy, color=c, marker=mk, s=16, zorder=2)
+    a.text(pct(lg, 0.9) * 2.2, yi, f"{r['ratio']:.0f}$\\times$ ({r['rmin']:.0f}–{r['rmax']:.0f})",
+           va="center", fontsize=6.3)
 a.set_xscale("log")
-a.set_xlim(1e5, 3e10)
+a.set_xlim(10, 3e9)
 a.set_yticks(list(y), [r["label"] for r in rows])
 for t, c in zip(a.get_yticklabels(), COLORS):
     t.set_color(c)
-a.set_xlabel("bytes per run (log)")
-a.set_title("(a) needed ($\\bullet$) vs logged ($\\blacksquare$)", fontsize=7.5)
+a.set_xlabel("bytes per commit (log)")
+a.set_title("(a) per commit: needed ($\\bullet$), logged ($\\blacksquare$)", fontsize=7.5)
 
 # (b) per-commit CDF of logged/needed
 b = ax[1]
@@ -102,7 +118,7 @@ for r, c in zip(rows, COLORS):
 b.set_xscale("log")
 b.set_xlabel("logged / needed, per commit (log)")
 b.set_ylabel("fraction of commits")
-b.set_title("(b) per-commit waste (colours as in a)", fontsize=7.5)
+b.set_title("(b) logged/needed per commit", fontsize=7.5)
 # colours as in (a), whose labels carry them
 
 # (c) where the logged bytes go
@@ -114,11 +130,11 @@ for yi, r in zip(y, rows):
     for v, col in zip(parts, ["#c0392b", "#aab7b8", "#34495e"]):
         c_.barh(yi, v * 100, left=left, color=col, height=0.6)
         left += v * 100
-    c_.text(101, yi, f"{100 * parts[1]:.0f}%", va="center", fontsize=6.5)
+    c_.text(101, yi, f"{100 * parts[0]:.1f}%", va="center", fontsize=6.5, color="#c0392b")
 c_.set_yticks(list(y), [""] * len(rows))
-c_.set_xlim(0, 100)
+c_.set_xlim(0, 112)
 c_.set_xlabel("share of logged bytes (%)")
-c_.set_title("(c) needed / unchanged / framing", fontsize=7.5)
+c_.set_title("(c) logged bytes; label: needed %", fontsize=7.5)
 handles = [plt.Rectangle((0, 0), 1, 1, color=k) for k in ["#c0392b", "#aab7b8", "#34495e"]]
 c_.legend(handles, ["needed", "unchanged bytes", "desc.+commit+revoke"], fontsize=6.3,
           frameon=False, loc="upper center", bbox_to_anchor=(0.45, -0.28), ncol=3)
